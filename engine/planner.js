@@ -1,7 +1,7 @@
 // Home Power Planner (specs/formulas.md "Phase 4 tools"): one appliance list carried through the chain
 // load -> inverter -> battery -> solar -> net billing -> generator. Every step calls the calculator that
 // owns its formula; this file only passes numbers along and adds the monthly solar split.
-import { calculator, CalcError, frac, nonneg, num, pos, dflt, has } from './core.js';
+import { calculator, CalcError, frac, nonneg, num, pos, dflt, has, appliance } from './core.js';
 import { inverter_size, generator_size, loadRows } from './sizing.js';
 import { solar_from_loads, solar_battery, stdSize, buyKw } from './solar.js';
 import { bill_energy, bill_total, bill_tou, netLines } from './bill.js';
@@ -10,9 +10,9 @@ import { fmt } from './format.js';
 /**
  * Monthly solar split: self-used = min(solar, use × day share); export = solar − self-used;
  * import = use − self-used, with the array capped at the sanctioned kW (net-billing limit). Two bill
- * comparisons: energy charge only, and the whole bill (section F bill_total: energy + fixed + FC surcharge
- * + QTA + FPA, GST on that), where the import bill carries every charge and the export credit is set
- * against the bill after GST.
+ * comparisons: energy charge only, and the bill before FPA and QTA (section F bill_total with FPA and QTA at 0:
+ * energy + fixed + FC surcharge, GST on that; WL-271), where the import bill carries every charge and the export
+ * credit is set against the bill after GST.
  */
 export const home_plan = calculator((i, d) => {
   const inv = inverter_size.raw(i, d);
@@ -43,12 +43,13 @@ export const home_plan = calculator((i, d) => {
     roof_m2: sun.roof_m2, solar_kw_energy: sun.kw_energy, solar_kw_power: sun.kw_power, pr: sun.pr, solar_limited_by: sun.limited_by,
     monthly_solar_kwh: sun.monthly_kwh_estimate,
   };
-  if (backup_hours > 0) {
-    const bat = solar_battery.raw({ night_kwh: (backup_w * backup_hours) / 1000, volts: battery_v, dod: lithium ? dflt(d, 'dod_lifepo4') : dflt(d, 'dod_lead_acid'), inverter_eff: dflt(d, 'inverter_eff_hybrid') }, d);
-    Object.assign(out, { backup_kwh: bat.night_kwh, battery_dod: bat.dod, battery_ah: bat.ah, battery_kwh: bat.kwh });
-  } else {
-    Object.assign(out, { backup_kwh: 0, battery_dod: lithium ? dflt(d, 'dod_lifepo4') : dflt(d, 'dod_lead_acid'), battery_ah: 0, battery_kwh: 0 });
-  }
+  // The battery gives the backup load through the inverter plus the inverter's own idle draw (section B draw, WL-270):
+  // battery-side kWh = (backup W ÷ η + idle W) × h, so solar_battery takes it with η = 1.
+  const idle_w = appliance(d, 'ups-idle').running_w;
+  const draw_kwh = ((backup_w / dflt(d, 'inverter_eff_hybrid') + idle_w) * backup_hours) / 1000;
+  const dod = lithium ? dflt(d, 'dod_lifepo4') : dflt(d, 'dod_lead_acid');
+  const bat = backup_hours > 0 ? solar_battery.raw({ night_kwh: draw_kwh, volts: battery_v, dod, inverter_eff: 1 }, d) : { ah: 0, kwh: 0 };
+  Object.assign(out, { backup_kwh: (backup_w * backup_hours) / 1000, idle_w, battery_draw_kwh: draw_kwh, battery_dod: dod, battery_ah: bat.ah, battery_kwh: bat.kwh });
 
   const day_share = frac(i, 'day_share', dflt(d, 'planner_day_share'));
   const kw = pos(i, 'sanctioned_kw', dflt(d, 'default_sanctioned_kw'));

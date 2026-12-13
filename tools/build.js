@@ -23,9 +23,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const readJson = (p) => JSON.parse(read(p));
 
-const ENGINE_MODULES = ['conversions', 'battery', 'sizing', 'solar', 'bill', 'load', 'wiring', 'planner', 'prices', 'forecast', 'fuel', 'solartools', 'acbill', 'sanction', 'seasonal', 'circuits', 'backup', 'decision', 'offgrid', 'payback', 'pump'];
+const ENGINE_MODULES = ['conversions', 'battery', 'sizing', 'solar', 'bill', 'load', 'wiring', 'planner', 'prices', 'forecast', 'fuel', 'solartools', 'acbill', 'sanction', 'seasonal', 'circuits', 'backup', 'decision', 'offgrid', 'payback', 'pump', 'solarac'];
 /** Data each engine module needs in the browser (keeps page weight down). Appliances are added per page, only the ones its fields use. */
-const MODULE_DATA = { bill: ['tariff'], solar: ['cities'], wiring: ['cables'], planner: ['tariff', 'cities'], prices: ['solar_prices'], forecast: ['cities'], acbill: ['tariff'], sanction: ['cables'], seasonal: ['cities'], offgrid: ['cities'], pump: ['cities'], payback: ['tariff'], circuits: ['cables'], backup: ['cities', 'solar_prices', 'generator_fuel', 'component_prices', 'backup_prices'], decision: ['tariff', 'cities', 'solar_prices', 'generator_fuel', 'component_prices', 'backup_prices'] };
+const MODULE_DATA = { bill: ['tariff'], solar: ['cities'], wiring: ['cables'], planner: ['tariff', 'cities'], prices: ['solar_prices'], forecast: ['cities'], acbill: ['tariff'], sanction: ['cables'], seasonal: ['cities'], offgrid: ['cities'], pump: ['cities'], solarac: ['cities'], payback: ['tariff'], circuits: ['cables'], backup: ['cities', 'solar_prices', 'generator_fuel', 'component_prices', 'backup_prices'], decision: ['tariff', 'cities', 'solar_prices', 'generator_fuel', 'component_prices', 'backup_prices'] };
 /** Extra data a single calculator needs (shipped only on its page). */
 const CALC_DATA = { generator_fuel: ['generator_fuel'], quote_checker: ['component_prices', 'backup_prices'] };
 
@@ -229,6 +229,7 @@ function pageAppliances(fields, ctx) {
     if (f.type === 'loads') for (const a of f.catalog) ids.add(a.id);
     if (f.name === 'idle_w') ids.add('ups-idle'); // battery_runtime/battery_bank default (formulas.md B, WL-120)
   }
+  if (ctx.module === 'backup' || ctx.module === 'decision') ids.add('ups-idle'); // N7 and H1 count the idle draw (audit 2026-12-13 WL-270)
   const out = {};
   for (const id of ids) out[id] = Object.fromEntries(APPLIANCE_KEYS.filter((k) => ctx.data.appliances[id][k] !== undefined).map((k) => [k, ctx.data.appliances[id][k]]));
   return out;
@@ -493,8 +494,11 @@ function resultTable(ctx, c, result, scope) {
     if (col.spec && !isSpec(col.spec)) fail(`${c.id}: result_table column ${col.key} uses unknown format ${col.spec}`);
     if (!(col.key in list[0])) fail(`${c.id}: result_table column ${col.key} missing from ${c.calc} rows`);
   }
-  const columns = t.columns.map((col) => ({ key: col.key, label: col.label, spec: col.spec || '2', ...(col.suffix ? { suffix: col.suffix } : {}) }));
-  return { key: t.key, caption: text(ctx, t.caption, scope, 'result table caption'), cap: t.caption, columns, rows: list.map((r) => columns.map((col) => `${fmt(r[col.key], col.spec)}${col.suffix || ''}`)) };
+  // Roman Urdu (audit 2026-12-13 WL-280): column labels from the glossary, the caption from the page, and the words inside
+  // engine-built values (content/labels-ur.json _words) for the toggle.
+  const U = ctx.labelsUr;
+  const columns = t.columns.map((col) => ({ key: col.key, label: col.label, spec: col.spec || '2', ...(col.suffix ? { suffix: col.suffix } : {}), ...(U[col.label] ? { label_ur: U[col.label] } : {}) }));
+  return { key: t.key, caption: text(ctx, t.caption, scope, 'result table caption'), cap: t.caption, ...(t.caption_ur ? { cap_ur: t.caption_ur } : {}), words: U._words, plan_ur: U['Your plan'], columns, rows: list.map((r) => columns.map((col) => `${fmt(r[col.key], col.spec)}${col.suffix || ''}`)) };
 }
 
 /** H2: one table per category of data/appliances.json, units per hour and per typical day from the engine (conversions.units). */
@@ -596,7 +600,7 @@ function dataChecked(module, ctx) {
   const out = [];
   if (module === 'bill' || module === 'acbill' || module === 'payback') out.push({ label: 'Pakistan electricity tariff (NEPRA notification)', url: ctx.data.tariff._meta.source_url || null, checked: ctx.data.tariff._meta.checked });
   const prices = module === 'prices';
-  if (module === 'solar' || module === 'solartools' || module === 'forecast') out.push({ label: 'Peak sun hours by city (Global Solar Atlas)', url: 'https://globalsolaratlas.info/', checked: ctx.citiesMeta.checked });
+  if (['solar', 'solarac', 'pump', 'solartools', 'forecast'].includes(module)) out.push({ label: 'Peak sun hours by city (Global Solar Atlas)', url: 'https://globalsolaratlas.info/', checked: ctx.citiesMeta.checked });
   if (module === 'seasonal') out.push({ label: 'Monthly solar output by city (Global Solar Atlas PVOUT)', url: 'https://globalsolaratlas.info/', checked: ctx.citiesMeta.pvout_month_checked });
   if (ctx.calc === 'heating_cost') {
     out.push({ label: 'Pakistan electricity tariff (NEPRA notification)', url: ctx.data.tariff._meta.source_url || null, checked: ctx.data.tariff._meta.checked });

@@ -96,7 +96,8 @@ test('full audit Phase 1 (15 Oct 2026): home columns, phone headings, focus ring
   const cards = css.slice(css.indexOf('@media (max-width:768px){\n.wl-rtable'));
   assert.match(cards, /^@media \(max-width:768px\)\{\n\.wl-rtable \.wl-table-wrap\{overflow:visible/, 'every result table is cards below 769 px (WL-135)');
   assert.ok(!/\.wl-tool-split \.wl-rtable/.test(css), 'the card view is not limited to the home planner (WL-135)');
-  assert.match(css, /\.wl-how-steps:has\(>ol\[hidden\]\)>\.wl-tg\{display:none\}/, 'hidden steps toggle leaves the tab order (WL-137)');
+  // The toggle is a <details> since audit 2026-12-13 WL-284; with the steps hidden it still leaves the tab order (WL-137).
+  assert.match(css, /\.wl-how-steps ol\[hidden\]~details\{display:none\}/, 'hidden steps toggle leaves the tab order (WL-137)');
   assert.match(css, /\.wl-remove-row\{min-width:44px;min-height:44px;padding:0;/, 'remove button stays 44 px and clear of the picker (WL-137)');
   assert.match(read('assets/js/wattlyst-extra.js'), /\.replace\(\/Rs \/g, 'Rs\\u00a0'\)/, 'redrawn tables keep Rs with a no-break space (WL-137)');
 });

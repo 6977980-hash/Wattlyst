@@ -459,7 +459,7 @@ final class Wattlyst_Render {
 			'h1'      => $this->page['h1'],
 			'live'    => $t['live'] ?? '',
 			'diagram' => $t['diagram'] ?? '',
-			'rtable'  => isset( $t['rtable'] ) ? array( 'key' => $t['rtable']['key'], 'cap' => $t['rtable']['cap'], 'columns' => $t['rtable']['columns'] ) : '',
+			'rtable'  => isset( $t['rtable'] ) ? array_filter( array( 'key' => $t['rtable']['key'], 'cap' => $t['rtable']['cap'], 'cap_ur' => $t['rtable']['cap_ur'] ?? null, 'words' => $t['rtable']['words'] ?? null, 'columns' => $t['rtable']['columns'] ) ) : '',
 			'data'    => $this->tool_data( $t['data_keys'] ?? array(), $t['appliances'] ?? array() ),
 		);
 		$split = $split && ! $this->embed;
@@ -477,11 +477,11 @@ final class Wattlyst_Render {
 			: '<p class="wl-error wl-notice" id="' . esc_attr( $id ) . '-error" role="status">' . esc_html( $notice ) . '</p>';
 		// Split: the result table goes under the inputs, the result column is too narrow for it. The compact Next step
 		// follows the share bar, so it sits right under the result on a phone (WL-198).
-		$out    .= '<div class="wl-results" aria-live="polite">' . $results . '</div>' . $this->credit( $t ) . $this->legal( $t ) . ( $split ? '' : $this->rtable( $id, $t ) ) . $this->diagram( $t ) . $share . ( $home ? '' : $this->next_inline() );
+		$out    .= '<div class="wl-results" aria-live="polite">' . $results . '</div>' . $this->credit( $t ) . $this->legal( $t ) . ( $split ? '' : $this->rtable( $id, $t ) ) . $this->diagram( $t ) . $share . $this->next_inline();
 		$class   = $split ? ( $home ? ' wl-tool-split' : ' wl-tool-list' ) : '';
 		$form    = '<form class="wl-tool' . $class . '" id="' . esc_attr( $id ) . '" data-wl-tool novalidate onsubmit="return false">';
 		if ( $split ) {
-			$form .= '<div class="wl-in">' . $inputs . '</div><div class="wl-out"><p class="wl-out-title">' . esc_html( $home ? 'Your plan' : $this->t( 'Your result' ) ) . '</p>' . $out . '</div>' . $this->rtable( $id, $t );
+			$form .= '<div class="wl-in">' . $inputs . '</div><div class="wl-out"><p class="wl-out-title"' . ( $home && ! empty( $t['rtable']['plan_ur'] ) ? ' data-ur="' . esc_attr( $t['rtable']['plan_ur'] ) . '" data-en="Your plan"' : '' ) . '>' . esc_html( $home ? 'Your plan' : $this->t( 'Your result' ) ) . '</p>' . $out . '</div>' . $this->rtable( $id, $t );
 		} else {
 			$form .= $this->embed ? $out . $inputs : $inputs . $out;
 		}
@@ -500,7 +500,7 @@ final class Wattlyst_Render {
 			return '';
 		}
 		$cid  = $id . '-rtable';
-		$head = implode( '', array_map( static fn( $c ) => '<th scope="col">' . esc_html( $c['label'] ) . '</th>', $r['columns'] ) );
+		$head = implode( '', array_map( static fn( $c ) => '<th scope="col"' . ( isset( $c['label_ur'] ) ? ' data-ur="' . esc_attr( $c['label_ur'] ) . '" data-en="' . esc_attr( $c['label'] ) . '"' : '' ) . '>' . esc_html( $c['label'] ) . '</th>', $r['columns'] ) );
 		$rows = '';
 		$labels = array_column( $r['columns'], 'label' );
 		foreach ( $r['rows'] as $row ) {
@@ -621,7 +621,7 @@ final class Wattlyst_Render {
 		return '<tr class="wl-load-row">' .
 			'<td><label class="screen-reader-text" for="' . esc_attr( "$fid-$r-id" ) . '">Appliance</label><select id="' . esc_attr( "$fid-$r-id" ) . '" data-k="id">' . $opts . '</select></td>' .
 			$cell( 'watts', $watts, 'Watts' ) . ( empty( $f['start'] ) ? '' : $cell( 'start', isset( $row['start'] ) ? (string) $row['start'] : '', 'Starting watts', ' placeholder="auto"' ) ) . $cell( 'qty', $qty, 'Quantity', ' size="3"' ) . ( empty( $f['length'] ) ? $cell( 'hours', $hours, 'Hours a day', ' size="4"' ) : $cell( 'length', isset( $row['length'] ) ? (string) $row['length'] : '', 'Cable length in metres', ' size="4"' ) ) .
-			'<td><button type="button" class="wl-remove-row" aria-label="Remove this ' . ( empty( $f['length'] ) ? 'appliance' : 'circuit' ) . '">&times;</button></td></tr>';
+			'<td><button type="button" class="wl-remove-row" aria-label="' . esc_attr( $n < 0 ? 'Remove this ' . ( empty( $f['length'] ) ? 'appliance' : 'circuit' ) : 'Remove ' . $name ) . '">&times;</button></td></tr>';
 	}
 
 	private function field( string $prefix, array $f ): string {
@@ -660,9 +660,10 @@ final class Wattlyst_Render {
 		}
 		// Home: one sentence per step, the first three shown and the rest behind a toggle (all of it stays in the HTML);
 		// the browser splits its live text the same way (wattlyst-extra.js drawTable).
-		$li = implode( '', array_map( static fn( $x ) => '<li>' . esc_html( $x ) . '</li>', preg_split( '/(?<=\.)\s+(?=[A-Z])/u', $how['text'] ) ) );
-		return '<section class="wl-how wl-how-steps"><h2>How this result was calculated</h2><input type="checkbox" id="wl-how-all" class="wl-tg"><ol data-wl-how data-wl-steps>' . $li . '</ol>' .
-			'<label for="wl-how-all" class="wl-tg-l"><span>Show every step</span><span>Show fewer steps</span></label></section>';
+		// The rest sit in a <details> (expanded/collapsed for screen readers, works without JavaScript; audit 2026-12-13 WL-284).
+		$li = array_map( static fn( $x ) => '<li>' . esc_html( $x ) . '</li>', preg_split( '/(?<=\.)\s+(?=[A-Z])/u', $how['text'] ) );
+		return '<section class="wl-how wl-how-steps"><h2>How this result was calculated</h2><ol data-wl-how data-wl-steps>' . implode( '', array_slice( $li, 0, 3 ) ) . '</ol>' .
+			'<details class="wl-more-steps"><summary><span>Show every step</span><span>Show fewer steps</span></summary><ol start="4" data-wl-rest>' . implode( '', array_slice( $li, 3 ) ) . '</ol></details></section>';
 	}
 
 	/** Home: the dated data behind the plan and the setup prices (the home page has no Sources list). */

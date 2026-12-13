@@ -34,7 +34,10 @@ export function loadsField(form, f, cfg, onChange) {
   };
   box.addEventListener('focusin', (e) => { if (e.target.matches('[data-k="id"]')) populate(e.target); });
   box.addEventListener('pointerdown', (e) => { if (e.target.matches('[data-k="id"]')) populate(e.target); });
+  // Each remove button names its row's appliance, so a screen reader can tell them apart (audit 2026-12-13 WL-284).
+  const name = (tr) => tr.querySelector('.wl-remove-row').setAttribute('aria-label', `Remove ${tr.querySelector('[data-k="id"]').selectedOptions[0]?.text}`);
   const fill = (tr) => {
+    name(tr);
     const id = tr.querySelector('[data-k="id"]').value;
     const a = cfg.data.appliances?.[id];
     if (!a) return;
@@ -73,7 +76,7 @@ export function loadsField(form, f, cfg, onChange) {
   box.addEventListener('change', (e) => {
     if (e.target.matches('[data-k="id"]')) { fill(e.target.closest('tr')); onChange(true); } else onChange(false);
   });
-  const rows = () => [...body.querySelectorAll('tr')].map((tr) => Object.fromEntries(['id', ...keys].map((k) => [k, tr.querySelector(`[data-k="${k}"]`).value.trim()])));
+  const rows = () => [...body.querySelectorAll('.wl-load-row')].map((tr) => Object.fromEntries(['id', ...keys].map((k) => [k, tr.querySelector(`[data-k="${k}"]`).value.trim()])));
   const set = (list) => { body.innerHTML = ''; list.slice(0, MAX_ROWS).forEach(add); cap(); };
   // ?load= rows: id~watts~qty~hours[~start][~length] (new columns last, so links made before them still read).
   const order = ['id', 'watts', 'qty', 'hours', 'start', 'length'];

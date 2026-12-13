@@ -1,6 +1,29 @@
 # Progress
 
-## Handoff for next phase (after audit 2026-12-13 fix Phase 2, solar/battery/wiring engine, v0.9.8) — written by the "Fix Phase 2 solar battery wiring engine" thread, 2026-12-13
+## Handoff for next phase (after audit 2026-12-13 fix Phase 3, homepage planner polish, v0.9.9) — written by the "Fix Phase 3 homepage planner" thread, 2026-12-13
+
+Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 3 fixed WL-266 to WL-273, WL-280, WL-281, WL-284, WL-296, the WL-297 text part and the H1 how rounding left by Phase 2. Next: Phase 4 (trust, text, small a11y) per `audit/fix-phases-2026-12-13.md` in the project folder. The Phase 1 and Phase 2 handoffs below still hold. Formulas live only in `specs/formulas.md` (section B "Battery-side draw", N7, "Home Power Planner", "Home Power Decision Engine" incl. the new "Result text and cards" bullet).
+
+**What is where**
+- Idle draw (WL-270): `engine/backup.js` `backup_compare` `draw(η)` (UPS bank, recharge, charger check, lithium need, refill panels) and `engine/planner.js` battery (`idle_w`, `battery_draw_kwh`; `backup_kwh` stays the load's own energy). Figure = data/appliances.json `ups-idle`; `tools/build.js` `pageAppliances` ships it on the backup and decision pages.
+- Decision text and cards (`engine/decision.js`): hybrid battery range, `hybrid_inverter_buy` (stdSize of `standard_inverter_kw`), UPS/combo replacements, `hybrid_provisional` (+ notice in `engine/messages.js` NOTICES, text in `engine/message-text.js`). Result cards read `pick_*` keys (optional outputs in `content/pages/H1.json`), set only for the recommended setup.
+- H1 content: answer (battery for the backup load), `next: N3`, N7 first in related, bill label "before FPA and QTA", how text with idle draw and `up2` inverter minimums, `result_table.caption_ur`.
+- Page: `Wattlyst_Render::tool()` prints `next_inline()` on the home too; `how( true )` = three steps + `<details class="wl-more-steps">` (CSS in wattlyst.css replaced the `.wl-tg` checkbox); `rtable()` th `data-ur`; "Your plan" `data-ur`; remove buttons named per appliance (`loads_row`, `wattlyst-loads.js` `name()`).
+- Browser: `assets/js/wattlyst-tool.js` list row errors in a `tr.wl-err-row` under the row (removed at the start of `show`), `?load=` scrolls to `.wl-out`/results, `loc()` swaps `content/labels-ur.json` `_words` in Roman Urdu, toggle swaps every `[data-ur]`; `wattlyst-extra.js` `drawTable` (Urdu caption/labels/words, marks read from the English value, steps split into the two lists).
+- D5 `solar_for_ac` and D6 `panel_for_12v` moved to `engine/solarac.js` (homepage JS budget: about 1 KB raw spare over the H1 chain now). `dataChecked` in the build lists the Solar Atlas source for solarac and pump pages again.
+- Tests: `tests/home-planner-phase3.test.js`; 4 new spec cases marked "Audit 2026-12-13 Phase 3" and 12 re-derived cases marked "Re-derived 2026-12-13 (audit 2026-12-13 WL-270)" in `specs/calculator-test-cases.json`.
+
+**Do not touch / watch**
+- Default home result changed: the UPS row is now 3 tubular units (two gave 3 h 52 min for 4 h), so the UPS and combo cost more; the hybrid stays the pick, marked provisional while the price lists show no hybrid inverter premium. Refreshing `data/component-prices.json` (WL-297 data part, still open) may remove the notice.
+- One idle figure for every UPS and hybrid inverter size is [ENGINEER].
+- Homepage JS raw budget (72 KB over the H1 chain): about 1 KB spare.
+
+**Open to-dos**
+- WL-297 data part: refresh hybrid vs on-grid inverter prices (component-prices.json, by hand or in the monthly routine).
+- The how text and decision sentences stay English in Roman Urdu mode (only labels, table and value words switch).
+- D16 how text with PWM (pre-existing) and installer suggestions S1-S6 remain as in the Phase 2 handoff.
+
+## Earlier handoff (after audit 2026-12-13 fix Phase 2, solar/battery/wiring engine, v0.9.8) — written by the "Fix Phase 2 solar battery wiring engine" thread, 2026-12-13
 
 Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 2 fixed WL-255 to WL-263, WL-278, WL-279. Next: Phase 3 (homepage planner polish) per `audit/fix-phases-2026-12-13.md` in the project folder. The Phase 1 handoff below still holds for bill data. Formulas and numbers are only in `specs/formulas.md` (sections D, W, "Battery bank count"), `data/defaults.json` and `data/cable-ampacity.json`.
 
@@ -1042,6 +1065,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-11-28 | /favicon.ico 404 fix (owner yes): brand icon copied to the site root on sync (owner file kept), WordPress fallback with 200, plugin v0.9.6 | done: tests green, local WordPress checked | PR pending |
 | 2026-12-13 | Audit 2026-12-13 fix Phase 1 (owner yes): bill data to December 2026 from NEPRA PDFs (Aug/Sep FCA, FFCA Rs 2.86 Dec-Feb on this month's units, QTA Dec-Feb Rs 1.1948, 1st quarter QTA verified), QTA default = current quarter on every bill page, F14 FFCA text + per-category FC/GST (F1 = F14), one sanctioned kW on bill pages and Bill Index, maintenance --strict in CI, F1 FAQ wording, newest month in F14/Bill Index H2s; suggestions 3 (slab line under the total), 4 (D10 net metering), 5 (protected above 200 units = unprotected bill + notice), 15 (dataset status lines), 20 (ToU note); OGRA fuel prices 12 Dec; solar panel and system prices refreshed (Toolsfluent and SheikhX dropped), tracker history; plugin v0.9.7 | done: tests green | PR #65 merged 2026-12-13 |
 | 2026-12-13 | Audit 2026-12-13 fix Phase 2 (owner yes, phases back to back): D5 panels refill the night battery (WL-255), W4 within-limit row + smallest cable within the limit + notice (WL-256), DC fuse ≥ 1.25 × current (WL-257), B4 accepts 48 V + 51.2 V / 25.6 V lithium (WL-258), D16 PWM panel check (WL-259), B4 parallel strings / high current notice (WL-260), W2/W3 method Auto (DC clipped, WL-261), heater/geyser MCB margin (WL-262), D7 usage bounds (WL-263), D5 inverter rounding (WL-278) and daylight hint (WL-279); D15 in its own module; plugin v0.9.8 | done: tests green, local WordPress checked, live checked | PR #67 merged 2026-12-13 |
+| 2026-12-13 | Audit 2026-12-13 fix Phase 3 (owner yes, phases back to back): list row errors under the row (WL-266), share link opens at the plan (WL-267), hybrid battery range (WL-268), UPS/combo replacements named (WL-269), idle draw in the planner and N7 (WL-270), bill before FPA and QTA label (WL-271), cards for the pick only (WL-272), Next step on the home (WL-273), Roman Urdu table/words (WL-280), hybrid inverter buy size + plain wording (WL-281), remove-button names + steps details (WL-284), home answer (WL-296), provisional hybrid notice (WL-297 text), H1 inverter rounding; D5/D6 in engine/solarac.js; plugin v0.9.9 | done: tests green, local WordPress checked | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.

@@ -247,15 +247,13 @@ body.error404 .entry-title{font-size:2.1rem;font-weight:800;line-height:1.18;let
 .wl-rtable tr.wl-rec td:first-child::before{content:"Recommended";display:block;width:max-content;margin:0 0 .3rem;padding:.1rem .55rem;border-radius:999px;background:var(--wl-accent-3);color:#fff;font-size:.72rem;letter-spacing:.03em}
 .wl-how-steps ol{margin:.25rem 0 .25rem;padding-left:1.4rem}
 .wl-how-steps li{margin:.3rem 0;line-height:1.55}
-.wl-tg{position:absolute;opacity:0;width:1px;height:1px}
-.wl-tg:not(:checked)~ol li:nth-child(n+4){display:none}
-.wl-tg-l{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--wl-accent-2);cursor:pointer}
-.wl-tg-l::before{content:"+";width:1.1rem}
-.wl-tg:checked~.wl-tg-l::before{content:"\2212"}
-.wl-tg:checked~.wl-tg-l span:first-child,.wl-tg:not(:checked)~.wl-tg-l span:last-child,.wl-how-steps ol[hidden]~.wl-tg-l{display:none}
-.wl-tg:focus-visible~.wl-tg-l{outline:3px solid var(--wl-ink);outline-offset:2px}
-.wl-how-steps:has(>ol[hidden])>.wl-tg{display:none}
-@media print{.wl-tg~ol li{display:list-item!important}.wl-tg-l{display:none!important}}
+.wl-more-steps summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--wl-accent-2);cursor:pointer;list-style:none}
+.wl-more-steps summary::-webkit-details-marker{display:none}
+.wl-more-steps summary::before{content:"+";width:1.1rem}
+.wl-more-steps[open] summary::before{content:"\2212"}
+.wl-more-steps[open] summary span:first-child,.wl-more-steps:not([open]) summary span:last-child,.wl-how-steps ol[hidden]~details{display:none}
+.wl-more-steps summary:focus-visible{outline:3px solid var(--wl-ink);outline-offset:2px}
+@media print{.wl-more-steps summary{display:none!important}}
 /* Every result table (home setups, N7, N17, N18) becomes one card per row on phones and tablets, the column name beside each value (data-l), so no answer column is off screen (audit WL-135). */
 @media (max-width:768px){
 .wl-rtable .wl-table-wrap{overflow:visible;border:0;box-shadow:none}
