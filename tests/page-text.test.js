@@ -125,7 +125,7 @@ test('WL-195: llms.txt carries each page answer; the home title names a searched
 test('WL-196 / WL-220 / WL-237: one installer term, the breaker margin on the hub, honest N2 meta, E3 label, 404 rule', () => {
   for (const p of live) assert.doesNotMatch(text(p.id), /DISCO-approved installer/, p.id);
   assert.match(text('D11'), /AEDB-certified installer/);
-  assert.match(byId.get('P-W').content.key_facts.join(' '), /× [\d.]+ for motors and compressors/);
+  assert.match(byId.get('P-W').content.key_facts.join(' '), /× [\d.]+ for motors, compressors, heaters and geysers/);
   assert.doesNotMatch(byId.get('N2').meta, /Crown|Fronus/);
   const e3 = byId.get('E3').content.tool;
   assert.match(e3.fields.find((f) => f.name === 'total_w').label, /running at the same time/);

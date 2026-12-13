@@ -1,6 +1,30 @@
 # Progress
 
-## Handoff for next phase (after audit 2026-12-13 fix Phase 1, bill data refresh, v0.9.7) — written by the "Fix Phase 1 bill data refresh" thread, 2026-12-13
+## Handoff for next phase (after audit 2026-12-13 fix Phase 2, solar/battery/wiring engine, v0.9.8) — written by the "Fix Phase 2 solar battery wiring engine" thread, 2026-12-13
+
+Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 2 fixed WL-255 to WL-263, WL-278, WL-279. Next: Phase 3 (homepage planner polish) per `audit/fix-phases-2026-12-13.md` in the project folder. The Phase 1 handoff below still holds for bill data. Formulas and numbers are only in `specs/formulas.md` (sections D, W, "Battery bank count"), `data/defaults.json` and `data/cable-ampacity.json`.
+
+**What is where**
+- D5 night refill (WL-255): `engine/solar.js` `solarSystem(..., refill)` (8th argument, only `solar_for_ac` passes it) returns `night_refill`, `refill_kwh`, `charge_eff`; `solar_for_ac` builds `energy_text` (the how's energy step). D3 off-grid and the D8 hybrid lists are unchanged. Content: `content/pages/D5.json` (`how` uses `{{out.energy_text}}`, optional output `refill_kwh`, example 4, FAQ, key fact, hints WL-279; inverter figures `up2`, WL-278; same `up2` fix in D3).
+- D15 moved to its own module `engine/pump.js` (`solar_for_pump`, same code) so the homepage chain stays under the 72 KB raw budget; `solarSystem` is now exported from solar.js. Registered in `engine/index.js` and `tools/build.js` `ENGINE_MODULES`/`MODULE_DATA`.
+- D7 bounds (WL-263): `solar_size` errors `monthly_units_too_large` / `daily_kwh_too_large` with the limit from data/defaults.json `solar_units_month_max`, `solar_kwh_day_max`.
+- Wiring (`engine/wiring.js`): `breakerFor` takes the margin for every DC feed (WL-257) and for the load types in data/cable-ampacity.json `breaker_margin_load_types`, which now include `resistive` (WL-262). `methodFor`: method `auto` (W2/W3 default option) or blank = data `default_method` (AC B1, DC C, WL-261). `voltage_drop` returns `drop_over_limit` + `area_for_limit_mm2` (WL-256); W4 shows `within_limit` and that size.
+- B4 (`engine/battery.js` `battery_bank`): `blocks()` counts 12 V / 12.8 V blocks (data `battery_nominal_classes_v`, WL-258), returns `bank_v`; flags `many_strings` / `bank_current_high` → one notice `bank_hard_to_build` (WL-260; limits `max_parallel_strings_lead_acid`, `bank_current_max_a`, `bank_v_high`).
+- D16 PWM (`engine/solartools.js`): `pwm_max_w`, `pwm_panels_mismatch` notice (factor `pwm_panel_match_factor`, WL-259).
+- Notices: `engine/messages.js` NOTICES (`drop_over_limit`, `pwm_panels_mismatch`, `bank_hard_to_build`), texts in `engine/message-text.js`. Roman Urdu labels for the new outputs in `content/labels-ur.json`.
+- Tests: 19 new spec cases marked "Audit 2026-12-13 Phase 2" and 9 re-derived cases marked "Re-derived 2026-12-13 (audit WL-257/261/262)" in `specs/calculator-test-cases.json`; `tests/page-text.test.js` hub margin wording.
+
+**Do not touch / watch**
+- Homepage JS raw budget (72 KB over the H1 chain): about 1 KB spare after moving D15 out. Any byte on solar.js, sizing.js, prices.js, bill.js, backup.js, planner.js or decision.js counts.
+- The new limits and the DC/resistive margin are AI Engineer Reviewer decisions marked [ENGINEER] in data `engineer_confirm`; the PEC engineer should confirm them.
+- DC battery cables now default to method C: a 3 kW 24 V feed gets a 200 A fuse and 95 mm² (was 160 A, 120 mm² in conduit).
+
+**Open to-dos**
+- H1 how text still prints `inverter_kw_load|2` and `inverter_kw_array|2` (1.81 vs 1.82 kW, the WL-278 pattern): Phase 3 owns H1.
+- D16 how text prints the MPPT sentence with the PWM result when PWM is picked (pre-existing; template text, not engine).
+- Installer suggestions S1-S6 of the Dec audit (worst-month D3, surge on D3 inverter, Peukert, C5 headroom, 12 V on AC pages) are not done: only if the owner picks them.
+
+## Earlier handoff (after audit 2026-12-13 fix Phase 1, bill data refresh, v0.9.7) — written by the "Fix Phase 1 bill data refresh" thread, 2026-12-13
 
 Owner approved (13 Dec 2026) Phase 1 of the 13 Dec audit plus suggestions 3, 4, 5, 15, 20 (2 and 8 are owner to-dos in `audit/2026-12-13/owner-todo-links-and-review.md` in the project folder). Next: Phase 2 (solar/battery/wiring, [ENGINEER]) per `audit/fix-phases-2026-12-13.md`. Owner advice of 28 Nov still holds: no sitewide template changes; data changes are fine.
 
@@ -1016,7 +1040,8 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-11-10 | GSC audit part 1 (#4 #5 #7 #10 #11): answer-number titles/metas and a Quick answer on H3 C6 C7 H4 H5 B3 E4, two Roman Urdu FAQ items each, hubs P-A P-E P-W as task directories with broad titles, in-text links to 20 weakly linked pages, plugin v0.9.4 | done: tests green | PR pending |
 | 2026-11-22 | GSC audit part 2 batch 1 (owner yes): own section order and page-named H2s on H3 C6 H4 C7 H5 C5 E4 B3 E3 N4 H7 N8 D15 N9 N18 (content `layout`, how + formula in one section), shared template kept on the other pages, plugin v0.9.5 | done: tests green | PR pending |
 | 2026-11-28 | /favicon.ico 404 fix (owner yes): brand icon copied to the site root on sync (owner file kept), WordPress fallback with 200, plugin v0.9.6 | done: tests green, local WordPress checked | PR pending |
-| 2026-12-13 | Audit 2026-12-13 fix Phase 1 (owner yes): bill data to December 2026 from NEPRA PDFs (Aug/Sep FCA, FFCA Rs 2.86 Dec-Feb on this month's units, QTA Dec-Feb Rs 1.1948, 1st quarter QTA verified), QTA default = current quarter on every bill page, F14 FFCA text + per-category FC/GST (F1 = F14), one sanctioned kW on bill pages and Bill Index, maintenance --strict in CI, F1 FAQ wording, newest month in F14/Bill Index H2s; suggestions 3 (slab line under the total), 4 (D10 net metering), 5 (protected above 200 units = unprotected bill + notice), 15 (dataset status lines), 20 (ToU note); OGRA fuel prices 12 Dec; solar panel and system prices refreshed (Toolsfluent and SheikhX dropped), tracker history; plugin v0.9.7 | done: tests green | PR pending |
+| 2026-12-13 | Audit 2026-12-13 fix Phase 1 (owner yes): bill data to December 2026 from NEPRA PDFs (Aug/Sep FCA, FFCA Rs 2.86 Dec-Feb on this month's units, QTA Dec-Feb Rs 1.1948, 1st quarter QTA verified), QTA default = current quarter on every bill page, F14 FFCA text + per-category FC/GST (F1 = F14), one sanctioned kW on bill pages and Bill Index, maintenance --strict in CI, F1 FAQ wording, newest month in F14/Bill Index H2s; suggestions 3 (slab line under the total), 4 (D10 net metering), 5 (protected above 200 units = unprotected bill + notice), 15 (dataset status lines), 20 (ToU note); OGRA fuel prices 12 Dec; solar panel and system prices refreshed (Toolsfluent and SheikhX dropped), tracker history; plugin v0.9.7 | done: tests green | PR #65 |
+| 2026-12-13 | Audit 2026-12-13 fix Phase 2 (owner yes, phases back to back): D5 panels refill the night battery (WL-255), W4 within-limit row + smallest cable within the limit + notice (WL-256), DC fuse ≥ 1.25 × current (WL-257), B4 accepts 48 V + 51.2 V / 25.6 V lithium (WL-258), D16 PWM panel check (WL-259), B4 parallel strings / high current notice (WL-260), W2/W3 method Auto (DC clipped, WL-261), heater/geyser MCB margin (WL-262), D7 usage bounds (WL-263), D5 inverter rounding (WL-278) and daylight hint (WL-279); D15 in its own module; plugin v0.9.8 | done: tests green, local WordPress checked | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.

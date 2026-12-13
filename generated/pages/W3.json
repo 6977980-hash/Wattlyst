@@ -38,7 +38,7 @@
    "url": "/wiring/breaker-size-calculator/"
   }
  ],
- "modified": "2026-11-01",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -67,7 +67,7 @@
    {
     "h2": "C curve vs B curve: which should I use?",
     "p": [
-     "The curve sets how much current makes the MCB trip instantly on a short circuit or a start surge, as a multiple of its rating. Type B trips at three to five times: a 16 A type B trips instantly between 48 A and 80 A. Type C trips at five to ten times: a 16 A type C between 80 A and 160 A. Type D trips at ten to twenty times and is for welders, transformers and big motors.",
+     "The curve sets how much current makes the MCB trip instantly on a short circuit or a start surge, as a multiple of its rating. Type B trips at three to five times: a 20 A type B trips instantly between 60 A and 100 A. Type C trips at five to ten times: a 16 A type C between 80 A and 160 A. Type D trips at ten to twenty times and is for welders, transformers and big motors.",
      "Use B for lighting, heaters, geysers and irons, where there is no surge and the lower trip point protects thin cables better. Use C for ACs, fridges, water pumps and socket circuits that may feed a motor. Both protect against overload in the same way; the curve only changes the instant-trip point."
     ]
    },
@@ -93,11 +93,11 @@
    },
    {
     "q": "How much load can a 20 A MCB take?",
-    "a": "About 3,000 W of sockets or heaters on a 230 V circuit: that load draws 16.3 A and takes a 20 A type C MCB on 4 mm² (7/36) cable. A 16 A MCB suits about 2,000 W and a 32 A MCB about 5,500 W."
+    "a": "About 3,000 W of sockets on a 230 V circuit: that load draws 16.3 A and takes a 20 A type C MCB on 4 mm² (7/36) cable. A 16 A MCB suits about 2,000 W and a 32 A MCB about 5,500 W."
    },
    {
     "q": "What MCB for a 3,000 W geyser?",
-    "a": "16 A type B: the geyser draws 13 A with no surge, on 2.5 mm² (7/29) cable."
+    "a": "20 A type B: the geyser draws 13 A with no surge, but for hours, so the breaker is chosen at 16.3 A with the 1.25 margin, on 4 mm² (7/36) cable."
    },
    {
     "q": "What is the MCB rating for lights?",
@@ -121,9 +121,9 @@
    }
   ],
   "key_facts": [
-   "MCB rating = the next standard size above the design current (watts ÷ volts ÷ power factor, × 1.25 for motors and compressors); standard domestic MCBs run from 6 A to 63 A.",
+   "MCB rating = the next standard size above the design current (watts ÷ volts ÷ power factor, × 1.25 for motors, compressors, heaters and geysers); standard domestic MCBs run from 6 A to 63 A.",
    "Type B trips instantly at three to five times its rating, type C at five to ten times, type D at ten to twenty times (IEC 60898-1): a 16 A type C trips instantly between 80 A and 160 A.",
-   "Motors, compressors and inverter ACs get an MCB chosen at design current × 1.25 so it does not trip on long full-load running; a 1.5 ton inverter AC therefore gets a 16 A type C on 2.5 mm² cable.",
+   "Motors, compressors, inverter ACs, heaters and geysers get an MCB chosen at design current × 1.25 so it does not trip on long full-load running in hot rooms; a 1.5 ton inverter AC therefore gets a 16 A type C on 2.5 mm² cable.",
    "The cable must always be rated above the MCB, so the MCB protects the cable: minimum 6 A MCB on 1 mm² (3/29) for lighting and 2.5 mm² (7/29) for sockets and ACs."
   ],
   "mistakes": [
@@ -197,7 +197,7 @@
        "Welder, transformer"
       ]
      ],
-     "hint": "Sets the trip curve (B, C or D) and whether the breaker gets a margin for a motor-type load."
+     "hint": "Sets the trip curve (B, C or D) and whether the breaker gets a margin for a motor-type, heater or geyser load."
     },
     {
      "name": "mode",
@@ -237,7 +237,7 @@
      "unit": "×",
      "default": 1.25,
      "advanced": true,
-     "hint": "Applied to the breaker for motor-type loads and to the cable for every load."
+     "hint": "Applied to the breaker for motor-type, heater and geyser loads and DC battery feeds, and to the cable for every load."
     },
     {
      "name": "ambient_c",
@@ -258,9 +258,13 @@
      "name": "method",
      "label": "How the cable is installed",
      "type": "select",
-     "default": "B1",
+     "default": "auto",
      "advanced": true,
      "options": [
+      [
+       "auto",
+       "Auto: in the wall for AC, clipped on the surface for DC"
+      ],
       [
        "B1",
        "In conduit inside the wall"
@@ -269,7 +273,8 @@
        "C",
        "Clipped on the surface"
       ]
-     ]
+     ],
+     "hint": "Auto rates house AC wiring as cable in conduit inside the wall and a DC battery lead as a short cable clipped on a surface, the usual way each is laid. Pick a method if yours differs."
     }
    ],
    "fixed_inputs": {},
@@ -315,8 +320,8 @@
     }
    ],
    "how": {
-    "tpl": "Design current = {{out.watts}} W ÷ ({{out.k|2}} × {{out.volts}} V × {{out.pf|2}} power factor) = {{out.ib_a|1}} A (the first factor is one for single phase, root three for three phase). Breaker design current = {{out.breaker_design_a|1}} A (× {{out.margin|2}} only for motors, compressors, ACs and welders). Next standard MCB = {{out.breaker_a|int}} A, type {{out.curve|raw}}, which trips instantly between {{out.trip_min_a|int}} A and {{out.trip_max_a|int}} A. The cable must be rated at least {{out.min_cable_a|1}} A and be at least {{out.min_mm2|1}} mm²: {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}), rated {{out.ampacity_a|int}} A for this installation ({{out.ampacity_30c_a|int}} A in the IEC table × {{out.derate|2}} for {{out.ambient_c}} °C air and {{out.circuits}} circuit in the conduit).",
-    "text": "Design current = 2,000 W ÷ (1 × 230 V × 0.8 power factor) = 10.9 A (the first factor is one for single phase, root three for three phase). Breaker design current = 10.9 A (× 1.25 only for motors, compressors, ACs and welders). Next standard MCB = 16 A, type C, which trips instantly between 80 A and 160 A. The cable must be rated at least 16 A and be at least 2.5 mm²: 2.5 mm² (7/29), rated 19 A for this installation (24 A in the IEC table × 0.79 for 45 °C air and 1 circuit in the conduit)."
+    "tpl": "Design current = {{out.watts}} W ÷ ({{out.k|2}} × {{out.volts}} V × {{out.pf|2}} power factor) = {{out.ib_a|1}} A (the first factor is one for single phase, root three for three phase). Breaker design current = {{out.breaker_design_a|1}} A (× {{out.margin|2}} for motors, compressors, ACs, welders, heaters and geysers, which run near full current for hours, and for DC battery feeds). Next standard MCB = {{out.breaker_a|int}} A, type {{out.curve|raw}}, which trips instantly between {{out.trip_min_a|int}} A and {{out.trip_max_a|int}} A. The cable must be rated at least {{out.min_cable_a|1}} A and be at least {{out.min_mm2|1}} mm²: {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}), rated {{out.ampacity_a|int}} A for this installation ({{out.ampacity_30c_a|int}} A in the IEC table × {{out.derate|2}} for {{out.ambient_c}} °C air and {{out.circuits}} circuit in the conduit).",
+    "text": "Design current = 2,000 W ÷ (1 × 230 V × 0.8 power factor) = 10.9 A (the first factor is one for single phase, root three for three phase). Breaker design current = 10.9 A (× 1.25 for motors, compressors, ACs, welders, heaters and geysers, which run near full current for hours, and for DC battery feeds). Next standard MCB = 16 A, type C, which trips instantly between 80 A and 160 A. The cable must be rated at least 16 A and be at least 2.5 mm²: 2.5 mm² (7/29), rated 19 A for this installation (24 A in the IEC table × 0.79 for 45 °C air and 1 circuit in the conduit)."
    },
    "submit": "Calculate",
    "notice": "",
@@ -328,6 +333,7 @@
     "cable_size_unknown": "Pick a standard cable size.",
     "load_above_standard_breakers": "This load needs more than the largest single-phase MCB. Split it into separate circuits or ask a licensed electrician about a three-phase connection.",
     "dc_load_above_cable_table": "This battery current is above the largest cable in our table. Do not split a battery feed into separate circuits: use a higher battery voltage (it lowers the current) or have a licensed electrician design the busbars, parallel cables and fusing.",
+    "drop_over_limit": "The voltage drop is above the limit you chose, so this cable is too thin for this run. Use the cable size shown as within the limit, a shorter run, or (for solar strings) more panels in series for a higher voltage.",
     "load_above_cable_table": "This load is above the largest cable in our table. Split it into separate circuits and consult a licensed electrician.",
     "ambient_out_of_range": "Enter an air temperature around the cable between 10 and 60 °C.",
     "circuits_out_of_range": "Enter how many circuits share the conduit or bundle, from 1 to 20.",
@@ -354,7 +360,7 @@
    },
    {
     "title": "3,000 W electric geyser",
-    "text": "3,000 W ÷ (230 V × 1) = 13 A, so a 16 A type B MCB: no surge, so the B curve's lower instant trip (48 to 80 A) protects the cable better. Cable rated at least 16.3 A: 2.5 mm² (7/29)."
+    "text": "3,000 W ÷ (230 V × 1) = 13 A; a geyser heats for hours, so × 1.25 = 16.3 A and a 20 A type B MCB: no surge, so the B curve's lower instant trip (60 to 100 A) protects the cable better. Cable rated at least 20 A: 4 mm² (7/36)."
    },
    {
     "title": "Lighting circuit of 400 W",
@@ -437,7 +443,7 @@
     ]
    ]
   },
-  "answer": "A 2,000 W socket circuit on 230 V draws 10.9 A, so the MCB is the next standard size up: 16 A, type C, on at least 2.5 mm² (7/29) copper cable. MCB rating = next standard size above watts ÷ (volts × power factor); motor-type loads add a 1.25 × margin, and the curve follows the load type.",
+  "answer": "A 2,000 W socket circuit on 230 V draws 10.9 A, so the MCB is the next standard size up: 16 A, type C, on at least 2.5 mm² (7/29) copper cable. MCB rating = next standard size above watts ÷ (volts × power factor); motor-type, heater and geyser loads add a 1.25 × margin, and the curve follows the load type.",
   "formula": {
    "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor loads); I_z ≥ max(I_b × margin, I_n)",
    "lines": [
@@ -489,7 +495,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/breaker-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -559,7 +565,7 @@
       "name": "How much load can a 20 A MCB take?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "About 3,000 W of sockets or heaters on a 230 V circuit: that load draws 16.3 A and takes a 20 A type C MCB on 4 mm² (7/36) cable. A 16 A MCB suits about 2,000 W and a 32 A MCB about 5,500 W."
+       "text": "About 3,000 W of sockets on a 230 V circuit: that load draws 16.3 A and takes a 20 A type C MCB on 4 mm² (7/36) cable. A 16 A MCB suits about 2,000 W and a 32 A MCB about 5,500 W."
       }
      },
      {
@@ -567,7 +573,7 @@
       "name": "What MCB for a 3,000 W geyser?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "16 A type B: the geyser draws 13 A with no surge, on 2.5 mm² (7/29) cable."
+       "text": "20 A type B: the geyser draws 13 A with no surge, but for hours, so the breaker is chosen at 16.3 A with the 1.25 margin, on 4 mm² (7/36) cable."
       }
      },
      {

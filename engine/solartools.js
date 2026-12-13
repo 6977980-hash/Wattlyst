@@ -2,7 +2,7 @@
 // solar.js so each tool page loads only the code it needs.
 import { calculator, CalcError, has, pos, frac, nonneg, dflt, num } from './core.js';
 
-/** MPPT: A = P_array / V_battery × margin. PWM: A = Isc × N_parallel × margin. */
+/** MPPT: A = P_array / V_battery × margin. PWM: A = Isc × N_parallel × margin, notice when the panel watts do not suit PWM. */
 export const charge_controller = calculator((i, d) => {
   const type = i.type ?? 'mppt';
   const margin = num(i, 'margin', { def: dflt(d, 'margin'), min: 1, max: dflt(d, 'margin_max') });
@@ -18,8 +18,18 @@ export const charge_controller = calculator((i, d) => {
     const n_parallel = num(i, 'n_parallel', { def: 1, min: 1 });
     if (!Number.isInteger(n_parallel)) throw new CalcError('n_parallel_must_be_whole', 'n_parallel');
     echo = { isc: pos(i, 'isc'), n_parallel };
-    if (has(i, 'panel_w')) pos(i, 'panel_w'); // not used for PWM, still checked (WL-223)
     amps = echo.isc * n_parallel * margin;
+    // The panel watts do not size a PWM controller, but they show whether the panels suit one: a PWM controller holds
+    // the panels at the battery voltage, so panel W above Isc × strings × battery V × pwm_panel_match_factor means panels
+    // wired for a higher voltage (use MPPT) or a wrong Isc (audit 2026-12-13 WL-259, [ENGINEER]).
+    if (has(i, 'panel_w')) {
+      const panel_w = pos(i, 'panel_w');
+      if (has(i, 'battery_v')) {
+        const battery_v = pos(i, 'battery_v');
+        const pwm_max_w = echo.isc * n_parallel * battery_v * dflt(d, 'pwm_panel_match_factor');
+        Object.assign(echo, { panel_w, battery_v, pwm_max_w, pwm_panels_mismatch: panel_w > pwm_max_w + 1e-9 });
+      }
+    }
   } else throw new CalcError('type_invalid', 'type');
   const sizes = dflt(d, 'standard_controller_a');
   const standard_a = sizes.find((s) => s >= amps - 1e-9);

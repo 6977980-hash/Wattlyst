@@ -41,6 +41,15 @@ function currentFor(battery_w, volts, ah, chemistry, d) {
   return { battery_a, cutoff_a: battery_a / dflt(d, 'dc_cutoff_ratio'), c_rate, max_c_rate, high_c_rate: c_rate > max_c_rate + 1e-9 };
 }
 
+/** Nominal 12 V-class blocks in a voltage: v ÷ 12 (lead-acid) or v ÷ 12.8 (LiFePO4), from data battery_nominal_classes_v. */
+function blocks(v, d) {
+  for (const c of dflt(d, 'battery_nominal_classes_v')) {
+    const n = v / c;
+    if (n >= 1 - 1e-9 && Math.abs(n - Math.round(n)) < 1e-9) return Math.round(n);
+  }
+  return NaN;
+}
+
 /** t_h = (Ah × V_bank × DoD) / P_bat, P_bat = P_load / η_inv + P_idle. DC load: pass inverter_eff = 1. */
 export const battery_runtime = calculator((i, d) => {
   const ah = pos(i, 'ah');
@@ -66,13 +75,21 @@ export const battery_bank = calculator((i, d) => {
   if (has(i, 'battery_ah')) {
     const battery_ah = pos(i, 'battery_ah');
     const battery_v = pos(i, 'battery_v');
-    const series = volts / battery_v;
-    if (Math.abs(series - Math.round(series)) > 1e-9) throw new CalcError('bank_voltage_not_multiple_of_battery', 'battery_v');
+    // Batteries in series: counted in 12 V lead-acid / 12.8 V lithium blocks, so a 48 V inverter takes four 12 V
+    // blocks, two 25.6 V or one 51.2 V pack (audit 2026-12-13 WL-258).
+    const series = blocks(volts, d) / blocks(battery_v, d);
+    if (!(series >= 1) || Math.abs(series - Math.round(series)) > 1e-9) throw new CalcError('bank_voltage_not_multiple_of_battery', 'battery_v');
     const strings = ceilSafe(ah_required / battery_ah);
-    Object.assign(out, { battery_ah, battery_v, series: Math.round(series), strings, batteries: strings * Math.round(series) });
+    Object.assign(out, { battery_ah, battery_v, series: Math.round(series), strings, batteries: strings * Math.round(series), bank_v: Math.round(series) * battery_v });
   }
   // The current is checked against the bank that is bought (whole strings), else the Ah needed.
-  return { ...out, ...currentFor(w.battery_w, volts, out.strings ? out.strings * out.battery_ah : ah_required, chemistry, d) };
+  const cur = currentFor(w.battery_w, volts, out.strings ? out.strings * out.battery_ah : ah_required, chemistry, d);
+  // A bank installers would not build (WL-260, [ENGINEER]): too many lead-acid strings in parallel, or a very high
+  // current on a bank below 48 V (a higher bank voltage is the fix).
+  const lead = chemistry !== 'lifepo4';
+  const many_strings = lead && out.strings > dflt(d, 'max_parallel_strings_lead_acid');
+  const bank_current_high = cur.battery_a > dflt(d, 'bank_current_max_a') + 1e-9 && blocks(volts, d) < blocks(dflt(d, 'bank_v_high'), d);
+  return { ...out, ...cur, many_strings, bank_current_high };
 });
 
 /** t_recharge = (Ah × DoD) / (I_charge × η_chg); fully recharged if t_recharge ≤ grid hours between outages. */

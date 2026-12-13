@@ -52,9 +52,12 @@ export const solar_size = calculator((i, d) => {
   const echo = {}; // the monthly units entered, for the page text (audit WL-23)
   if (has(i, 'daily_kwh')) {
     daily_kwh = pos(i, 'daily_kwh');
+    // A home or business ceiling: a bigger number is a typing mistake, not a solar system (WL-263).
+    if (daily_kwh > dflt(d, 'solar_kwh_day_max')) throw new CalcError('daily_kwh_too_large', 'daily_kwh', dflt(d, 'solar_kwh_day_max'));
     if (has(i, 'monthly_units')) echo.usage_both = true; // both boxes filled: the daily figure wins, and the page says so (WL-222)
   } else {
     echo.monthly_units = pos(i, 'monthly_units', undefined, 'usage_required');
+    if (echo.monthly_units > dflt(d, 'solar_units_month_max')) throw new CalcError('monthly_units_too_large', 'monthly_units', dflt(d, 'solar_units_month_max'));
     daily_kwh = echo.monthly_units / dflt(d, 'days_per_month');
   }
   const y = yieldFor(i, d);
@@ -125,7 +128,7 @@ export const panel_for_12v = calculator((i, d) => {
  * beside the grid, so it is sized by the array alone, kWp × 1000 / ratio_max, and needs no surge rating.
  * `series` (D15): panels are bought in whole strings of that many panels in series.
  */
-function solarSystem(daily_kwh, running_w, surge_w, i, d, power = true, series = 0) {
+export function solarSystem(daily_kwh, running_w, surge_w, i, d, power = true, series = 0, refill = false) {
   const y = yieldFor(i, d);
   const panel_w = pos(i, 'panel_w', dflt(d, 'panel_w'));
   const pr = frac(i, 'pr', dflt(d, 'pr'));
@@ -148,6 +151,13 @@ function solarSystem(daily_kwh, running_w, surge_w, i, d, power = true, series =
     const load_kwh = Math.max(daily_kwh, night_kwh);
     array_kwh = load_kwh - night_kwh + night_kwh / (bat.inverter_eff * charge_eff);
     offgrid = { off_grid: true, charge_eff, battery_inverter_eff: bat.inverter_eff, load_kwh, day_kwh: load_kwh - night_kwh };
+  } else if (refill && bat) {
+    // D5 (audit 2026-12-13 WL-255, [ENGINEER]): the daytime energy excludes the night hours, so the panels must make the
+    // day's units AND refill the night battery: E_array = E_day + E_night / (η_inv × η_charge).
+    const charge_eff = frac(i, 'charge_eff', bat.dod > dflt(d, 'dod_lead_acid') ? dflt(d, 'charge_eff_lifepo4') : dflt(d, 'charge_eff_lead_acid'));
+    const refill_kwh = night_kwh / (bat.inverter_eff * charge_eff);
+    array_kwh = daily_kwh + refill_kwh;
+    offgrid = { night_refill: true, charge_eff, battery_inverter_eff: bat.inverter_eff, refill_kwh };
   }
   // Energy: the array must make the day's kWh. Power: where it applies, at midday it must also carry the running
   // load (kWp × PR ≥ P_run); kw_power is still returned for the pages that show it next to the energy rule.
@@ -198,14 +208,22 @@ function solarSystem(daily_kwh, running_w, surge_w, i, d, power = true, series =
 /**
  * D5: solar to run an air conditioner. Daily kWh = average draw (avg_w, else running watts) × hours;
  * array = max(energy-based, power-based) so the AC runs on sun alone at midday; inverter ≥ running × margin, surge ≥ starting.
+ * Night hours on a battery: the array energy adds the battery's refill, E_night ÷ (η_inv × η_charge) (WL-255).
  */
 export const solar_for_ac = calculator((i, d) => {
   const ac = appliance(d, i.ac, 'ac');
   const hours = num(i, 'hours', { def: ac.typical_hours_per_day ?? 0, min: 0, max: 24 });
   const avg_w = ac.avg_w ?? ac.running_w;
   const daily_kwh = (avg_w * hours) / 1000;
+  const sys = solarSystem(daily_kwh, ac.running_w, ac.starting_w, i, d, true, 0, true);
+  // The energy step of the how text, built here because it differs with and without night hours (WL-255).
+  const f = (v, s = '2') => fmt(v, s);
+  const per_kw = `${f(sys.yield_kwh_per_kwp_day, '1')} units per kW per day in your city = ${f(sys.kw_energy)} kW`;
+  const energy_text = sys.night_refill
+    ? `Energy: the panels make the AC's ${f(daily_kwh, '1')} units by day and refill the night battery, ${f(sys.night_kwh, '1')} kWh ÷ (${f(sys.battery_inverter_eff, 'pct')} inverter × ${f(sys.charge_eff, 'pct')} charging) = ${f(sys.refill_kwh, '1')} units, so ${f(sys.array_kwh, '1')} units a day ÷ ${per_kw}.`
+    : `Energy: ${f(daily_kwh, '1')} units ÷ ${per_kw}.`;
   // A blank hours box takes the AC's typical hours: the result says so (WL-221).
-  return { ac: i.ac.trim(), ac_name: ac.name, ac_run_w: ac.running_w, ac_start_w: ac.starting_w, ac_avg_w: avg_w, hours, ...solarSystem(daily_kwh, ac.running_w, ac.starting_w, i, d), ...(has(i, 'hours') ? {} : { typical_used: true }) };
+  return { ac: i.ac.trim(), ac_name: ac.name, ac_run_w: ac.running_w, ac_start_w: ac.starting_w, ac_avg_w: avg_w, hours, ...sys, energy_text, ...(has(i, 'hours') ? {} : { typical_used: true }) };
 });
 
 /**
@@ -218,41 +236,4 @@ export const solar_from_loads = calculator((i, d) => {
   const daily_kwh = rows.reduce((s, r) => s + r.energy_w * r.qty * r.hours, 0) / 1000;
   if (!(daily_kwh > 0)) throw new CalcError('loads_hours_required', 'loads'); // its own code: a plain "hours" box gets the field message (WL-226)
   return { appliances: rows.length, ...solarSystem(daily_kwh, running_w, surge_w, i, d, bool(i.off_grid)) };
-});
-
-/**
- * D15: solar for a tubewell / water pump run by a solar pump drive (VFD), no battery.
- * Pump input W = HP × 745.7 / motor efficiency (formulas.md A); daily kWh = input W × pumping hours;
- * array from the solar-system rule (energy and midday power), bought in whole strings: the drive gives the motor its
- * rated voltage only when the string's hot Vmp reaches pump_dc_bus_factor × motor V, so series = ceil(that ÷ panel hot Vmp)
- * (WL-172, [ENGINEER]). The drive soft-starts, so surge = running; drive ≥ max(input W × margin, motor kW), next standard
- * VFD size (WL-174); a larger array is clipped by the drive at midday [ENGINEER].
- */
-export const solar_for_pump = calculator((i, d) => {
-  const hp = pos(i, 'hp');
-  const motor_eff = frac(i, 'motor_eff', dflt(d, 'motor_eff'));
-  const hours = num(i, 'hours', { gt: 0, max: 24 });
-  const motor_v = num(i, 'motor_v', { def: dflt(d, 'v_3ph'), min: 100, max: 1000 });
-  // Only the listed motor voltages: the drive's DC limit is known for those (data pump_motor_v, vfd_max_dc_v).
-  if (!dflt(d, 'pump_motor_v').includes(motor_v)) throw new CalcError('motor_v_invalid', 'motor_v');
-  const pump_w = (hp * dflt(d, 'w_per_hp')) / motor_eff;
-  const v = panelVolts(d);
-  const bus_v = dflt(d, 'pump_dc_bus_factor') * motor_v;
-  // Panels in series: enough for the drive's DC bus on a hot afternoon, but never above its maximum DC input on a cold
-  // morning (data vfd_max_dc_v by motor voltage, Engineer Reviewer 2026-10-21); the cap wins and is flagged.
-  const vmax = dflt(d, 'vfd_max_dc_v').find(([mv]) => mv >= motor_v - 1e-9)?.[1] ?? dflt(d, 'vfd_max_dc_v').at(-1)[1];
-  const need = ceilSafe(bus_v / v.vmp_hot);
-  const cap = Math.max(1, Math.floor(vmax / v.voc_cold + 1e-9));
-  const sys = solarSystem((pump_w * hours) / 1000, pump_w, pump_w, i, d, true, Math.min(need, cap));
-  const motor_kw = (hp * dflt(d, 'w_per_hp')) / 1000;
-  const drive_kw = Math.max(sys.inverter_kw_load, motor_kw);
-  const drive_pick_kw = stdSize(dflt(d, 'standard_vfd_kw'), drive_kw);
-  const { inverter_text, inverter_pick_kw, inverter_above_standard_sizes, inverter_buy, ...rest } = sys;
-  return {
-    hp, motor_eff, hours, motor_v, pump_w, pump_kw: pump_w / 1000, motor_kw, ...rest, drive_kw, bus_v,
-    string_vmp_hot_v: sys.series * v.vmp_hot, string_voc_cold_v: sys.series * v.voc_cold, panel_vmp_hot_v: v.vmp_hot,
-    drive_max_dc_v: vmax, ...(need > cap ? { string_below_bus: true } : {}),
-    drive_buy: buyKw(drive_pick_kw, drive_kw, 'one larger drive for this motor; ask the supplier'),
-    ...(drive_pick_kw === undefined ? { drive_above_standard_sizes: true } : { drive_pick_kw, array_drive_ratio: sys.installed_kw / drive_pick_kw }),
-  };
 });

@@ -36,7 +36,7 @@
    "url": "/solar/charge-controller-size-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -155,7 +155,7 @@
      "label": "Total panel watts",
      "unit": "W",
      "default": 1000,
-     "hint": "Add up the label watts of every panel on this controller. Used for MPPT."
+     "hint": "Add up the label watts of every panel on this controller. Sizes an MPPT controller; on PWM it only checks that the panels suit PWM (panels wired for a higher voltage need MPPT)."
     },
     {
      "name": "battery_v",
@@ -234,6 +234,7 @@
     "solar_covers_load": "Your solar covers the whole daily load even on a cloudy day, so the battery does not run down.",
     "type_invalid": "Choose MPPT or PWM.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
+    "pwm_panels_mismatch": "These panel watts are far more than a PWM controller can take from this current at this battery voltage: the panels are wired for a higher voltage, which a PWM controller wastes and may not survive, or the Isc is wrong. Use an MPPT controller, or panels matched to the battery voltage.",
     "above_standard_sizes": "This is above the largest standard size we list. Split the array or circuit into two, or ask a licensed electrician or engineer; the sizes shown are the calculated minimums.",
     "generator_above_standard_sizes": "This is above the largest generator size we list. Use two generators on separate circuits or a larger industrial set, and ask a licensed electrician; the size shown is the calculated minimum.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
@@ -357,7 +358,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/solar/charge-controller-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }

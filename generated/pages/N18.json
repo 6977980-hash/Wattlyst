@@ -36,7 +36,7 @@
    "url": "/wiring/home-wiring-load-schedule/"
   }
  ],
- "modified": "2026-11-22",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -50,7 +50,7 @@
    {
     "h2": "How each circuit's MCB and cable are chosen",
     "p": [
-     "The calculator turns each circuit's watts into amps at 230 V with the power factor of its load type. The MCB is the next standard size at or above that current, larger for motors and compressors that run near full current for hours. The curve follows the load: B for lights and heaters, C for sockets, ACs and motors.",
+     "The calculator turns each circuit's watts into amps at 230 V with the power factor of its load type. The MCB is the next standard size at or above that current, larger for motors, compressors, heaters and geysers that run near full current for hours. The curve follows the load: B for lights and heaters, C for sockets, ACs and motors.",
      "The cable must carry more than the MCB lets through, after the rating is reduced for hot air and for circuits packed together, and the voltage drop over its length must stay within the limit. On short runs the current decides; on long runs, such as a water motor on the roof, the voltage drop often does."
     ]
    },
@@ -91,7 +91,7 @@
    },
    {
     "q": "Which wire and MCB for an electric geyser?",
-    "a": "The Electric geyser (storage, 40-gallon class) draws 13 A, so it takes a 16 A B curve MCB on 2.5 mm² cable."
+    "a": "The Electric geyser (storage, 40-gallon class) draws 13 A, so it takes a 20 A B curve MCB on 4 mm² cable."
    },
    {
     "q": "Why does a long run need a thicker cable?",
@@ -650,11 +650,11 @@
       "Electric geyser (storage, 40-gallon class)",
       "3,000 W",
       "13 A",
-      "16 A",
+      "20 A",
       "B",
-      "2.5 mm²",
-      "7/29",
-      "1%"
+      "4 mm²",
+      "7/36",
+      "0.6%"
      ],
      [
       "6",
@@ -679,6 +679,7 @@
     "cable_size_unknown": "Pick a standard cable size.",
     "load_above_standard_breakers": "This load needs more than the largest single-phase MCB. Split it into separate circuits or ask a licensed electrician about a three-phase connection.",
     "dc_load_above_cable_table": "This battery current is above the largest cable in our table. Do not split a battery feed into separate circuits: use a higher battery voltage (it lowers the current) or have a licensed electrician design the busbars, parallel cables and fusing.",
+    "drop_over_limit": "The voltage drop is above the limit you chose, so this cable is too thin for this run. Use the cable size shown as within the limit, a shorter run, or (for solar strings) more panels in series for a higher voltage.",
     "load_above_cable_table": "This load is above the largest cable in our table. Split it into separate circuits and consult a licensed electrician.",
     "ambient_out_of_range": "Enter an air temperature around the cable between 10 and 60 °C.",
     "circuits_out_of_range": "Enter how many circuits share the conduit or bundle, from 1 to 20.",
@@ -714,7 +715,7 @@
    },
    {
     "title": "Three circuits sharing one hot conduit",
-    "text": "Grouping lowers every cable's rating (factor 0.55 with the air temperature), so the Electric geyser (storage, 40-gallon class) now needs 4 mm² (7/36)."
+    "text": "Grouping lowers every cable's rating (factor 0.55 with the air temperature), so the Electric geyser (storage, 40-gallon class) now needs 6 mm² (7/44)."
    },
    {
     "title": "Water motor on a long run to the roof tank",
@@ -762,9 +763,9 @@
     [
      "Electric geyser (storage, 40-gallon class) × 1, 10 m",
      "13 A",
-     "16 A, curve B",
-     "2.5 mm² (7/29)",
-     "1%"
+     "20 A, curve B",
+     "4 mm² (7/36)",
+     "0.6%"
     ],
     [
      "Water pump / donkey motor 1 hp × 1, 25 m",
@@ -776,7 +777,7 @@
     [
      "Electric kettle × 1, 10 m",
      "8.7 A",
-     "10 A, curve B",
+     "16 A, curve B",
      "2.5 mm² (7/29)",
      "0.7%"
     ]
@@ -858,7 +859,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/home-wiring-load-schedule/#breadcrumb"
     },
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -936,7 +937,7 @@
       "name": "Which wire and MCB for an electric geyser?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "The Electric geyser (storage, 40-gallon class) draws 13 A, so it takes a 16 A B curve MCB on 2.5 mm² cable."
+       "text": "The Electric geyser (storage, 40-gallon class) draws 13 A, so it takes a 20 A B curve MCB on 4 mm² cable."
       }
      },
      {
