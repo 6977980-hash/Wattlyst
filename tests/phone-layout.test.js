@@ -18,7 +18,8 @@ const fn = (name) => render.slice(render.indexOf(`function ${name}(`), render.in
 
 test('WL-198: the Next step and two related tools sit right under the result, from the same next/related data', () => {
   const tool = fn('tool');
-  assert.match(tool, /\$share \. \( \$home \? '' : \$this->next_inline\(\) \)/, 'Next step printed after the share bar, inside the result block');
+  // The home planner has one too since audit 2026-12-13 WL-273 (owner-approved Phase 3).
+  assert.match(tool, /\$share \. \$this->next_inline\(\);/, 'Next step printed after the share bar, inside the result block');
   const next = fn('next_inline');
   assert.match(next, /\$this->page\['next'\]/);
   assert.match(next, /count\( \$more \) < 2/, 'two related links, not the whole list');
@@ -26,7 +27,7 @@ test('WL-198: the Next step and two related tools sit right under the result, fr
   assert.match(fn('lookup'), /\$this->next_inline\(\)/, 'the error-code lookup has one too');
   assert.match(fn('related'), /wl-next/, 'the full Related list stays at the bottom');
   // Every live tool page has a live Next step to show.
-  for (const p of pages.filter((x) => x.live && x.content?.tool && x.type !== 'home')) {
+  for (const p of pages.filter((x) => x.live && x.content?.tool)) {
     assert.ok(p.next && byId.get(p.next)?.live, `${p.id}: no live Next step`);
   }
   const check = read('tools/browser-check.js');

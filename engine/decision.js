@@ -6,7 +6,7 @@ import { fmt } from './format.js';
 import { home_plan, netSaving } from './planner.js';
 import { standbyFor, hybridBank } from './backup.js';
 import { priceRange, hybridPremium, rank } from './prices.js';
-import { hybridString } from './solar.js';
+import { hybridString, stdSize, buyKw } from './solar.js';
 
 const mid = (r) => (r.low + r.high) / 2;
 const rs = (v) => fmt(v, 'rs');
@@ -67,8 +67,10 @@ export const home_decision = calculator((i, d) => {
     const sm = hybridString(d);
     const hy = p.net_billing_panels >= sm;
     const y = add('hybrid', `Hybrid solar${K} + ${battery}`, og[0] + premium + units * item.low, og[1] + premium + units * item.high, repl * bat, Math.max(0, netSaving(p, d, 1, g, 0)), 0, !kw ? NOSUN : hy ? `${hours} from the battery` : `Fewer than ${sm} panels: too few to start a hybrid inverter`, hy);
-    if (hy) lines.push(`${y.option}: ${y.price} (the on-grid price plus ${rs(bat)} of battery; ${known ? `${rs(premium)} extra for` : 'extra cost not known (none added) for'} a ${fmt(hkw, 'up1')} kW grid-tie hybrid inverter${above ? ' (above our list: rough)' : ''}), saves ${rs(y.saving)} a month (exports only while the grid is on), battery replacements ${rs(repl * bat)}, net ${y.net}.`);
-    Object.assign(out, { hybrid_battery: battery, hybrid_battery_units: units, hybrid_inverter_kw: hkw, hybrid_premium_rs: premium, hybrid_replacements: repl, low_confidence: out.low_confidence || hw || (item.n_sources ?? 0) < 2 });
+    // The hybrid inverter named at the size to buy (WL-281); the battery as the range it is priced at (WL-268).
+    const hbuy = buyKw(stdSize(dflt(d, 'standard_inverter_kw'), hkw), hkw);
+    if (hy) lines.push(`${y.option}: ${y.price} (the on-grid price plus ${rs(units * item.low)} to ${rs(units * item.high)} of battery and ${known ? `${rs(premium)} extra for a ${hbuy} hybrid inverter` : `a ${hbuy} hybrid inverter: our price lists show no extra cost over an on-grid one, so none is added`}${above ? ' (above our list: rough)' : ''}), saves ${rs(y.saving)} a month (exports only while the grid is on), battery replacements ${rs(repl * bat)}, net ${y.net}.`);
+    Object.assign(out, { hybrid_battery: battery, hybrid_battery_units: units, hybrid_inverter_kw: hkw, hybrid_inverter_buy: hbuy, hybrid_premium_rs: premium, hybrid_premium_known: known, hybrid_replacements: repl, low_confidence: out.low_confidence || hw || (item.n_sources ?? 0) < 2 });
 
     // UPS or generator (N7) on one bill baseline: a UPS recharge adds units to the whole bill, a generator takes the
     // backup units it supplies off it (WL-95); the generator also starts the backup load's motors (WL-96).
@@ -79,11 +81,13 @@ export const home_decision = calculator((i, d) => {
     if (sb) {
       const { u } = sb;
       const b = add('standby', sb.option, sb.lo, sb.hi, sb.repl, sb.save, sb.run, u ? hours : 'As long as there is petrol', true, sb.key);
-      lines.push(`${b.option} for ${W} W: ${b.price}, ${u ? `grid recharge adds ${rs(b.running)} a month to the bill` : `petrol and oil cost ${rs(b.running)} a month, ${rs(b.saving)} of grid units off the bill`}, net ${b.net}.`);
+      // A UPS names its battery replacements, as the hybrid does (WL-269).
+      const R = u ? `, battery replacements ${rs(sb.repl)}` : '';
+      lines.push(`${b.option} for ${W} W: ${b.price}, ${u ? `grid recharge adds ${rs(b.running)} a month to the bill` : `petrol and oil cost ${rs(b.running)} a month, ${rs(b.saving)} of grid units off the bill`}${R}, net ${b.net}.`);
       // On-grid solar + the same UPS or generator, in the same net-billed month.
       const cs = netSaving(p, d, g, 1, u ? sb.r : eb);
       const c = add('combo', `${o.option} + ${b.option}`, og[0] + sb.lo, og[1] + sb.hi, sb.repl, Math.max(0, cs), kw ? (u ? 0 : sb.run) + Math.max(0, -cs) : 0, kw ? b.backup : NOSUN, kw > 0);
-      if (kw) lines.push(`${c.option}: ${c.price}, saves ${rs(c.saving)} a month${u ? (c.running ? `, the recharge adds ${rs(c.running)} a month` : ' with the recharge on the bill') : ` and burns ${rs(c.running)} of petrol and oil`}, net ${c.net}.`);
+      if (kw) lines.push(`${c.option}: ${c.price}, saves ${rs(c.saving)} a month${u ? (c.running ? `, the recharge adds ${rs(c.running)} a month` : ' with the recharge on the bill') : ` and burns ${rs(c.running)} of petrol and oil`}${R}, net ${c.net}.`);
     } else {
       for (const [id, name] of SB) add(id, name, 0, 0, 0, 0, 0, 'Not available for this backup load', false);
       lines.push(`A UPS or generator for ${W} W is above our price lists.`);
@@ -102,12 +106,18 @@ export const home_decision = calculator((i, d) => {
   const [top, ru, close] = rank(fits);
   const pick = top || (pool.length ? pool.reduce((a, b) => (b.low < a.low ? b : a)) : { ...grid, key: 'none', option: 'No setup in our price lists fits this backup load' });
   const tight = budget > 0 && !over && pick.buy > budget + 1e-9;
+  // A hybrid pick without a known hybrid inverter premium is provisional (WL-297): the notice and the text say so.
+  const prov = pick.key === 'hybrid' && !out.hybrid_premium_known;
+  // The result cards size the recommended setup only: solar rows for a setup with solar, battery rows for the hybrid (WL-272).
+  const sun = !/^(ups|gen|none)$/.test(pick.key);
+  for (const k of ['inverter_buy', 'inverter_kw', 'inverter_surge_w', 'installed_kw', 'panels', 'battery_ah', 'battery_v']) if (k[0] == 'b' ? pick.key == 'hybrid' : sun) out[`pick_${k}`] = out[k];
   const gap = over ? pick.low - budget : 0;
   return Object.assign(out, {
     setups: setups.map((x) => ({ option: x === pick ? `${x.option} (recommended)` : x.option, price: x.price, backup: x.backup, saving_month: x.saving, running_month: x.running, net: x.net })),
     decision_key: pick.key, decision: over ? `${pick.option} (over your budget by ${rs(gap)})` : pick.option,
     decision_text: [...lines, pick.key === 'none' ? `${pick.option}.` : over ? `Nothing with your backup fits your budget; cheapest: ${pick.option}, ${rs(gap)} over it.`
-      : `Recommended, the lowest net ${need ? 'that gives your backup' : 'of on-grid solar and staying on the grid'}${budget ? ' within your budget' : ''}: ${pick.option}${tight ? ' (within it only at the low end of its price range)' : ''}.${close ? ` Close call: ${ru.option} is within the price ranges, so get quotes for both.` : ''}`].join(' '),
+      : `Recommended, the lowest net ${need ? 'that gives your backup' : 'of on-grid solar and staying on the grid'}${budget ? ' within your budget' : ''}: ${pick.option}${tight ? ' (within it only at the low end of its price range)' : ''}.${close ? ` Close call: ${ru.option} is within the price ranges, so get quotes for both.` : ''}${prov ? ' Provisional: our price lists do not show what a hybrid inverter costs over an on-grid one, so get a hybrid quote before you decide.' : ''}`].join(' '),
+    hybrid_provisional: prov,
     decision_rs: pick.buy, decision_price: pick.price, close_call: !!close, ...(close ? { runner_up: ru.option } : {}), budget_low_end: tight,
     decision_saving_rs: pick.saving, decision_running_rs: pick.running, decision_backup: pick.backup, decision_net: pick.net, over_budget: over, budget_gap_rs: gap,
   });

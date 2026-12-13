@@ -548,6 +548,18 @@
     "key": "rows",
     "caption": "Circuit sheet for the electrician: copper cable, 45 °C, circuits per conduit: 1",
     "cap": "Circuit sheet for the electrician: copper cable, {{out.ambient_c|int}} °C, circuits per conduit: {{out.group_circuits|int}}",
+    "words": {
+     " saved": " bachat",
+     " cost": " kharcha",
+     " h of ": " ghante, ",
+     " from the battery": " battery se",
+     "(recommended)": "(tajweez kardah)",
+     "Not counted": "Shamil nahin",
+     "None: switches off in a power cut": "Koi nahin: load shedding mein band",
+     "As long as there is petrol": "Jab tak petrol ho",
+     " to Rs ": " se Rs "
+    },
+    "plan_ur": "Aap ka plan",
     "columns": [
      {
       "key": "n",
@@ -569,18 +581,21 @@
       "key": "amps",
       "label": "Current",
       "spec": "1",
-      "suffix": " A"
+      "suffix": " A",
+      "label_ur": "Current (amp)"
      },
      {
       "key": "breaker_a",
       "label": "MCB",
       "spec": "int",
-      "suffix": " A"
+      "suffix": " A",
+      "label_ur": "MCB"
      },
      {
       "key": "curve",
       "label": "Curve",
-      "spec": "raw"
+      "spec": "raw",
+      "label_ur": "MCB curve"
      },
      {
       "key": "area_mm2",
@@ -597,7 +612,8 @@
       "key": "drop_pct",
       "label": "Voltage drop",
       "spec": "1",
-      "suffix": "%"
+      "suffix": "%",
+      "label_ur": "Voltage drop"
      }
     ],
     "rows": [

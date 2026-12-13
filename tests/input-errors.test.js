@@ -71,7 +71,9 @@ test('WL-226 messages name the field, its unit, an example or the limit', () => 
 
 test('WL-197 an error is printed under the wrong field, with a red border that survives focus', () => {
   const js = read('assets/js/wattlyst-tool.js');
-  assert.match(js, /if \(table\) table\.after\(errorEl\); else box\?\.append\(errorEl\);/);
+  // A list row error sits in a full-width row right under that row (audit 2026-12-13 WL-266); any other field: in its box.
+  assert.match(js, /td\.append\(errorEl\);\s+tr\.after\(e\);\s+\} else bad\.closest\('\.wl-field'\)\?\.append\(errorEl\);/);
+  assert.match(js, /form\.querySelector\('\.wl-err-row'\)\?\.remove\(\);\s+const out = calc\(read\(\), cfg\.data\);/, 'the error row is gone before the list is read again');
   assert.match(js, /results\.before\(errorEl\)/);
   const css = read('assets/css/wattlyst.css');
   assert.match(css, /\.wl-field \[aria-invalid=true\]:focus\{border-color:#b00020/);

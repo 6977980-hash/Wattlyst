@@ -33,8 +33,8 @@ export async function forecastFor(c, tilt) {
 }
 
 /** N7/N17/N18 result table: caption and one row per item of the engine's list, formatted like the result cards (Wattlyst_Render::rtable). */
-export function drawTable(box, out, t, fmt, render) {
-  box.querySelector('.wl-rtable-title').textContent = render(t.cap, { in: out, out });
+export function drawTable(box, out, t, fmt, render, loc, ur) {
+  box.querySelector('.wl-rtable-title').textContent = render((ur && t.cap_ur) || t.cap, { in: out, out });
   const body = box.querySelector('tbody');
   body.textContent = '';
   for (const item of out[t.key] || []) {
@@ -42,18 +42,21 @@ export function drawTable(box, out, t, fmt, render) {
     for (const c of t.columns) {
       const td = tr.insertCell();
       // "Rs 1,000" keeps its no-break space, as the build prints it (WL-137).
-      td.textContent = `${fmt(item[c.key], c.spec)}${c.suffix || ''}`.replace(/Rs /g, 'Rs\u00a0');
-      td.dataset.l = c.label;
-      // Same marks as the build (class-wattlyst-render.php rtable): net saved or cost, and the recommended row.
-      td.className = / saved$/.test(td.textContent) ? 'wl-good' : / cost$/.test(td.textContent) ? 'wl-bad' : '';
+      const v = `${fmt(item[c.key], c.spec)}${c.suffix || ''}`;
+      td.textContent = loc(v).replace(/Rs /g, 'Rs\u00a0');
+      td.dataset.l = (ur && c.label_ur) || c.label;
+      // Same marks as the build (class-wattlyst-render.php rtable), read from the English value: net saved or cost, and the recommended row.
+      td.className = / saved$/.test(v) ? 'wl-good' : / cost$/.test(v) ? 'wl-bad' : '';
     }
-    tr.className = /\(recommended\)/.test(tr.cells[0]?.textContent) ? 'wl-rec' : '';
+    tr.className = /\(recommended\)/.test(item[t.columns[0].key]) ? 'wl-rec' : '';
   }
-  // Home: the "how" text (already updated) as one step per sentence, as the build prints it.
+  // Home: the "how" text (already updated) as one step per sentence, as the build prints it: three, the rest in the
+  // "Show every step" <details> (WL-284).
   const how = document.querySelector('[data-wl-steps]');
-  if (how && !how.children.length) {
+  const rest = document.querySelector('[data-wl-rest]');
+  if (how && rest && !how.children.length) {
     const text = how.textContent;
-    how.textContent = '';
-    for (const x of text.split(/(?<=\.)\s+(?=[A-Z])/)) how.appendChild(document.createElement('li')).textContent = x;
+    how.textContent = rest.textContent = '';
+    text.split(/(?<=\.)\s+(?=[A-Z])/).forEach((x, i) => { (i < 3 ? how : rest).appendChild(document.createElement('li')).textContent = x; });
   }
 }

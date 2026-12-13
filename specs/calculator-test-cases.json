@@ -4740,8 +4740,8 @@
       "monthly_units": 396.677,
       "inverter_kw_load": 2.363,
       "inverter_w": 2700,
-      "battery_ah": 102.881,
-      "battery_kwh": 2.469,
+      "battery_ah": 108.436,
+      "battery_kwh": 2.602,
       "panels": 6,
       "installed_kw": 3.51,
       "monthly_solar_kwh": 426.563,
@@ -4761,7 +4761,7 @@
       "generator_pick_kva": 3
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b, WL-106: a month is 365 ÷ 12 = 30.42 days and the city yield is the sum of the monthly PVOUT ÷ 365 (three decimals); recomputed from data/."
+    "note": "Full audit 2026-10-15 Phase 2b, WL-106: a month is 365 ÷ 12 = 30.42 days and the city yield is the sum of the monthly PVOUT ÷ 365 (three decimals); recomputed from data/. Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_plan",
@@ -7158,7 +7158,7 @@
   },
   {
     "calc": "backup_compare",
-    "name": "600 W through 4 h a day for 5 years: UPS cheapest once the hybrid has the panels to start",
+    "name": "600 W through 4 h a day for 5 years: hybrid cheapest once the UPS bank carries its idle draw",
     "inputs": {
       "load_w": 600,
       "hours": 4,
@@ -7170,20 +7170,20 @@
       "backup_hours": 7300.8,
       "ups_kva": 1.2,
       "batteries": 3,
-      "ups_total": 600664.588,
+      "ups_total": 610059.429,
       "gen_kva": 2.5,
       "l_per_h": 0.488,
-      "gen_total": 1376786.6672,
+      "gen_total": 1376786.667,
       "inverter_kw": 6,
       "lithium_packs": 1,
       "panels": 4,
       "solar_total": 608322.5,
-      "cheapest": "UPS",
+      "cheapest": "hybrid solar",
       "panels_energy": 2,
       "string_min": 4
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "backup_compare",
@@ -7196,13 +7196,13 @@
     },
     "expected": {
       "batteries": 1,
-      "ups_total": 208633.272,
-      "gen_total": 591837.5048,
+      "ups_total": 213330.693,
+      "gen_total": 591837.505,
       "solar_total": 608322.5,
       "cheapest": "UPS"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "backup_compare",
@@ -7218,13 +7218,13 @@
       "batteries": 10,
       "lithium_packs": 3,
       "panels": 5,
-      "ups_total": 2076370.35,
-      "gen_total": 3933869.9648,
+      "ups_total": 2095160.033,
+      "gen_total": 3933869.965,
       "solar_total": 1157965.625,
       "cheapest": "hybrid solar"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "backup_compare",
@@ -7238,12 +7238,12 @@
     "expected": {
       "ups_repl": 3,
       "solar_repl": 1,
-      "ups_total": 1161079.675,
-      "gen_total": 2617623.3344,
+      "ups_total": 1179869.358,
+      "gen_total": 2617623.334,
       "solar_total": 870822.5
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "backup_compare",
@@ -7277,12 +7277,12 @@
     },
     "expected": {
       "ups_ok": false,
-      "refill_need_kwh": 13.2872,
+      "refill_need_kwh": 13.57,
       "refill_max_kwh": 9.6,
       "cheapest": "hybrid solar"
     },
     "tolerance": 0.001,
-    "note": "N7; charger check (24 − h) × charger A × V_bank ≥ E ÷ (η_chg × η_inv); 2 kVA UPS 24 V, 25 A"
+    "note": "N7; charger check (24 − h) × charger A × V_bank ≥ E ÷ (η_chg × η_inv); 2 kVA UPS 24 V, 25 A Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "backup_compare",
@@ -7391,16 +7391,16 @@
       "hybrid_high_rs": 899250,
       "hybrid_replacements": 1,
       "hybrid_repl_rs": 262500,
-      "standby_option": "UPS 1.2 kVA + 2 tubular batteries",
-      "standby_low_rs": 115239,
-      "standby_high_rs": 191500,
-      "standby_rs": 153369.5,
-      "standby_running_rs": 1162,
-      "standby_repl_rs": 339360,
-      "combo_option": "On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries",
-      "combo_low_rs": 541739,
-      "combo_high_rs": 780750,
-      "combo_repl_rs": 339360,
+      "standby_option": "UPS 1.2 kVA + 3 tubular batteries",
+      "standby_low_rs": 155859,
+      "standby_high_rs": 264000,
+      "standby_rs": 209929.5,
+      "standby_running_rs": 1376,
+      "standby_repl_rs": 509040,
+      "combo_option": "On-grid solar 3.51 kW + UPS 1.2 kVA + 3 tubular batteries",
+      "combo_low_rs": 582359,
+      "combo_high_rs": 853250,
+      "combo_repl_rs": 509040,
       "combo_running_rs": 0,
       "decision_price": "Rs 641,500 to Rs 899,250",
       "decision_net": "Rs 601,969 saved",
@@ -7409,7 +7409,7 @@
       "years": 10
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_decision",
@@ -7489,14 +7489,14 @@
     },
     "expected": {
       "decision_key": "ups",
-      "decision": "UPS 1.2 kVA + 2 tubular batteries",
+      "decision": "UPS 1.2 kVA + 3 tubular batteries",
       "over_budget": false,
       "budget_gap_rs": 0,
-      "decision_rs": 153369.5,
+      "decision_rs": 209929.5,
       "budget_rs": 300000
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_decision",
@@ -7569,7 +7569,7 @@
       "sanctioned_kw": 4,
       "backup_w": 500,
       "backup_hours": 4,
-      "budget_rs": 115238
+      "budget_rs": 155858
     },
     "expected": {
       "decision_key": "ups",
@@ -7577,7 +7577,7 @@
       "budget_gap_rs": 1
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b, WL-105: a setup counts when its low price fits the budget; 115,239 - 115,238 = 1."
+    "note": "Full audit 2026-10-15 Phase 2b, WL-105: a setup counts when its low price fits the budget; 155,859 - 155,858 = 1. Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_decision",
@@ -7614,12 +7614,12 @@
     },
     "expected": {
       "decision_key": "ups",
-      "decision": "UPS 1.2 kVA + 2 tubular batteries (over your budget by Rs 15,239)",
+      "decision": "UPS 1.2 kVA + 3 tubular batteries (over your budget by Rs 55,859)",
       "over_budget": true,
-      "budget_gap_rs": 15239
+      "budget_gap_rs": 55859
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b, WL-105: nothing has a low price within Rs 100,000; the cheapest low price is the UPS, 115,239 - 100,000 = 15,239."
+    "note": "Full audit 2026-10-15 Phase 2b, WL-105: nothing has a low price within Rs 100,000; the cheapest low price is the UPS (three 12 V tubular units since WL-270), 155,859 - 100,000 = 55,859. Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_decision",
@@ -7741,7 +7741,7 @@
       "chemistry": "tubular"
     },
     "expected": {
-      "decision_key": "combo",
+      "decision_key": "hybrid",
       "hybrid_battery_units": 4,
       "hybrid_battery": "4 tubular batteries of 12 V 200 Ah (48 V bank)",
       "hybrid_low_rs": 588980,
@@ -7749,7 +7749,7 @@
       "hybrid_replacements": 3
     },
     "tolerance": 0.01,
-    "note": "H1 decision step (formulas.md Home Power Decision Engine). Planner bank 370.4 Ah x 12 V = 4.44 kWh; 4,444 / (48 x 200) -> 1 string x 4 units; 363,750 + 4 x 40,620 = 526,230; 602,000 + 4 x 72,500 = 892,000; tubular life 3 years -> 3 replacements. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "H1 decision step (formulas.md Home Power Decision Engine). Planner bank (500 ÷ 0.9 + 30) × 4 = 2,342 Wh ÷ (12 V × 0.5) = 390.4 Ah x 12 V = 4.68 kWh; 4,685 / (48 x 200) -> 1 string x 4 units; 363,750 + 4 x 40,620 = 526,230; 602,000 + 4 x 72,500 = 892,000; tubular life 3 years -> 3 replacements. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). The UPS now needs three 12 V units (WL-270), so the combo costs more and the hybrid is recommended."
   },
   {
     "calc": "home_decision",
@@ -8302,10 +8302,10 @@
       "combo_available": false,
       "standby_available": true,
       "decision_key": "ups",
-      "decision": "UPS 1.2 kVA + 2 tubular batteries"
+      "decision": "UPS 1.2 kVA + 3 tubular batteries"
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
   },
   {
     "calc": "home_decision",
@@ -11808,5 +11808,153 @@
     },
     "tolerance": 0,
     "note": "Audit 2026-12-13 Phase 2, hand-checked: above solar_kwh_day_max."
+  },
+  {
+    "calc": "backup_compare",
+    "name": "Idle draw: 500 W for 4 h needs three 12 V 200 Ah tubular units, not two (WL-270)",
+    "inputs": {
+      "load_w": 500,
+      "hours": 4,
+      "years": 10,
+      "tariff": 36.46
+    },
+    "expected": {
+      "idle_w": 30,
+      "bank_wh": 4945.882,
+      "batteries": 3,
+      "refill_need_kwh": 2.909,
+      "lithium_need_kwh": 2.602
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 3. Battery-side W = 500 ÷ 0.85 + 30 = 618.24; bank = 618.24 × 4 ÷ 0.5 = 4,945.9 Wh; a 1.2 kVA UPS on a 12 V bank: ceil(4,945.9 ÷ 2,400) = 3 units (two gave 2,400 Wh usable ÷ 618.24 W = about 3 h 52 min, under the 4 h asked, as the UPS backup time calculator shows). Refill = 2.473 kWh ÷ 0.85 = 2.909 kWh; lithium = (500 ÷ 0.9 + 30) × 4 ÷ 0.9 = 2.602 kWh."
+  },
+  {
+    "calc": "home_plan",
+    "name": "Idle draw: the planner battery carries the backup load through the inverter plus its own 30 W (WL-270)",
+    "inputs": {
+      "loads": [
+        {
+          "id": "ceiling-fan-ac",
+          "qty": 4
+        },
+        {
+          "id": "led-bulb",
+          "qty": 10
+        },
+        {
+          "id": "ac-split-1-5ton-inverter",
+          "qty": 1,
+          "hours": 7
+        },
+        {
+          "id": "refrigerator-inverter",
+          "qty": 1
+        },
+        {
+          "id": "led-tv-43",
+          "qty": 1
+        }
+      ],
+      "city": "lahore",
+      "sanctioned_kw": 4,
+      "backup_w": 500,
+      "backup_hours": 4,
+      "battery_v": 48
+    },
+    "expected": {
+      "idle_w": 30,
+      "backup_kwh": 2,
+      "battery_draw_kwh": 2.342,
+      "battery_ah": 54.218,
+      "battery_kwh": 2.602
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 3. Backup energy stays 500 × 4 = 2 kWh (the units a generator supplies); battery side (500 ÷ 0.9 + 30) × 4 = 2,342.2 Wh ÷ (48 V × 0.9) = 54.22 Ah = 2.602 kWh."
+  },
+  {
+    "calc": "home_decision",
+    "name": "Home page default: hybrid line names the battery range and the 3 kW buy size; pick is provisional (WL-268, WL-281, WL-297)",
+    "inputs": {
+      "loads": [
+        {
+          "id": "ceiling-fan-ac",
+          "qty": 4
+        },
+        {
+          "id": "led-bulb",
+          "qty": 10
+        },
+        {
+          "id": "ac-split-1-5ton-inverter",
+          "qty": 1,
+          "hours": 7
+        },
+        {
+          "id": "refrigerator-inverter",
+          "qty": 1
+        },
+        {
+          "id": "led-tv-43",
+          "qty": 1
+        }
+      ],
+      "city": "lahore",
+      "sanctioned_kw": 4,
+      "backup_w": 500,
+      "backup_hours": 4,
+      "battery_v": 48
+    },
+    "expected": {
+      "decision_key": "hybrid",
+      "hybrid_inverter_buy": "3 kW",
+      "hybrid_premium_known": false,
+      "hybrid_provisional": true,
+      "pick_inverter_buy": "3 kW",
+      "pick_battery_ah": 54.218
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 3. Hybrid inverter 2.7 kW → next listed size 3 kW (data standard_inverter_kw), as the Inverter to buy card; no hybrid premium in the price lists, so the hybrid pick is provisional."
+  },
+  {
+    "calc": "home_decision",
+    "name": "Budget Rs 300,000: the UPS pick shows no solar or battery sizes (WL-272)",
+    "inputs": {
+      "loads": [
+        {
+          "id": "ceiling-fan-ac",
+          "qty": 4
+        },
+        {
+          "id": "led-bulb",
+          "qty": 10
+        },
+        {
+          "id": "ac-split-1-5ton-inverter",
+          "qty": 1,
+          "hours": 7
+        },
+        {
+          "id": "refrigerator-inverter",
+          "qty": 1
+        },
+        {
+          "id": "led-tv-43",
+          "qty": 1
+        }
+      ],
+      "city": "lahore",
+      "sanctioned_kw": 4,
+      "backup_w": 500,
+      "backup_hours": 4,
+      "battery_v": 48,
+      "budget_rs": 300000
+    },
+    "expected": {
+      "decision_key": "ups",
+      "hybrid_provisional": false,
+      "standby_repl_rs": 509040
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 3. UPS picked: pick_inverter_buy, pick_panels, pick_battery_ah are left out (tests/home-planner-phase3.test.js checks their absence); the UPS line names its replacements, 3 × 3 units × Rs 56,560."
   }
 ]

@@ -24,6 +24,9 @@ async function init(form) {
   const el = (name) => form.elements.namedItem(name);
   const lists = {};
   let show, setWa;
+  // Roman Urdu: the words inside engine-built values (labels-ur.json _words) swap with the toggle (audit 2026-12-13 WL-280).
+  const W = cfg.rtable?.words;
+  const loc = (v) => (W && form.dataset.lang == 'ur' ? Object.keys(W).reduce((t, k) => t.split(k).join(W[k]), v) : v);
   for (const f of cfg.fields) if (f.type === 'loads') lists[f.name] = list.loadsField(form, f, cfg, (focus) => show && show(focus));
 
   let live = null;
@@ -63,6 +66,7 @@ async function init(form) {
     errorEl.setAttribute('role', isError ? 'alert' : 'status');
   };
   show = (pushState) => {
+    form.querySelector('.wl-err-row')?.remove();
     const out = calc(read(), cfg.data);
     form.querySelectorAll('[aria-invalid]').forEach((n) => {
       n.removeAttribute('aria-invalid');
@@ -88,10 +92,16 @@ async function init(form) {
         // Only on Calculate or a pick: moving it when a typed field loses focus would shift the button under the
         // pointer and swallow the click (WL-90).
         if (pushState) {
-          // In an appliance list it goes right under the table, not under the hint and buttons.
-          const box = bad.closest('.wl-field');
-          const table = box?.querySelector('.wl-table-wrap');
-          if (table) table.after(errorEl); else box?.append(errorEl);
+          // In an appliance list it goes in a full-width row right under the wrong row, so it is seen next to it (WL-266).
+          const tr = bad.closest('tr');
+          if (tr) {
+            const e = document.createElement('tr');
+            e.className = 'wl-err-row';
+            const td = e.insertCell();
+            td.colSpan = 9;
+            td.append(errorEl);
+            tr.after(e);
+          } else bad.closest('.wl-field')?.append(errorEl);
           bad.focus();
         }
       }
@@ -108,7 +118,7 @@ async function init(form) {
       if (!node) continue;
       // An optional result the inputs leave out (N6 value with no tariff) hides its card instead of printing n/a (WL-31).
       // An Urdu page prints a yes/no flag in Urdu (o.yn from the build).
-      node.textContent = o.yn && typeof out[o.key] == 'boolean' ? o.yn[out[o.key] ? 0 : 1] : fmt(out[o.key], o.spec);
+      node.textContent = o.yn && typeof out[o.key] == 'boolean' ? o.yn[out[o.key] ? 0 : 1] : loc(fmt(out[o.key], o.spec));
       node.closest('.wl-result').hidden = !node.textContent;
     }
     if (diagram && cfg.diagram === 'battery_grid') extra().then((e) => e.drawGrid(diagram, Math.round(out.n_series), Math.round(out.n_parallel)));
@@ -117,7 +127,7 @@ async function init(form) {
       howEl.hidden = text === null;
       if (text !== null) howEl.textContent = text;
     }
-    if (cfg.rtable) extra().then((e) => e.drawTable(diagram, out, cfg.rtable, fmt, render));
+    if (cfg.rtable) extra().then((e) => e.drawTable(diagram, out, cfg.rtable, fmt, render, loc, form.dataset.lang == 'ur'));
     if (pushState) history.replaceState(null, '', shareUrl(window.location.href));
     // The WhatsApp link's address follows every printed result, not only a tap, so a long-press copy or a new tab sends it too (WL-245).
     setWa?.();
@@ -145,7 +155,7 @@ async function init(form) {
     share.hidden = false;
     const note = share.querySelector('.wl-share-note');
     const summary = () => [...results.querySelectorAll('.wl-result:not([hidden])')].map((r) => `${r.querySelector('.wl-result-label').textContent}: ${r.querySelector('output').textContent.trim()}`).join('\n');
-    share.querySelector('[data-wl-share="print"]').addEventListener('click', () => { show(true); window.print(); });
+    share.querySelector('[data-wl-share="print"]').addEventListener('click', () => { show(true); document.querySelector('.wl-more-steps')?.setAttribute('open', ''); window.print(); });
     const wa = share.querySelector('[data-wl-share="whatsapp"]');
     setWa = () => { wa.href = `https://wa.me/?text=${encodeURIComponent(`${cfg.h1} (Wattlyst)\n${summary()}\n${shareUrl()}`)}`; };
     setWa();
@@ -159,7 +169,7 @@ async function init(form) {
       const apply = (ur) => {
         lang.setAttribute('aria-pressed', String(ur));
         lang.textContent = ur ? 'English' : 'Roman Urdu';
-        results.querySelectorAll('.wl-result-label[data-ur]').forEach((l) => { l.textContent = ur ? l.dataset.ur : l.dataset.en; });
+        form.querySelectorAll('[data-ur]').forEach((l) => { l.textContent = ur ? l.dataset.ur : l.dataset.en; });
         form.dataset.lang = ur ? 'ur' : 'en';
         show(false);
       };
@@ -200,7 +210,8 @@ async function init(form) {
       else input.value = value;
       changed = true;
     }
-    if (changed) show(false);
+    // A shared link opens at the plan or result it shares, not under the default answer above it (WL-267).
+    if (changed) { show(false); (form.querySelector('.wl-out') || results).scrollIntoView(); }
   }
 
   if (cfg.live === 'open_meteo') {

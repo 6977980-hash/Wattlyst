@@ -80,7 +80,7 @@ test('WL-100: a hybrid inverter premium the price lists cannot tell is "not know
       const e = home_decision({ ...H, loads, backup_w: kw * 600 }, data);
       if (!e.hybrid_available) continue;
       assert.ok(!/Rs\s?0 extra/.test(e.decision_text), e.decision_text);
-      assert.equal(/extra cost not known \(none added\)/.test(e.decision_text), !(e.hybrid_premium_rs > 0), e.decision_text);
+      assert.equal(/show no extra cost over an on-grid one, so none is added/.test(e.decision_text), !(e.hybrid_premium_rs > 0), e.decision_text);
     }
   }
 });

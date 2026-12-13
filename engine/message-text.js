@@ -73,6 +73,7 @@ export const EXACT = {
   hours_year_invalid: 'Hours a year must be above 0 and at most 8,760.',
   duty_invalid: 'Compressor on-time must be a share from 0 to 1, e.g. 0.8.',
   soiling_rate_invalid: 'Dust loss per day is a share: 0.003 means 0.3% a day. Maximum 0.05.',
+  hybrid_provisional: 'Provisional pick: our price lists show no extra cost for a hybrid inverter over an on-grid one, so none is added. Get a hybrid quote before you decide.',
   backup_above_home: 'Backup cannot be more than your list\'s running watts or daily units.',
   usage_both: 'Both boxes are filled, so the units a day are used and the monthly units are left out. Clear the daily box to size from your bill.',
   per_unit_hidden: 'At this small load the cost per unit is not shown: the generator\'s idle fuel would make it look huge. The litres and rupees an hour above still apply.',
