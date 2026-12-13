@@ -45,13 +45,13 @@
   }
  },
  "prices": {
-  "petrol": {"rs_per_litre": 382.02, "effective": "2026-10-21"},
-  "diesel": {"rs_per_litre": 389.80, "effective": "2026-10-21"},
-  "source": "Petroleum Division notification of 20 October 2026 (prices revised by OGRA, in force from 21 October 2026), as reported by 24 News HD",
-  "source_url": "https://www.24newshd.tv/20-Oct-2026/petrol-price-raised-88-paisa-diesel-53-paisa-per-litre",
-  "official_list_url": "https://www.ogra.org.pk/notified-petroleum-prices",
-  "checked": "2026-10-21",
-  "verified": false,
-  "note": "News report of the Petroleum Division notification (full audit 2026-10-21 WL-159). OGRA's notified-prices list (official_list_url) had not yet posted this notification on the checked date; set verified true once the figures are read from the OGRA or Petroleum Division PDF. Prices are revised every few days: tools/maintenance.js flags this block when 'effective' is older than data/maintenance.json fuel_price_max_age_days."
+  "petrol": {"rs_per_litre": 313.00, "effective": "2026-12-12"},
+  "diesel": {"rs_per_litre": 328.00, "effective": "2026-12-12"},
+  "source": "OGRA price publication effective 12 December 2026, 00:00 hours: Total Petrol Price (MS) and Total Diesel Price (HSD) excluding secondary freight (the cost from the OMC depot to the pump, a few rupees that varies by district)",
+  "source_url": "https://www.ogra.org.pk/download/19166?lang=en",
+  "official_list_url": "https://www.ogra.org.pk/price-publications",
+  "checked": "2026-12-13",
+  "verified": true,
+  "note": "Read from OGRA's own price publication PDF (primary). Since December 2026 OGRA publishes petrol and diesel prices for each working day (seven working days' rolling average of Platts prices), so the figure moves a little every day; the monthly routine takes the newest publication. Pump prices add secondary freight. tools/maintenance.js flags this block when 'effective' is older than data/maintenance.json fuel_price_max_age_days (WL-159)."
  }
 }

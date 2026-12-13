@@ -124,7 +124,7 @@
     {
      "id": "D10",
      "url": "/solar/net-billing-calculator/",
-     "h1": "Net Billing Calculator"
+     "h1": "Net Billing Calculator (Net Metering)"
     },
     {
      "id": "D12",
@@ -585,7 +585,7 @@
    ]
   }
  ],
- "modified": "2026-11-10",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -635,7 +635,7 @@
    },
    {
     "q": "Which is better for my home: solar, hybrid solar or a UPS?",
-    "a": "It depends on the backup you need, your bill and your budget, so the planner compares four setups for your own list. For the example home, on-grid solar costs Rs 363,750 to Rs 602,000 and saves Rs 12,189 a month (only while the grid is on) but gives no backup, because an on-grid inverter switches off in a power cut. Hybrid solar adds 1 lithium pack of 5.12 kWh (51.2 V) and a grid-tie hybrid inverter that can still export, and costs Rs 578,750 to Rs 912,000 (the hybrid inverter's extra cost over an on-grid one is added only where our price lists show one; the result says which). A UPS 1.2 kVA + 2 tubular batteries costs Rs 115,239 to Rs 191,500 and costs about Rs 1,162 a month to run (a UPS through the bill, a generator in petrol and oil, though a generator also takes the backup units it supplies off the bill). On-grid solar with that UPS 1.2 kVA + 2 tubular batteries costs Rs 478,989 to Rs 793,500 and gives backup and most of the bill saving (a UPS recharge comes off it). Over 10 years the recommended setup is Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Prices are ranges from dated data and the middle price decides, with a close call flagged when the ranges overlap; solar prices include installation, UPS and generator prices are equipment only, and a battery replaced near the end of the period is counted in full."
+    "a": "It depends on the backup you need, your bill and your budget, so the planner compares four setups for your own list. For the example home, on-grid solar costs Rs 426,500 to Rs 589,250 and saves Rs 12,189 a month (only while the grid is on) but gives no backup, because an on-grid inverter switches off in a power cut. Hybrid solar adds 1 lithium pack of 5.12 kWh (51.2 V) and a grid-tie hybrid inverter that can still export, and costs Rs 641,500 to Rs 899,250 (the hybrid inverter's extra cost over an on-grid one is added only where our price lists show one; the result says which). A UPS 1.2 kVA + 2 tubular batteries costs Rs 115,239 to Rs 191,500 and costs about Rs 1,162 a month to run (a UPS through the bill, a generator in petrol and oil, though a generator also takes the backup units it supplies off the bill). On-grid solar with that UPS 1.2 kVA + 2 tubular batteries costs Rs 541,739 to Rs 780,750 and gives backup and most of the bill saving (a UPS recharge comes off it). Over 10 years the recommended setup is Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Prices are ranges from dated data and the middle price decides, with a close call flagged when the ranges overlap; solar prices include installation, UPS and generator prices are equipment only, and a battery replaced near the end of the period is counted in full."
    },
    {
     "q": "How does the planner work out the saving on the whole bill?",
@@ -1946,7 +1946,7 @@
      "label": "Price range",
      "label_ur": "Qeemat ki range",
      "spec": "raw",
-     "value": "Rs 578,750 to Rs 912,000"
+     "value": "Rs 641,500 to Rs 899,250"
     },
     {
      "key": "decision_backup",
@@ -1974,7 +1974,7 @@
      "label": "Net over the years compared",
      "label_ur": "Muqarrar saalon mein kul hisab",
      "spec": "raw",
-     "value": "Rs 626,969 saved"
+     "value": "Rs 601,969 saved"
     },
     {
      "key": "running_w",
@@ -2071,9 +2071,9 @@
    ],
    "how": {
     "tpl": "Your list runs {{out.running_w|int}} W at once ({{out.peak_w|int}} W when the biggest motor starts) and uses {{out.daily_kwh|1}} units a day, {{out.monthly_units|int}} a month. Battery: {{in.backup_w}} W × {{in.backup_hours|1}} h = {{out.backup_kwh|2}} kWh ÷ ({{out.battery_v}} V × {{out.battery_dod|pct}} usable × {{d.inverter_eff_hybrid|pct}} inverter) = {{out.battery_ah|up}} Ah. Solar: energy {{out.daily_kwh|1}} kWh ÷ {{out.city_yield|1}} kWh per kW per day = {{out.solar_kw_energy|2}} kW; with the grid connected the array is sized by energy, because the grid supplies the rest whenever the {{out.running_w|int}} W running load is more than the panels give, so {{out.solar_kw|2}} kW needs {{out.panels|int}} panels of {{out.panel_w|int}} W = {{out.installed_kw|2}} kW making about {{out.monthly_solar_kwh|int}} units a month. Inverter: the larger of {{out.running_w|int}} W × {{in.margin|2}} = {{out.inverter_kw_load|2}} kW and the {{out.installed_kw|2}} kW solar array ÷ {{out.dc_ac_ratio_max|1}} = {{out.inverter_kw_array|2}} kW (an inverter takes panels up to about {{out.dc_ac_ratio_max|1}} times its rating, so it must be at least the array divided by that), so at least {{out.inverter_kw|up1}} kW: the inverter to buy is {{out.inverter_buy}}. Net billing counts an array up to your {{out.sanctioned_kw|1}} kW sanctioned load: {{out.net_billing_panels|int}} panels, {{out.net_billing_kw|2}} kW, about {{out.net_billing_solar_kwh|int}} units a month; the setups below are priced at this array. You use {{out.self_used_units|int}} of those units yourself, export {{out.export_units|int}} at {{out.buyback_rs|rs2}} and import {{out.import_units|int}}; on the {{out.tariff_text}}, energy charge {{out.bill_before_rs|rs}} before solar, {{out.bill_after_rs|rs}} after, saving {{out.saving_rs|rs}} a month on the energy charge alone. Whole bill (fixed charge, FC surcharge, GST {{out.gst_pct|int}}%): {{out.full_before_rs|rs}} before, {{out.full_import_rs|rs}} for the imported units, less {{out.export_credit_rs|rs}} export credit, leaves {{out.full_after_rs|rs}} to pay ({{out.full_carry_forward_rs|rs}} credit carried to next month), saving {{out.full_saving_rs|rs}} a month. Generator for the whole list: {{out.generator_kva|1}} kVA, next standard size {{out.generator_pick_kva|1}} kVA. Decision over {{out.years}} years, net = price + battery replacements + every month of those years × (running cost − bill saving), in today's rupees. Power cuts take {{in.backup_hours|1}} hours a day, spread evenly over the day, so on-grid solar works {{out.grid_share|pct}} of the time and a hybrid exports only then; a generator's petrol is set against the grid units it supplies. {{out.decision_text}}",
-    "text": "Your list runs 2,085 W at once (2,535 W when the biggest motor starts) and uses 13.2 units a day, 402 a month. Battery: 500 W × 4 h = 2 kWh ÷ (48 V × 90% usable × 90% inverter) = 52 Ah. Solar: energy 13.2 kWh ÷ 4 kWh per kW per day = 3.31 kW; with the grid connected the array is sized by energy, because the grid supplies the rest whenever the 2,085 W running load is more than the panels give, so 3.31 kW needs 6 panels of 585 W = 3.51 kW making about 427 units a month. Inverter: the larger of 2,085 W × 1.25 = 2.61 kW and the 3.51 kW solar array ÷ 1.3 = 2.7 kW (an inverter takes panels up to about 1.3 times its rating, so it must be at least the array divided by that), so at least 2.7 kW: the inverter to buy is 3 kW. Net billing counts an array up to your 4 kW sanctioned load: 6 panels, 3.51 kW, about 427 units a month; the setups below are priced at this array. You use 201 of those units yourself, export 226 at Rs 8.13 and import 201; on the slab tariff, energy charge Rs 15,652 before solar, Rs 4,816 after, saving Rs 10,836 a month on the energy charge alone. Whole bill (fixed charge, FC surcharge, GST 18%): Rs 22,361 before, Rs 10,266 for the imported units, less Rs 1,834 export credit, leaves Rs 8,432 to pay (Rs 0 credit carried to next month), saving Rs 13,929 a month. Generator for the whole list: 3.3 kVA, next standard size 3.5 kVA. Decision over 10 years, net = price + battery replacements + every month of those years × (running cost − bill saving), in today's rupees. Power cuts take 4 hours a day, spread evenly over the day, so on-grid solar works 83.3% of the time and a hybrid exports only then; a generator's petrol is set against the grid units it supplies. On-grid solar 3.51 kW, installed: Rs 363,750 to Rs 602,000, saves Rs 12,189 a month (only while the grid is on), no backup in a cut, net Rs 979,769 saved. Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V): Rs 578,750 to Rs 912,000 (the on-grid price plus Rs 262,500 of battery; extra cost not known (none added) for a 2.7 kW grid-tie hybrid inverter), saves Rs 13,624 a month (exports only while the grid is on), battery replacements Rs 262,500, net Rs 626,969 saved. UPS 1.2 kVA + 2 tubular batteries for 500 W: Rs 115,239 to Rs 191,500, grid recharge adds Rs 1,162 a month to the bill, net Rs 632,170 cost. On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries: Rs 478,989 to Rs 793,500, saves Rs 11,187 a month with the recharge on the bill, net Rs 366,800 saved. Recommended, the lowest net that gives your backup: Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Close call: On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries is within the price ranges, so get quotes for both.",
+    "text": "Your list runs 2,085 W at once (2,535 W when the biggest motor starts) and uses 13.2 units a day, 402 a month. Battery: 500 W × 4 h = 2 kWh ÷ (48 V × 90% usable × 90% inverter) = 52 Ah. Solar: energy 13.2 kWh ÷ 4 kWh per kW per day = 3.31 kW; with the grid connected the array is sized by energy, because the grid supplies the rest whenever the 2,085 W running load is more than the panels give, so 3.31 kW needs 6 panels of 585 W = 3.51 kW making about 427 units a month. Inverter: the larger of 2,085 W × 1.25 = 2.61 kW and the 3.51 kW solar array ÷ 1.3 = 2.7 kW (an inverter takes panels up to about 1.3 times its rating, so it must be at least the array divided by that), so at least 2.7 kW: the inverter to buy is 3 kW. Net billing counts an array up to your 4 kW sanctioned load: 6 panels, 3.51 kW, about 427 units a month; the setups below are priced at this array. You use 201 of those units yourself, export 226 at Rs 8.13 and import 201; on the slab tariff, energy charge Rs 15,652 before solar, Rs 4,816 after, saving Rs 10,836 a month on the energy charge alone. Whole bill (fixed charge, FC surcharge, GST 18%): Rs 22,361 before, Rs 10,266 for the imported units, less Rs 1,834 export credit, leaves Rs 8,432 to pay (Rs 0 credit carried to next month), saving Rs 13,929 a month. Generator for the whole list: 3.3 kVA, next standard size 3.5 kVA. Decision over 10 years, net = price + battery replacements + every month of those years × (running cost − bill saving), in today's rupees. Power cuts take 4 hours a day, spread evenly over the day, so on-grid solar works 83.3% of the time and a hybrid exports only then; a generator's petrol is set against the grid units it supplies. On-grid solar 3.51 kW, installed: Rs 426,500 to Rs 589,250, saves Rs 12,189 a month (only while the grid is on), no backup in a cut, net Rs 954,769 saved. Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V): Rs 641,500 to Rs 899,250 (the on-grid price plus Rs 262,500 of battery; extra cost not known (none added) for a 2.7 kW grid-tie hybrid inverter), saves Rs 13,624 a month (exports only while the grid is on), battery replacements Rs 262,500, net Rs 601,969 saved. UPS 1.2 kVA + 2 tubular batteries for 500 W: Rs 115,239 to Rs 191,500, grid recharge adds Rs 1,162 a month to the bill, net Rs 632,170 cost. On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries: Rs 541,739 to Rs 780,750, saves Rs 11,187 a month with the recharge on the bill, net Rs 341,800 saved. Recommended, the lowest net that gives your backup: Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V).",
     "tpl_ur": "Aap ki list ek waqt mein {{out.running_w|int}} W chalti hai (sab se bara motor start hone par {{out.peak_w|int}} W) aur roz {{out.daily_kwh|1}} units, mahine ke {{out.monthly_units|int}} units lagti hai. Battery: {{in.backup_w}} W × {{in.backup_hours|1}} h = {{out.backup_kwh|2}} kWh ÷ ({{out.battery_v}} V × {{out.battery_dod|pct}} qabil-e-istemal × {{d.inverter_eff_hybrid|pct}} inverter) = {{out.battery_ah|up}} Ah. Solar: energy {{out.daily_kwh|1}} kWh ÷ {{out.city_yield|1}} kWh fi kW roz = {{out.solar_kw_energy|2}} kW; grid saath ho to array energy se banta hai, kyun ke jab {{out.running_w|int}} W ka load panels se zyada ho to baqi grid deta hai, is liye {{out.solar_kw|2}} kW, yani {{out.panel_w|int}} W ke {{out.panels|int}} panels = {{out.installed_kw|2}} kW, mahine ke taqreeban {{out.monthly_solar_kwh|int}} units. Inverter: {{out.running_w|int}} W × {{in.margin|2}} = {{out.inverter_kw_load|2}} kW aur {{out.installed_kw|2}} kW solar array ÷ {{out.dc_ac_ratio_max|1}} = {{out.inverter_kw_array|2}} kW mein jo bara ho (inverter apni rating se taqreeban {{out.dc_ac_ratio_max|1}} guna tak panels le sakta hai, is liye array ko is se taqseem kar ke kam az kam itna inverter chahiye), yani kam az kam {{out.inverter_kw|up1}} kW: lene wala inverter {{out.inverter_buy}}. Net billing mein array aap ke {{out.sanctioned_kw|1}} kW sanctioned load tak gina jata hai: {{out.net_billing_panels|int}} panels, {{out.net_billing_kw|2}} kW, mahine ke taqreeban {{out.net_billing_solar_kwh|int}} units; neeche ke setups isi array ki qeemat par hain. In mein se {{out.self_used_units|int}} units khud istemal, {{out.export_units|int}} export {{out.buyback_rs|rs2}} par, {{out.import_units|int}} import; {{out.tariff_text}} par solar se pehle energy charge {{out.bill_before_rs|rs}}, baad mein {{out.bill_after_rs|rs}}, sirf energy charge par bachat {{out.saving_rs|rs}} mahana. Poora bill (fixed charge, FC surcharge, GST {{out.gst_pct|int}}%): pehle {{out.full_before_rs|rs}}, import units ka bill {{out.full_import_rs|rs}}, export credit {{out.export_credit_rs|rs}} minha kar ke baad mein {{out.full_after_rs|rs}} dena hai ({{out.full_carry_forward_rs|rs}} credit agle mahine), mahana bachat {{out.full_saving_rs|rs}}. Poori list ke liye generator: {{out.generator_kva|1}} kVA, agla standard size {{out.generator_pick_kva|1}} kVA. {{out.years}} saal ka faisla, kul = qeemat + battery badalna + un saalon ka har mahina × (kharcha − bill ki bachat), aaj ke rupay mein. Bijli {{in.backup_hours|1}} ghante band rehti hai, din bhar barabar baant kar, is liye on-grid solar {{out.grid_share|pct}} waqt chalta hai aur hybrid sirf tab export karta hai; generator ke petrol mein se woh grid units minha hote hain jo woh deta hai. {{out.decision_text}}",
-    "text_ur": "Aap ki list ek waqt mein 2,085 W chalti hai (sab se bara motor start hone par 2,535 W) aur roz 13.2 units, mahine ke 402 units lagti hai. Battery: 500 W × 4 h = 2 kWh ÷ (48 V × 90% qabil-e-istemal × 90% inverter) = 52 Ah. Solar: energy 13.2 kWh ÷ 4 kWh fi kW roz = 3.31 kW; grid saath ho to array energy se banta hai, kyun ke jab 2,085 W ka load panels se zyada ho to baqi grid deta hai, is liye 3.31 kW, yani 585 W ke 6 panels = 3.51 kW, mahine ke taqreeban 427 units. Inverter: 2,085 W × 1.25 = 2.61 kW aur 3.51 kW solar array ÷ 1.3 = 2.7 kW mein jo bara ho (inverter apni rating se taqreeban 1.3 guna tak panels le sakta hai, is liye array ko is se taqseem kar ke kam az kam itna inverter chahiye), yani kam az kam 2.7 kW: lene wala inverter 3 kW. Net billing mein array aap ke 4 kW sanctioned load tak gina jata hai: 6 panels, 3.51 kW, mahine ke taqreeban 427 units; neeche ke setups isi array ki qeemat par hain. In mein se 201 units khud istemal, 226 export Rs 8.13 par, 201 import; slab tariff par solar se pehle energy charge Rs 15,652, baad mein Rs 4,816, sirf energy charge par bachat Rs 10,836 mahana. Poora bill (fixed charge, FC surcharge, GST 18%): pehle Rs 22,361, import units ka bill Rs 10,266, export credit Rs 1,834 minha kar ke baad mein Rs 8,432 dena hai (Rs 0 credit agle mahine), mahana bachat Rs 13,929. Poori list ke liye generator: 3.3 kVA, agla standard size 3.5 kVA. 10 saal ka faisla, kul = qeemat + battery badalna + un saalon ka har mahina × (kharcha − bill ki bachat), aaj ke rupay mein. Bijli 4 ghante band rehti hai, din bhar barabar baant kar, is liye on-grid solar 83.3% waqt chalta hai aur hybrid sirf tab export karta hai; generator ke petrol mein se woh grid units minha hote hain jo woh deta hai. On-grid solar 3.51 kW, installed: Rs 363,750 to Rs 602,000, saves Rs 12,189 a month (only while the grid is on), no backup in a cut, net Rs 979,769 saved. Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V): Rs 578,750 to Rs 912,000 (the on-grid price plus Rs 262,500 of battery; extra cost not known (none added) for a 2.7 kW grid-tie hybrid inverter), saves Rs 13,624 a month (exports only while the grid is on), battery replacements Rs 262,500, net Rs 626,969 saved. UPS 1.2 kVA + 2 tubular batteries for 500 W: Rs 115,239 to Rs 191,500, grid recharge adds Rs 1,162 a month to the bill, net Rs 632,170 cost. On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries: Rs 478,989 to Rs 793,500, saves Rs 11,187 a month with the recharge on the bill, net Rs 366,800 saved. Recommended, the lowest net that gives your backup: Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Close call: On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries is within the price ranges, so get quotes for both."
+    "text_ur": "Aap ki list ek waqt mein 2,085 W chalti hai (sab se bara motor start hone par 2,535 W) aur roz 13.2 units, mahine ke 402 units lagti hai. Battery: 500 W × 4 h = 2 kWh ÷ (48 V × 90% qabil-e-istemal × 90% inverter) = 52 Ah. Solar: energy 13.2 kWh ÷ 4 kWh fi kW roz = 3.31 kW; grid saath ho to array energy se banta hai, kyun ke jab 2,085 W ka load panels se zyada ho to baqi grid deta hai, is liye 3.31 kW, yani 585 W ke 6 panels = 3.51 kW, mahine ke taqreeban 427 units. Inverter: 2,085 W × 1.25 = 2.61 kW aur 3.51 kW solar array ÷ 1.3 = 2.7 kW mein jo bara ho (inverter apni rating se taqreeban 1.3 guna tak panels le sakta hai, is liye array ko is se taqseem kar ke kam az kam itna inverter chahiye), yani kam az kam 2.7 kW: lene wala inverter 3 kW. Net billing mein array aap ke 4 kW sanctioned load tak gina jata hai: 6 panels, 3.51 kW, mahine ke taqreeban 427 units; neeche ke setups isi array ki qeemat par hain. In mein se 201 units khud istemal, 226 export Rs 8.13 par, 201 import; slab tariff par solar se pehle energy charge Rs 15,652, baad mein Rs 4,816, sirf energy charge par bachat Rs 10,836 mahana. Poora bill (fixed charge, FC surcharge, GST 18%): pehle Rs 22,361, import units ka bill Rs 10,266, export credit Rs 1,834 minha kar ke baad mein Rs 8,432 dena hai (Rs 0 credit agle mahine), mahana bachat Rs 13,929. Poori list ke liye generator: 3.3 kVA, agla standard size 3.5 kVA. 10 saal ka faisla, kul = qeemat + battery badalna + un saalon ka har mahina × (kharcha − bill ki bachat), aaj ke rupay mein. Bijli 4 ghante band rehti hai, din bhar barabar baant kar, is liye on-grid solar 83.3% waqt chalta hai aur hybrid sirf tab export karta hai; generator ke petrol mein se woh grid units minha hote hain jo woh deta hai. On-grid solar 3.51 kW, installed: Rs 426,500 to Rs 589,250, saves Rs 12,189 a month (only while the grid is on), no backup in a cut, net Rs 954,769 saved. Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V): Rs 641,500 to Rs 899,250 (the on-grid price plus Rs 262,500 of battery; extra cost not known (none added) for a 2.7 kW grid-tie hybrid inverter), saves Rs 13,624 a month (exports only while the grid is on), battery replacements Rs 262,500, net Rs 601,969 saved. UPS 1.2 kVA + 2 tubular batteries for 500 W: Rs 115,239 to Rs 191,500, grid recharge adds Rs 1,162 a month to the bill, net Rs 632,170 cost. On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries: Rs 541,739 to Rs 780,750, saves Rs 11,187 a month with the recharge on the bill, net Rs 341,800 saved. Recommended, the lowest net that gives your backup: Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V)."
    },
    "submit": "Plan my home power",
    "rtable": {
@@ -2115,19 +2115,19 @@
     "rows": [
      [
       "On-grid solar 3.51 kW",
-      "Rs 363,750 to Rs 602,000",
+      "Rs 426,500 to Rs 589,250",
       "None: switches off in a power cut",
       "Rs 12,189",
       "Rs 0",
-      "Rs 979,769 saved"
+      "Rs 954,769 saved"
      ],
      [
       "Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V) (recommended)",
-      "Rs 578,750 to Rs 912,000",
+      "Rs 641,500 to Rs 899,250",
       "4 h of 500 W from the battery",
       "Rs 13,624",
       "Rs 0",
-      "Rs 626,969 saved"
+      "Rs 601,969 saved"
      ],
      [
       "UPS 1.2 kVA + 2 tubular batteries",
@@ -2139,11 +2139,11 @@
      ],
      [
       "On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries",
-      "Rs 478,989 to Rs 793,500",
+      "Rs 541,739 to Rs 780,750",
       "4 h of 500 W",
       "Rs 11,187",
       "Rs 0",
-      "Rs 366,800 saved"
+      "Rs 341,800 saved"
      ]
     ]
    },
@@ -2170,7 +2170,8 @@
     "solar_above_sanctioned": "Your solar array is larger than your sanctioned load. Net billing allows an array up to the sanctioned kW, so the bill and the setups count only the panels that fit. Apply for a higher sanctioned load or plan fewer panels.",
     "tou_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the share of your use in the peak hours is our estimate (see how it works). For your own figure, divide the peak units on a ToU bill by all its units and enter it under Advanced.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "price_low_confidence": "The typical price range for this size rests on few published prices, so treat it as a rough guide and compare at least two more quotes.",
     "above_standard_sizes": "This is above the largest standard size we list. Split the array or circuit into two, or ask a licensed electrician or engineer; the sizes shown are the calculated minimums.",
     "generator_above_standard_sizes": "This is above the largest generator size we list. Use two generators on separate circuits or a larger industrial set, and ask a licensed electrician; the size shown is the calculated minimum.",
@@ -2187,7 +2188,7 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     },
     {
      "label": "Peak sun hours by city (Global Solar Atlas)",
@@ -2197,7 +2198,7 @@
     {
      "label": "Installed solar system prices (Pakistan solar price tracker)",
      "url": "https://wattlyst.com/data/pakistan-solar-price-tracker/",
-     "checked": "2026-10-14"
+     "checked": "2026-12-13"
     },
     {
      "label": "Battery and inverter prices (Pakistan solar price tracker)",
@@ -2210,9 +2211,9 @@
      "checked": "2026-10-21"
     },
     {
-     "label": "Petrol price (Petroleum Division notification of 20 October 2026 (prices revised by OGRA, in force from 21 October 2026), as reported by 24 News HD)",
-     "url": "https://www.24newshd.tv/20-Oct-2026/petrol-price-raised-88-paisa-diesel-53-paisa-per-litre",
-     "checked": "2026-10-21"
+     "label": "Petrol price (OGRA price publication effective 12 December 2026, 00:00 hours: Total Petrol Price (MS) and Total Diesel Price (HSD) excluding secondary freight (the cost from the OMC depot to the pump, a few rupees that varies by district))",
+     "url": "https://www.ogra.org.pk/download/19166?lang=en",
+     "checked": "2026-12-13"
     },
     {
      "label": "Appliance running and starting watts (Wattlyst appliance data, sources listed on the appliance list page)",
@@ -2240,7 +2241,7 @@
     "isPartOf": {
      "@id": "https://wattlyst.com/#website"
     },
-    "dateModified": "2026-11-10",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -2302,7 +2303,7 @@
       "name": "Which is better for my home: solar, hybrid solar or a UPS?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "It depends on the backup you need, your bill and your budget, so the planner compares four setups for your own list. For the example home, on-grid solar costs Rs 363,750 to Rs 602,000 and saves Rs 12,189 a month (only while the grid is on) but gives no backup, because an on-grid inverter switches off in a power cut. Hybrid solar adds 1 lithium pack of 5.12 kWh (51.2 V) and a grid-tie hybrid inverter that can still export, and costs Rs 578,750 to Rs 912,000 (the hybrid inverter's extra cost over an on-grid one is added only where our price lists show one; the result says which). A UPS 1.2 kVA + 2 tubular batteries costs Rs 115,239 to Rs 191,500 and costs about Rs 1,162 a month to run (a UPS through the bill, a generator in petrol and oil, though a generator also takes the backup units it supplies off the bill). On-grid solar with that UPS 1.2 kVA + 2 tubular batteries costs Rs 478,989 to Rs 793,500 and gives backup and most of the bill saving (a UPS recharge comes off it). Over 10 years the recommended setup is Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Prices are ranges from dated data and the middle price decides, with a close call flagged when the ranges overlap; solar prices include installation, UPS and generator prices are equipment only, and a battery replaced near the end of the period is counted in full."
+       "text": "It depends on the backup you need, your bill and your budget, so the planner compares four setups for your own list. For the example home, on-grid solar costs Rs 426,500 to Rs 589,250 and saves Rs 12,189 a month (only while the grid is on) but gives no backup, because an on-grid inverter switches off in a power cut. Hybrid solar adds 1 lithium pack of 5.12 kWh (51.2 V) and a grid-tie hybrid inverter that can still export, and costs Rs 641,500 to Rs 899,250 (the hybrid inverter's extra cost over an on-grid one is added only where our price lists show one; the result says which). A UPS 1.2 kVA + 2 tubular batteries costs Rs 115,239 to Rs 191,500 and costs about Rs 1,162 a month to run (a UPS through the bill, a generator in petrol and oil, though a generator also takes the backup units it supplies off the bill). On-grid solar with that UPS 1.2 kVA + 2 tubular batteries costs Rs 541,739 to Rs 780,750 and gives backup and most of the bill saving (a UPS recharge comes off it). Over 10 years the recommended setup is Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V). Prices are ranges from dated data and the middle price decides, with a close call flagged when the ranges overlap; solar prices include installation, UPS and generator prices are equipment only, and a battery replaced near the end of the period is counted in full."
       }
      },
      {

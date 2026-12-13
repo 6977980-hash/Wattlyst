@@ -83,10 +83,53 @@ export async function loadInputs() {
   // One source for the FPA (audit WL-13): the newest NEPRA-verified month of the Bill Index. Pages that pre-fill
   // an FPA read data.fpa_latest; data/tariff-pk-2026.json keeps no copy.
   data.fpa_latest = data.bill_index.months.find((m) => m.fpa_verified === true) || null;
+  // One sanctioned load for the Bill Index and the bill calculators (audit 2026-12-13 WL-299): the calculators' default.
+  data.bill_index.sanctioned_kw = data.defaults.default_sanctioned_kw;
   // The newest Bill Index month, when its FPA is only reported in the news, is named next to the verified rate (WL-115).
   const newest = data.bill_index.months[0];
   // lead: the newest month first, so F14 opens with this month's bills, not the verified month (WL-158).
-  data.fpa_newest = { ...newest, lead: `${newest.label} bills carry ${fmt(newest.fpa_per_unit, 'rs2')} per unit for ${newest.fpa_for}${newest.fpa_verified ? ', as NEPRA decided' : ', reported in the news'}.`, note: newest === data.fpa_latest ? `${newest.label} bills use this rate.` : `${newest.label} bills carry ${fmt(newest.fpa_per_unit, "rs2")} per unit for ${newest.fpa_for}, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published.` };
+  // FFCA (NEPRA, 8 December 2026): a forward-looking fuel charge billed on the bill month's own units, not on the units of
+  // a past fuel month (audit 2026-12-13 WL-253). fpa_basis "billing_month" in data/bill-index.json marks those months.
+  const onBill = (m) => m?.fpa_basis === 'billing_month';
+  const name = (m) => (onBill(m) ? 'forward-looking fuel charge (FFCA)' : 'fuel adjustment');
+  data.fpa_newest = { ...newest, lead: onBill(newest)
+    ? `${newest.label} bills carry ${fmt(newest.fpa_per_unit, 'rs2')} per unit of ${name(newest)} for ${newest.fpa_for}, charged on the units of the bill month itself${newest.fpa_verified ? ', as NEPRA decided' : ', reported in the news'}.`
+    : `${newest.label} bills carry ${fmt(newest.fpa_per_unit, 'rs2')} per unit for ${newest.fpa_for}${newest.fpa_verified ? ', as NEPRA decided' : ', reported in the news'}.`, note: newest === data.fpa_latest ? `${newest.label} bills use this rate.` : `${newest.label} bills carry ${fmt(newest.fpa_per_unit, "rs2")} per unit for ${newest.fpa_for}, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published.` };
+  if (data.fpa_latest) {
+    const L = data.fpa_latest;
+    L.name = name(L);
+    L.units_hint = onBill(L)
+      ? `${L.label} bills carry the ${L.name}, which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.`
+      : "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.";
+  }
+  for (const m of [data.fpa_latest, data.fpa_newest]) {
+    if (!m) continue;
+    // Short names for page text: "the December 2026 FFCA" (bill month) or "the July 2026 FPA" (fuel month).
+    m.short = onBill(m) ? `${m.label} FFCA` : `${m.fpa_for} FPA`;
+    m.short_ke = onBill(m) ? m.short : `${m.fpa_for} FCA`;
+    // The bills an FFCA is charged in, "December 2026 to February 2027", and the day NEPRA decided it.
+    const monthName = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    if (onBill(m)) m.bills_text = `${monthName(m.month)} to ${monthName(m.fpa_until || m.month)}`;
+    if (m.fpa_decided) m.decided_text = longDate(m.fpa_decided);
+  }
+  // Dataset status line (audit 2026-12-13 suggestion 15) for the Bill Index and the FPA guide: effective month,
+  // how it was verified, the next review and the previous value, all from data/bill-index.json.
+  {
+    const [cur, prev] = data.bill_index.months;
+    const monthName = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const [y, mo] = cur.month.split('-').map(Number);
+    const next = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`;
+    const kind = (m) => (onBill(m) ? `FFCA for ${m.fpa_for}` : `FCA for ${m.fpa_for}`);
+    data.bill_status = {
+      effective: `${cur.label} bills`,
+      verified: cur.fpa_verified ? `fuel charge (${kind(cur)}) and QTA from NEPRA decisions, checked ${longDate(data.bill_index._meta.checked)}` : `fuel charge from a news report, NEPRA decision not yet published; QTA from NEPRA, checked ${longDate(data.bill_index._meta.checked)}`,
+      next: onBill(cur) && cur.fpa_until > cur.month ? `${monthName(next)} bills (the same FFCA runs to ${monthName(cur.fpa_until)} bills; the QTA quarter is checked too)` : `${monthName(next)} bills, after NEPRA decides the fuel charge early in the month`,
+      previous: prev ? `${fmt(prev.fpa_per_unit, 'rs2')} per unit (${kind(prev)}) in ${prev.label} bills` : 'none',
+    };
+    data.bill_status.line = `Effective: ${data.bill_status.effective}. Verified: ${data.bill_status.verified}. Next review: ${data.bill_status.next}. Previous value: ${data.bill_status.previous}.`;
+  }
+  // The QTA quarter the pages pre-fill: the quarter of the newest Bill Index month (audit 2026-12-13 WL-252).
+  data.qta_current = newest.qta_period;
   // Fuel price day as page text ("21 October 2026"), from the ISO date in data (WL-159).
   for (const k of ['petrol', 'diesel']) { const pr = data.generator_fuel.prices[k]; pr.effective_text = longDate(pr.effective); }
   // One source for the 1.5 ton AC figures (audit WL-107): the planning defaults N10 and the page text read are

@@ -42,7 +42,7 @@
    "label": "Billing quarter for QTA",
    "type": "select",
    "options_from": "qta_periods",
-   "default": "2026-09..2026-11",
+   "default": "@data.qta_current",
    "advanced": true,
    "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in."
   },
@@ -58,7 +58,7 @@
    "name": "fpa_units",
    "label": "Units in the FPA month",
    "unit": "units",
-   "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+   "hint": "{{data.fpa_latest.units_hint}}",
    "placeholder": "Blank = this month's units",
    "advanced": true
   },

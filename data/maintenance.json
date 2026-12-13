@@ -1,10 +1,12 @@
 {
  "_meta": {
   "source": "build-plan.md Phase 6 (monthly and quarterly routine) and content checklist (data pages: source checked within the age limit)",
-  "checked": "2026-10-21",
-  "use": "Thresholds for the upkeep report tools/maintenance.js. It only reports; it never fails the build or tests."
+  "checked": "2026-12-13",
+  "use": "Thresholds for the upkeep report tools/maintenance.js. It reports; with --strict (CI and the monthly data routine) missing bill data (Bill Index month, QTA quarter) exits 1 (audit 2026-12-13 WL-285)."
  },
  "data_max_age_days": 35,
+ "bill_month_grace_days": 15,
+ "bill_month_grace_note": "Days into a month before a missing Bill Index month for it fails tools/maintenance.js --strict: NEPRA decides the fuel charge for a bill month in its first days (FCA decisions 7 October, 6 November, 8 December 2026).",
  "price_point_max_age_days": 120,
  "price_point_max_age_note": "data/solar-prices.json: a price point whose price_date is older than this (counted from the file's checked date) is moved to excluded_points and no longer used; the report lists points older than data_max_age_days as due for a fresher source (audit WL-15). tests/calc-text.test.js enforces it.",
  "fuel_price_max_age_days": 7,

@@ -12,7 +12,7 @@ const files = await build();
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const page = (id) => JSON.parse(files[`generated/pages/${id}.json`]);
 const manifest = JSON.parse(files['generated/manifest.json']);
-const ix = readJson('data/bill-index.json');
+const ix = { ...readJson('data/bill-index.json'), sanctioned_kw: readJson('data/defaults.json').default_sanctioned_kw };
 const site = readJson('data/site.json');
 
 test('WL-156: the July 2026 FPA is NEPRA\'s approved rate, verified, and covers K-Electric', () => {
@@ -27,11 +27,33 @@ test('WL-156: the July 2026 FPA is NEPRA\'s approved rate, verified, and covers 
   assert.equal(fpa.default, ix.months.find((m) => m.fpa_verified).fpa_per_unit);
 });
 
-test('WL-158: the October FPA stays "reported" and F14 opens with the newest month', () => {
-  const oct = ix.months[0];
-  assert.equal(oct.fpa_verified, false, 'no NEPRA PDF yet: a news figure is never marked verified');
+test('WL-158: a month is "verified" only with a NEPRA PDF; F14 opens with the newest month', () => {
+  // August 2026 FCA was a news figure on 21 Oct; NEPRA's decision PDF was found on 13 Dec 2026 (WL-252).
+  for (const m of ix.months) if (m.fpa_verified) assert.match(m.fpa_url, /^https:\/\/nepra\.org\.pk\//, `${m.month}: verified only from nepra.org.pk`);
+  const newest = ix.months[0];
   const answer = page('F14').content.answer;
-  assert.ok(answer.indexOf(oct.label) > -1 && answer.indexOf(oct.label) < answer.indexOf(ix.months.find((m) => m.fpa_verified).fpa_for), 'newest month named before the verified month');
+  assert.ok(answer.includes(newest.label), 'F14 answer names the newest bill month');
+});
+
+test('WL-253: the FFCA is charged on the bill month\'s own units; F14 and the FPA month hints say so', () => {
+  const ffca = ix.months.filter((m) => m.fpa_basis === 'billing_month');
+  assert.ok(ffca.length >= 1, 'December 2026 bills carry the FFCA');
+  for (const m of ffca) {
+    assert.equal(m.fpa_kind, 'FFCA');
+    assert.match(m.fpa_until, /^\d{4}-\d{2}$/);
+    assert.match(m.fpa_url, /FFCA/);
+  }
+  const f14 = JSON.stringify(page('F14').content);
+  assert.match(f14, /forward-looking fuel charges adjustment \(FFCA\)/);
+  assert.match(f14, /units billed in the bill month itself/);
+  // The FPA month box tells an FFCA bill to leave it blank.
+  if (ix.months.find((m) => m.fpa_verified).fpa_basis === 'billing_month') {
+    for (const id of ['F1', 'F14']) {
+      const f = page(id).content.tool.fields.find((x) => x.name === 'fpa_units');
+      assert.match(f.hint, /leave this blank/, id);
+      assert.equal(f.default, undefined, `${id}: no FPA month units pre-filled`);
+    }
+  }
 });
 
 test('WL-160: no hijacked source link or its price point anywhere in the build', () => {

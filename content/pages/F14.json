@@ -5,7 +5,7 @@
  "h1": "FPA in Electricity Bill: What It Means and How to Calculate It",
  "author": "ali-ahmad",
  "published": "2026-10-13",
- "reviewed": "2026-10-15",
+ "reviewed": "2026-12-13",
  "calc": "bill_total",
  "submit": "Calculate FPA",
  "fields": [
@@ -27,7 +27,7 @@
    "name": "fpa_units",
    "label": "Units in the FPA month",
    "unit": "units",
-   "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+   "hint": "{{data.fpa_latest.units_hint}}",
    "placeholder": "Blank = this month's units"
   },
   {
@@ -57,7 +57,7 @@
    "label": "Billing quarter for QTA",
    "type": "select",
    "options_from": "qta_periods",
-   "default": "2026-09..2026-11",
+   "default": "@data.qta_current",
    "advanced": true,
    "hint": "The quarterly tariff adjustment is a separate line from the FPA and depends on the quarter."
   },
@@ -65,17 +65,17 @@
    "name": "fc_surcharge_per_unit",
    "label": "FC surcharge",
    "unit": "Rs per unit",
-   "default": "@data.tariff.addons_secondary.fc_surcharge_per_unit.value",
    "advanced": true,
-   "hint": "Financing cost surcharge per unit, from the bill. Secondary-source default."
+   "hint": "Financing cost surcharge per unit, from the bill. Secondary-source default.",
+   "placeholder": "Blank = {{data.tariff.addons_secondary.fc_surcharge_per_unit.value|rs2}} per unit (none on lifeline or protected)"
   },
   {
    "name": "gst_pct",
    "label": "GST",
    "unit": "%",
-   "default": "@data.tariff.addons_secondary.gst_pct.value",
    "advanced": true,
-   "hint": "Sales tax applied to the bill subtotal, FPA included."
+   "hint": "Sales tax applied to the bill subtotal, FPA included.",
+   "placeholder": "Blank = {{data.tariff.addons_secondary.gst_pct.value|int}}% (none on lifeline)"
   },
   {
    "name": "peak_units",
@@ -121,20 +121,21 @@
    "spec": "rs"
   }
  ],
- "answer": "FPA (fuel price adjustment) is NEPRA's monthly per-unit charge or credit for the fuel cost gap. {{data.fpa_newest.lead}} FPA line = rate × the units of the FPA month (not this month's): at the pre-filled {{data.fpa_latest.fpa_for}} rate (latest NEPRA-verified), {{out.units|int}} units add {{out.fpa_rs|rs}}, plus GST.",
- "how": "FPA line = {{out.fpa_units}} units of the FPA month × the FPA rate entered = {{out.fpa_rs|rs}}. Energy charge {{out.energy_calc}} = {{out.energy_rs|rs}}, fixed charge {{out.fixed_rs|rs}}, FC surcharge {{out.fc_rs|rs}}, QTA {{out.qta_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
+ "answer": "FPA (fuel price adjustment) is NEPRA's per-unit charge or credit for the fuel cost gap. {{data.fpa_newest.lead}} At the pre-filled rate, {{out.units|int}} units add {{out.fpa_rs|rs}}, plus GST.",
+ "how": "FPA line = {{out.fpa_units}} units × the FPA rate entered = {{out.fpa_rs|rs}} (the bill month's units for the FFCA; the FPA month's units for an older monthly FCA). Energy charge {{out.energy_calc}} = {{out.energy_rs|rs}}, fixed charge {{out.fixed_rs|rs}}, FC surcharge {{out.fc_rs|rs}}, QTA {{out.qta_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
  "key_facts": [
+  "Dataset status. {{data.bill_status.line}}",
   "FPA, the fuel price adjustment (printed as FCA, fuel charges adjustment, on K-Electric and NEPRA documents), is a monthly per-unit figure that NEPRA determines after a public hearing and notifies in the Gazette; the DISCOs apply it to a later month's bills.",
   "The FPA is positive when the actual fuel cost of generation was above the reference cost built into the tariff and negative when it was below: a negative FPA is a credit that lowers the bill.",
-  "FPA line = FPA rate × the units used in the FPA month, not the units of the bill month: at NEPRA's {{data.fpa_latest.fpa_for}} rate, a {{out.units|int}} unit bill carries {{out.fpa_rs|rs}} of FPA, and GST at {{out.gst_pct|int}}% is charged on it as well.",
-  "NEPRA's fuel adjustment orders charge the monthly FPA to every consumer category except lifeline consumers, electric vehicle charging stations and prepaid consumers (July 2026 decision, SRO 1499(I)/2026, para 21(a)), so protected homes pay it; the review decision for March 2026 (SRO 852(I)/2026) spared protected consumers for that one month only.",
+  "Which units the fuel line is charged on depends on its kind: a monthly FCA is charged on the units of the fuel month it adjusts, usually two months before the bill; the forward-looking FFCA that NEPRA decided on {{data.fpa_latest.decided_text}} is charged on the units of the bill month itself, in {{data.fpa_latest.bills_text}} bills. At the pre-filled rate a {{out.units|int}} unit bill carries {{out.fpa_rs|rs}}, and GST at {{out.gst_pct|int}}% is charged on it as well.",
+  "NEPRA's fuel adjustment orders charge the FPA, and now the FFCA, to every consumer category except lifeline consumers, electric vehicle charging stations and prepaid consumers (October 2026 FCA decision, para 4(c)), so protected homes pay it; the review decision for March 2026 (SRO 852(I)/2026) spared protected consumers for that one month only.",
   "QTA is different: the quarterly tariff adjustment covers capacity and other non-fuel costs over a three-month period; the FPA covers fuel only and changes every month.",
   "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of {{data.tariff.addons_secondary.income_tax_235.rate_pct_non_atl|1}}% on a monthly bill of {{data.tariff.addons_secondary.income_tax_235.threshold_rs|rs}} or more; consumers on the list pay none."
  ],
  "formula": {
-  "text": "FPA line = FPA rate (Rs per unit, notified by NEPRA for the month) × units used in that month (the FPA month, not the bill month); GST is then charged on the subtotal that includes it",
+  "text": "Fuel line = rate (Rs per unit, decided by NEPRA) × units: the bill month's own units for the forward-looking FFCA, the units of the fuel month for a monthly FCA; GST is then charged on the subtotal that includes it",
   "lines": [
-   "FPA rate = actual fuel cost per kWh of the month's generation − reference fuel cost per kWh in the tariff",
+   "monthly FCA rate = actual fuel cost per kWh of the month's generation − reference fuel cost per kWh in the tariff; the FFCA is NEPRA's forecast of that gap, averaged over a control period of several months",
    "positive rate = extra charge; negative rate = credit",
    "not applied to lifeline, EV charging station and prepaid consumers (NEPRA); protected homes pay it",
    "bill = energy + fixed + FC surcharge + QTA + FPA, then + GST"
@@ -142,10 +143,23 @@
  },
  "sections": [
   {
+   "h2": "FPA in {{data.fpa_newest.label}} bills",
+   "p": [
+    "{{data.fpa_newest.lead}} At that rate a {{out.units|int}} unit bill carries {{out.fpa_rs|rs}} of fuel charge before GST, and the table below gives the line for other units. The quarterly adjustment in the same bills is a separate line of {{out.qta_rs|rs}} on the default bill. Each month's fuel rate and its NEPRA decision are listed in the [[bill-index|Pakistan Electricity Bill Index]]."
+   ]
+  },
+  {
    "h2": "What is fuel price adjustment (FPA) on an electricity bill?",
    "p": [
     "Every electricity tariff in Pakistan is built on a reference fuel cost: the price per unit that NEPRA assumed the power plants would pay for gas, coal, furnace oil and imported fuel when it set the tariff. The real cost moves every month with fuel prices, the exchange rate and how much hydro and solar power was available. The fuel price adjustment is the mechanism that passes the difference to consumers, one month at a time, under the NEPRA Act.",
     "On the bill it appears as a single line, FPA or fuel adjustment, equal to the month's notified rate times the units billed. At the pre-filled {{data.fpa_latest.fpa_for}} rate, {{out.units|int}} units carry {{out.fpa_rs|rs}}. GST is charged on the subtotal that includes it, so the real cost of the line is a little higher than the line itself."
+   ]
+  },
+  {
+   "h2": "FFCA: the forward-looking fuel charge in bills from December 2026",
+   "p": [
+    "On {{data.fpa_latest.decided_text}} NEPRA approved a forward-looking fuel charges adjustment (FFCA) of {{data.fpa_latest.fpa_per_unit|rs2}} per unit for the fuel months {{data.fpa_latest.fpa_for}}, charged in {{data.fpa_latest.bills_text}} bills of every ex-WAPDA DISCO and K-Electric. It takes the place of the monthly FCA in those bills: NEPRA still works out each month's actual fuel adjustment, but does not charge it separately, and any gap between the FFCA and the actual figures is settled in the next control period as a prior period adjustment.",
+    "Two things change on the bill. The rate is known at the start of the month and stays the same across the control period, and it is charged on the units billed in the bill month itself, not on the units of a past fuel month, so leave the FPA month box blank for these bills. After this first three-month period, NEPRA's order sets six-month control periods. Lifeline, EV charging station and prepaid consumers do not pay it; protected homes do."
    ]
   },
   {
@@ -265,8 +279,8 @@
   ]
  },
  "mistakes": [
-  "Reading the FPA month as the bill month. The month printed next to the FPA is the month whose fuel is being adjusted; the charge lands on a later bill.",
-  "Checking the FPA against this month's units. NEPRA's rate is charged on the units of the month it adjusts, so a winter bill can carry FPA on summer units; enter that month's units in the FPA month box.",
+  "Reading the month printed next to the fuel line as the bill month. For a monthly FCA it is the month whose fuel is being adjusted; for the FFCA it is the bill month itself.",
+  "Using the wrong units. A monthly FCA is charged on the units of the month it adjusts, so a winter bill can carry it on summer units; the FFCA in bills from December 2026 is charged on the bill month's own units. Use the FPA month box only for a monthly FCA.",
   "Treating the FPA as a fixed tax. It is a different number every month and can be a credit; copy the rate from each bill rather than carrying one over.",
   "Forgetting GST on the FPA. GST at {{out.gst_pct|int}}% is charged on the subtotal including the FPA line, so {{out.fpa_rs|rs}} of FPA costs more than that.",
   "Confusing FPA with QTA. The FPA is monthly and about fuel; the QTA is quarterly and about capacity and other costs. Both can appear on the same bill.",
@@ -275,11 +289,11 @@
  "faq": [
   {
    "q": "What is the fuel adjustment this month?",
-   "a": "It is whatever NEPRA notified for the month whose fuel is being recovered on your bill. The rate pre-filled on this page is the latest NEPRA-verified one, the {{data.fpa_latest.fpa_for}} adjustment charged on {{data.fpa_latest.label}} bills. {{data.fpa_newest.note}} Either way, check the NEPRA decision linked under sources and the FPA line on your own bill, and replace the rate here."
+   "a": "{{data.fpa_newest.lead}} The rate pre-filled on this page is the latest NEPRA-verified one, the {{data.fpa_latest.short}} charged on {{data.fpa_latest.label}} bills. Check the NEPRA decision linked under sources and the fuel line on your own bill, and replace the rate here if yours differs."
   },
   {
    "q": "How do I calculate FPA charges on my bill?",
-   "a": "Multiply the units you used in the FPA month (find them in the units history on your bill) by the FPA rate for that month: {{out.units|int}} units at the pre-filled rate give {{out.fpa_rs|rs}}. Then expect GST at {{out.gst_pct|int}}% on the subtotal that includes it."
+   "a": "Multiply the units by the rate. For the forward-looking FFCA in bills from December 2026, use the units billed this month; for an older monthly FCA, use the units of the month it adjusts (from the units history on your bill). {{out.units|int}} units at the pre-filled rate give {{out.fpa_rs|rs}}; then expect GST at {{out.gst_pct|int}}% on the subtotal that includes it."
   },
   {
    "q": "What is FCA in an electricity bill?",
@@ -291,7 +305,7 @@
   },
   {
    "q": "Who does not pay FPA?",
-   "a": "Lifeline consumers, electric vehicle charging stations and prepaid consumers. NEPRA's July 2026 decision (para 21(a)) charges every other category, protected homes included; check each month's decision for any change to the list. The review decision for March 2026 also spared protected consumers, but only for that month."
+   "a": "Lifeline consumers, electric vehicle charging stations and prepaid consumers. NEPRA's October 2026 FCA decision (para 4(c)) charges the FFCA to every other category, protected homes included, as the earlier monthly FCA orders did; check each decision for any change to the list. The review decision for March 2026 also spared protected consumers, but only for that month."
   },
   {
    "q": "What is QTA in the electricity bill?",
@@ -299,7 +313,7 @@
   },
   {
    "q": "Why is my bill high this month because of FPA?",
-   "a": "A positive FPA is charged on every unit, so a high-use month with a large adjustment can add thousands of rupees: on {{ex.2.in.units|int}} units the default rate adds {{ex.2.out.fpa_rs|rs}} before GST. The line is worked out on the units of the FPA month, so a low-use month can still carry a large FPA from a busy summer month. If the line does not equal the notified rate times that month's units, query it with the DISCO."
+   "a": "A positive fuel charge is added on every unit, so a high-use month with a large rate can add thousands of rupees: on {{ex.2.in.units|int}} units the default rate adds {{ex.2.out.fpa_rs|rs}} before GST. A monthly FCA is worked out on the units of its fuel month, so a low-use month could carry a large charge from a busy summer month; the FFCA follows this month's own units. If the line does not equal the rate times the right units, query it with the DISCO."
   },
   {
    "q": "Why is my real bill higher than this estimate when it is over {{data.tariff.addons_secondary.income_tax_235.threshold_rs|rs}}?",
@@ -323,9 +337,18 @@
   "Ordinance 2001",
   "Rs 25,000",
   "para 21(a)",
-  "paras 20 and 21"
+  "paras 20 and 21",
+  "para 4(c)"
  ],
  "sources": [
+  {
+   "label": "NEPRA decision on the forward-looking fuel charges adjustment (FFCA) for October to December 2026, 8 December 2026, order para 33 (PDF)",
+   "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20FFCA%20OCT-DEC%202026%2008-12-2026%2023084-101.PDF"
+  },
+  {
+   "label": "NEPRA decision on the fuel charges adjustment for October 2026: FFCA in December 2026 bills, who pays it (para 4) (PDF)",
+   "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20FCA%20OCT-2026%2008-12-2026%2023131-49.PDF"
+  },
   {
    "label": "NEPRA decision on the fuel charges adjustment for July 2026 for ex-WAPDA DISCOs, also applied to K-Electric (paras 20 and 21), SRO 1499(I)/2026 (PDF)",
    "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20MFPA%20FOR%20THE%20MONTH%20OF%20JULY%202026%20EX-WAPDA%20DISCOS%2004-09-2026%2018342-60.PDF"

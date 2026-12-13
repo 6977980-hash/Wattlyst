@@ -43,7 +43,7 @@
    "label": "Billing quarter for QTA",
    "type": "select",
    "options_from": "qta_periods",
-   "default": "2026-09..2026-11",
+   "default": "@data.qta_current",
    "advanced": true,
    "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in."
   },
@@ -67,7 +67,7 @@
    "name": "fpa_units",
    "label": "Units in the FPA month",
    "unit": "units",
-   "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+   "hint": "{{data.fpa_latest.units_hint}}",
    "placeholder": "Blank = this month's units",
    "advanced": true
   },
@@ -103,6 +103,18 @@
    "spec": "rs"
   },
   {
+   "key": "next_units",
+   "label": "Slab limit of this bill (units)",
+   "spec": "int",
+   "optional": true
+  },
+  {
+   "key": "next_rs",
+   "label": "One more unit past that limit adds",
+   "spec": "rs",
+   "optional": true
+  },
+  {
    "key": "energy_rs",
    "label": "Energy charge",
    "spec": "rs"
@@ -131,21 +143,9 @@
    "key": "gst_rs",
    "label": "GST",
    "spec": "rs"
-  },
-  {
-   "key": "next_units",
-   "label": "This slab ends at (units)",
-   "spec": "int",
-   "optional": true
-  },
-  {
-   "key": "next_rs",
-   "label": "One unit past that limit adds",
-   "spec": "rs",
-   "optional": true
   }
  ],
- "answer": "An unprotected home using {{in.units|int}} units a month on a {{in.sanctioned_kw|int}} kW connection pays about {{out.total_rs|rs}}: {{out.energy_rs|rs}} in energy charges at {{out.rate|rs2}} per unit, plus the fixed charge, FC surcharge, QTA, the {{data.fpa_latest.fpa_for}} FPA and {{out.gst_pct|int}}% GST. Bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
+ "answer": "An unprotected home using {{in.units|int}} units a month on a {{in.sanctioned_kw|int}} kW connection pays about {{out.total_rs|rs}}: {{out.energy_rs|rs}} in energy charges at {{out.rate|rs2}} per unit, plus the fixed charge, FC surcharge, QTA, the {{data.fpa_latest.short}} and {{out.gst_pct|int}}% GST. Bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
  "how": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge = {{out.fc_rs|rs}}, QTA = {{out.qta_rs|rs}}, FPA = {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}}; GST at {{out.gst_pct}}% = {{out.gst_rs|rs}}. Estimated bill {{out.total_rs|rs}}.",
  "key_facts": [
   "An unprotected consumer pays the rate of the slab the monthly total reaches on every unit: {{out.units|int}} units are all charged at {{out.rate|rs2}}, giving {{out.energy_rs|rs}} in energy charges.",
@@ -299,12 +299,12 @@
   "Ticking protected because this month is low. Protection needs all of the last six months under the limit; the bill prints the category.",
   "Keeping the pre-filled FPA when your bill shows a different one. The monthly fuel adjustment can be a large positive or negative line; copy your bill's rate into the advanced field.",
   "Using an old fixed charge. The fixed charge is per kW of sanctioned load and steps up with the slab, so a higher-usage month also pays a higher fixed charge.",
-  "Reading the estimate as the exact bill. Surcharge, QTA, FPA and tax values change monthly and some are from secondary sources; the estimate is for planning and for checking a bill that looks wrong."
+  "Reading the estimate as the exact bill. The QTA and fuel charge change during the year and the FC surcharge and GST defaults are from secondary sources; the estimate is for planning and for checking a bill that looks wrong."
  ],
  "faq": [
   {
    "q": "Is this electricity bill calculator updated for 2026?",
-   "a": "Yes. The slab rates and fixed charges are the uniform A-1 domestic tariff NEPRA set for 2026, verified from the NEPRA tariff PDF. The FC surcharge, QTA, FPA and GST are secondary-source values that change monthly, so copy them from your bill."
+   "a": "Yes. The slab rates and fixed charges are the uniform A-1 domestic tariff NEPRA set for 2026, verified from the NEPRA tariff PDF. The QTA and the fuel charge (FPA or FFCA) are pre-filled from NEPRA's own decisions for {{data.fpa_latest.label}} bills; the FC surcharge and GST rates are from secondary sources. QTA and the fuel charge change during the year, so copy them from your bill when they differ."
   },
   {
    "q": "Does this bill calculator work for every DISCO in Pakistan?",

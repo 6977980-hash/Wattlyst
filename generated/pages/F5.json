@@ -36,7 +36,7 @@
    "url": "/bill/gepco-bill-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -50,7 +50,7 @@
    {
     "h2": "GEPCO tariff: what one unit over a slab costs",
     "p": [
-     "Unprotected domestic slabs are 100 units wide, and the rate of the slab reached applies to every unit of the month, not just the units above the line. So a month of 210 units is billed at Rs 33.10 on all of them and costs Rs 10,054, while a protected month of 190 units costs Rs 3,558. The gap between those two bills is the price of a few units of extra use at the wrong time.",
+     "Unprotected domestic slabs are 100 units wide, and the rate of the slab reached applies to every unit of the month, not just the units above the line. So a month of 210 units is billed at Rs 33.10 on all of them and costs Rs 10,421, while a protected month of 190 units costs Rs 3,888. The gap between those two bills is the price of a few units of extra use at the wrong time.",
      "The same thing happens at every edge further up: in the table, compare the row just under a boundary with the row just over it. If a month looks like it will land a few units into the next slab, moving a wash, an iron session or a pump run to after the reading date keeps the whole month in the lower slab."
     ]
    },
@@ -96,7 +96,7 @@
   "faq": [
    {
     "q": "How do I get a GEPCO bill estimate from my units?",
-    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 250 units the estimate is Rs 11,892, FPA included."
+    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 250 units the estimate is Rs 12,327, FPA included."
    },
    {
     "q": "What is the GEPCO per unit rate for a home?",
@@ -136,10 +136,10 @@
   "key_facts": [
    "GEPCO, the Gujranwala Electric Power Company, supplies Gujranwala, Gujrat, Sialkot, Narowal, Hafizabad, Mandi Bahauddin and Wazirabad from its head office in Gujranwala and bills the uniform NEPRA A-1 domestic tariff for 2026, not a tariff of its own.",
    "An unprotected GEPCO consumer using 250 units pays Rs 33.10 on every unit, which is Rs 8,275 of energy charge before the fixed charge, FC surcharge, QTA and GST.",
-   "Crossing a slab costs more than the extra units: 190 protected units cost about Rs 3,558, while 210 unprotected units, only a few more, cost about Rs 10,054 because the whole month moves to the unprotected rate of Rs 33.10.",
+   "Crossing a slab costs more than the extra units: 190 protected units cost about Rs 3,888, while 210 unprotected units, only a few more, cost about Rs 10,421 because the whole month moves to the unprotected rate of Rs 33.10.",
    "Protection on GEPCO needs every one of the last 6 bills at or under 200 units on a connection below 5 kW; a single bill over the limit ends it for the next 6 months.",
-   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 1,814 to a 250 unit GEPCO bill; the surcharge and GST defaults are secondary-source figures that change.",
-   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,481 to the bill of an unprotected 1 kW home.",
+   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 1,880 to a 250 unit GEPCO bill; the surcharge and GST defaults are secondary-source figures that change.",
+   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,484 to the bill of an unprotected 1 kW home.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
   "mistakes": [
@@ -226,7 +226,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in.",
      "options": [
@@ -241,6 +241,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -257,14 +261,14 @@
      "label": "FPA",
      "unit": "Rs per unit",
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
-     "default": 2.0581
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
+     "default": 2.86
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -300,7 +304,23 @@
      "label": "Estimated bill",
      "spec": "rs",
      "label_ur": "Andazan bill",
-     "value": "Rs 11,892"
+     "value": "Rs 12,327"
+    },
+    {
+     "key": "next_units",
+     "label": "Slab limit of this bill (units)",
+     "spec": "int",
+     "optional": true,
+     "label_ur": "Is bill ka slab kitne units par khatam hota hai",
+     "value": "300"
+    },
+    {
+     "key": "next_rs",
+     "label": "One more unit past that limit adds",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Is had se ek unit upar jane par izafa",
+     "value": "Rs 1,300"
     },
     {
      "key": "energy_rs",
@@ -328,42 +348,26 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 130"
+     "value": "Rs 299"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 515"
+     "value": "Rs 715"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 1,814"
-    },
-    {
-     "key": "next_units",
-     "label": "This slab ends at (units)",
-     "spec": "int",
-     "optional": true,
-     "label_ur": "Yeh slab kitne units par khatam hota hai",
-     "value": "300"
-    },
-    {
-     "key": "next_rs",
-     "label": "One unit past that limit adds",
-     "spec": "rs",
-     "optional": true,
-     "label_ur": "Is had se ek unit upar jane par izafa",
-     "value": "Rs 1,297"
+     "value": "Rs 1,880"
     }
    ],
    "how": {
     "tpl": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
-    "text": "Energy (unprotected): 250 × Rs 33.10 = Rs 8,275. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 808 + QTA Rs 130 + FPA Rs 515. Subtotal Rs 10,078 + GST 18% (Rs 1,814) = Rs 11,892."
+    "text": "Energy (unprotected): 250 × Rs 33.10 = Rs 8,275. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 808 + QTA Rs 299 + FPA Rs 715. Subtotal Rs 10,447 + GST 18% (Rs 1,880) = Rs 12,327."
    },
    "submit": "Calculate",
    "legal": {
@@ -388,7 +392,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -397,30 +402,30 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "190 units, protected consumer just under the limit",
-    "text": "Energy charge Rs 2,225 slab-wise at the two protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 99, FPA Rs 391, GST Rs 543. Estimated GEPCO bill Rs 3,558."
+    "text": "Energy charge Rs 2,225 slab-wise at the two protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 227, FPA Rs 543, GST Rs 593. Estimated GEPCO bill Rs 3,888."
    },
    {
     "title": "210 units, the month that ends protection",
-    "text": "A few units over the limit and the whole month is unprotected: 210 × Rs 33.10 = Rs 6,951, fixed charge Rs 350, FC surcharge Rs 678, QTA Rs 109, FPA Rs 432, GST Rs 1,534. Estimated GEPCO bill Rs 10,054, and the next bills stay unprotected too."
+    "text": "A few units over the limit and the whole month is unprotected: 210 × Rs 33.10 = Rs 6,951, fixed charge Rs 350, FC surcharge Rs 678, QTA Rs 251, FPA Rs 601, GST Rs 1,590. Estimated GEPCO bill Rs 10,421, and the next bills stay unprotected too."
    },
    {
     "title": "250 units, unprotected, a typical month without an AC",
-    "text": "250 × Rs 33.10 = Rs 8,275, fixed charge Rs 350, FC surcharge Rs 808, QTA Rs 130, FPA Rs 515, GST Rs 1,814. Estimated GEPCO bill Rs 11,892."
+    "text": "250 × Rs 33.10 = Rs 8,275, fixed charge Rs 350, FC surcharge Rs 808, QTA Rs 299, FPA Rs 715, GST Rs 1,880. Estimated GEPCO bill Rs 12,327."
    },
    {
     "title": "420 units, summer with an AC on a 2 kW connection",
-    "text": "420 × Rs 38.95 = Rs 16,359, fixed charge Rs 1,000 for 2 kW, FC surcharge Rs 1,357, QTA Rs 218, FPA Rs 864, GST Rs 3,564. Estimated GEPCO bill Rs 23,362."
+    "text": "420 × Rs 38.95 = Rs 16,359, fixed charge Rs 1,000 for 2 kW, FC surcharge Rs 1,357, QTA Rs 502, FPA Rs 1,201, GST Rs 3,675. Estimated GEPCO bill Rs 24,094."
    }
   ],
   "table": {
-   "caption": "Estimated GEPCO bill at the slab edges on a 1 kW connection with the default surcharges and GST, with the July 2026 FPA; unprotected unless marked",
+   "caption": "Estimated GEPCO bill at the slab edges on a 1 kW connection with the default surcharges and GST, with the October to December 2026 FPA; unprotected unless marked",
    "head": [
     "Units",
     "Average rate per unit",
@@ -434,60 +439,60 @@
      "Rs 22.44",
      "Rs 2,244",
      "Rs 275",
-     "Rs 3,658"
+     "Rs 3,831"
     ],
     [
      "200 (protected)",
      "Rs 11.78",
      "Rs 2,355",
      "Rs 300",
-     "Rs 3,742"
+     "Rs 4,090"
     ],
     [
      "200 (unprotected)",
      "Rs 28.91",
      "Rs 5,782",
      "Rs 300",
-     "Rs 8,548"
+     "Rs 8,896"
     ],
     [
      "201 (unprotected)",
      "Rs 33.10",
      "Rs 6,653",
      "Rs 350",
-     "Rs 9,641"
+     "Rs 9,991"
     ],
     [
      "300 (unprotected)",
      "Rs 33.10",
      "Rs 9,930",
      "Rs 350",
-     "Rs 14,186"
+     "Rs 14,709"
     ],
     [
      "301 (unprotected)",
      "Rs 36.46",
      "Rs 10,974",
      "Rs 400",
-     "Rs 15,483"
+     "Rs 16,009"
     ],
     [
      "400 (unprotected)",
      "Rs 36.46",
      "Rs 14,584",
      "Rs 400",
-     "Rs 20,422"
+     "Rs 21,120"
     ],
     [
      "401 (unprotected)",
      "Rs 38.95",
      "Rs 15,619",
      "Rs 500",
-     "Rs 21,767"
+     "Rs 22,467"
     ]
    ]
   },
-  "answer": "A GEPCO home in Gujranwala, Sialkot or Gujrat using 250 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 11,892: Rs 8,275 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, QTA, the July 2026 FPA and GST. GEPCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
+  "answer": "A GEPCO home in Gujranwala, Sialkot or Gujrat using 250 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 12,327: Rs 8,275 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, QTA, the December 2026 FFCA and GST. GEPCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
   "formula": {
    "text": "Bill = units × slab rate + fixed Rs/kW × sanctioned kW + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -539,7 +544,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/gepco-bill-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -601,7 +606,7 @@
       "name": "How do I get a GEPCO bill estimate from my units?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 250 units the estimate is Rs 11,892, FPA included."
+       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 250 units the estimate is Rs 12,327, FPA included."
       }
      },
      {

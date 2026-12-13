@@ -27,6 +27,7 @@ export function billIndex(ctx, fail) {
   const ix = ctx.data.bill_index;
   const bill = ctx.modules.bill.bill_total;
   const [cur, prev] = ix.months;
+  const qta = (m) => ctx.data.tariff.addons_secondary.qta_per_unit[m.qta_period];
   if (!cur || !prev) fail('bill-index: data/bill-index.json needs at least two months');
   const run = (m, l) => {
     const r = bill({ units: l.units, sanctioned_kw: ix.sanctioned_kw, protected: l.category === 'protected', fpa_per_unit: m.fpa_per_unit, period: m.qta_period, ...(Array.isArray(m.fpa_exempt) ? { fpa_exempt: m.fpa_exempt } : {}) }, ctx.data);
@@ -49,6 +50,11 @@ export function billIndex(ctx, fail) {
       ke_note: cur.fpa_ke ? 'That is why every company in the table above shows the same bill for the same units.' : 'Its source does not cover K-Electric, so the K-Electric row leaves the FPA out; every other company shows the same bill for the same units.' },
     prev: { label: prev.label, fpa: prev.fpa_per_unit, fpa_for: prev.fpa_for, status: status(prev) },
     sanctioned_kw: ix.sanctioned_kw,
+    // The QTA moves at a quarter's turn (audit 2026-12-13 WL-252): one sentence for each case, rates from the tariff file.
+    qta_note: cur.qta_period === prev.qta_period
+      ? `The quarterly adjustment for ${cur.qta_period.replace('..', ' to ')} is the same in both months.`
+      : `The quarterly adjustment moved too: ${fmt(qta(cur), 'rs2')} per unit for ${cur.qta_period.replace('..', ' to ')} in ${cur.label} bills, against ${fmt(qta(prev), 'rs2')} for ${prev.qta_period.replace('..', ' to ')} in ${prev.label} bills.`,
+    qta_short: cur.qta_period === prev.qta_period ? '' : ` and the quarterly adjustment from ${fmt(qta(prev), 'rs2')} to ${fmt(qta(cur), 'rs2')}`,
     // the day the index data was last checked, printed in the FAQ (21 Oct audit WL-193)
     checked: new Date(`${ix._meta.checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
     discos: ix.discos.length,
@@ -147,6 +153,16 @@ export function solarTracker(ctx) {
     components: cp.items.length,
     history_months: hist.months.length,
   };
+  // Dataset status line (audit 2026-12-13 suggestion 15): checked day, how verified, next review, previous value.
+  {
+    const d = new Date(`${sp._meta.checked}T00:00:00Z`);
+    d.setUTCMonth(d.getUTCMonth() + 1, 1);
+    const next = d.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const last = hist.months[0];
+    const lastName = last && new Date(`${last.month}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    scope.status_line = `Effective: prices checked on ${sp._meta.checked} from ${fmt(sp.panel_rs_per_w.n_sources, 'int')} panel sources and dated installer lists. Verified: market prices from dealer and installer pages, each with its own date and link; no official price list exists. Next review: the ${next} refresh. Previous value: ${last ? `panels ${fmt(last.panel_low, 'rs2')} to ${fmt(last.panel_high, 'rs2')} per watt and a 10 kW on-grid system ${fmt(last.og10_low, 'rs')} to ${fmt(last.og10_high, 'rs')} in ${lastName}` : 'none, the tracker started this month'}.`;
+    scope.trend = last ? `Against ${lastName}, panels moved from ${fmt(last.panel_low, 'rs2')} to ${fmt(last.panel_high, 'rs2')} per watt to ${fmt(sp.panel_rs_per_w.low, 'rs2')} to ${fmt(sp.panel_rs_per_w.high, 'rs2')}, and a 10 kW on-grid system from ${fmt(last.og10_low, 'rs')} to ${fmt(last.og10_high, 'rs')} to ${fmt(sys('on-grid', 10).low_rs, 'rs')} to ${fmt(sys('on-grid', 10).high_rs, 'rs')}; the Earlier months table keeps each month.` : 'The tracker started this month, so there is no month-on-month change yet; from next month each table shows the change.';
+  }
   for (const r of systems) {
     const p = perW(r);
     scope[`${r.type === 'on-grid' ? 'og' : 'hy'}${r.kw}`] = { kw: r.kw, low_rs: r.low_rs, high_rs: r.high_rs, w_low: p.lo, w_high: p.hi, sources: r.n_sources };
@@ -169,7 +185,14 @@ export function solarTracker(ctx) {
     },
   ];
   if (hist.months.length) {
-    tables.push({ caption: 'Earlier months', head: ['Month', 'Panel per watt', '10 kW on-grid'], rows: hist.months.map((m) => [m.month, `${fmt(m.panel_low, 'rs2')} to ${fmt(m.panel_high, 'rs2')}`, `${fmt(m.og10_low, 'rs')} to ${fmt(m.og10_high, 'rs')}`]) });
+    // One row per item, one column per month (newest first), so the table keeps 5+ rows from the first frozen month.
+    const span = (lo, hi, f) => (lo && hi ? `${fmt(lo, f)} to ${fmt(hi, f)}` : 'not listed');
+    const now = (t, kw) => sys(t, kw) || {};
+    const items = [
+      ['Panel, per watt', (m) => span(m.panel_low, m.panel_high, 'rs2'), span(sp.panel_rs_per_w.low, sp.panel_rs_per_w.high, 'rs2')],
+      ...[['og', 'on-grid', 3], ['og', 'on-grid', 5], ['og', 'on-grid', 10], ['hy', 'hybrid', 5], ['hy', 'hybrid', 10]].map(([k, t, kw]) => [`${kw} kW ${t}`, (m) => span(m[`${k}${kw}_low`], m[`${k}${kw}_high`], 'rs'), span(now(t, kw).low_rs, now(t, kw).high_rs, 'rs')]),
+    ];
+    tables.push({ caption: 'Earlier months: the same items in each frozen month and now', head: ['Item', scope.month, ...hist.months.map((m) => m.month)], rows: items.map(([label, f, cur]) => [label, cur, ...hist.months.map(f)]) });
   }
   const ch = chart('Installed price per watt by system size (low to high end of the typical range)', systems.map((r) => ({ label: `${fmt(r.kw, 'int')} kW ${r.type}`, bars: [
     { name: 'Rs per watt', value: perW(r).hi, low: perW(r).lo, text: `${fmt(perW(r).lo, 'rs2')} to ${fmt(perW(r).hi, 'rs2')}` },

@@ -1,6 +1,32 @@
 # Progress
 
-## Handoff for next phase (after the /favicon.ico fix, v0.9.6) — written by the "Fix favicon.ico 404" thread, 2026-11-28
+## Handoff for next phase (after audit 2026-12-13 fix Phase 1, bill data refresh, v0.9.7) — written by the "Fix Phase 1 bill data refresh" thread, 2026-12-13
+
+Owner approved (13 Dec 2026) Phase 1 of the 13 Dec audit plus suggestions 3, 4, 5, 15, 20 (2 and 8 are owner to-dos in `audit/2026-12-13/owner-todo-links-and-review.md` in the project folder). Next: Phase 2 (solar/battery/wiring, [ENGINEER]) per `audit/fix-phases-2026-12-13.md`. Owner advice of 28 Nov still holds: no sitewide template changes; data changes are fine.
+
+**What is where**
+- Bill months: `data/bill-index.json` `months[]` (newest first). New keys: `fpa_kind` (FCA | FFCA), `fpa_basis` (`fuel_month` | `billing_month`), `fpa_until`, `fpa_decided`, `fpa_order_url`. NEPRA's FFCA (decision 8 Dec 2026) is charged on the bill month's own units; the engine needs no change (`fpa_units` blank = this month).
+- QTA quarters + their NEPRA sources: `data/tariff-pk-2026.json` `addons_secondary.qta_per_unit` (+ `sources`). Every bill page's `period` default is `@data.qta_current` (newest Bill Index month's quarter).
+- Build-made text: `tools/build.js` `loadInputs` (FFCA `short`/`short_ke`/`units_hint`/`bills_text`/`decided_text`, `data.qta_current`, `data.bill_status.line`, `data.bill_index.sanctioned_kw` = defaults). Bill Index QTA sentences `qta_note`/`qta_short` and the tracker `status_line`/`trend` + "Earlier months" table in `tools/lib/datasets.js`.
+- Monthly check: `tools/maintenance.js` `billDataFail` + `--strict` (CI step "Bill data for this month"); grace days in `data/maintenance.json` `bill_month_grace_days`.
+- Protected ticked above the limit: `engine/bill.js` `bill_total` (`protected_over_limit` notice in `engine/messages.js` NOTICES, text in `engine/message-text.js`, Urdu in `content/ur/messages.json`).
+- Solar prices: `data/solar-prices.json` (refresh script logic is the `_meta.method`: one publisher once, median at 4+, 120-day price dates, re-checked within 35 days); October frozen in `data/solar-price-history.json`.
+- Tests: `tests/bill-data-2026-12.test.js`; spec cases re-derived for the new prices are marked "Re-derived 2026-12-13" in `specs/calculator-test-cases.json`.
+
+**Do not touch / watch**
+- Never mark an FPA/QTA month verified without the nepra.org.pk PDF (test WL-158). A utility bill is never the source.
+- The 8 kW on-grid and hybrid sizes are left out of solar-prices on purpose (no usable December point); prices interpolate between listed sizes.
+- Homepage JS raw budget (72 KB over the H1 chain) has about 0 bytes spare after bill.js grew; any engine bytes on the H1 chain need a trim elsewhere.
+- Urdu fpa_units hint on ur-F1/ur-F2 assumes the FFCA (true until NEPRA changes it).
+
+**Open to-dos**
+- Component prices (`data/component-prices.json`, hybrid vs on-grid inverters, WL-297 data part) and `data/backup-prices.json` were NOT refreshed: W11stop blocks automated fetches; checked dates stay 14 Oct / 21 Oct. Do them by hand or in the monthly routine.
+- WL-286 (electricity duty, PTV fee, filer tax): no primary source found; stays [VERIFY], not modelled.
+- FC surcharge and GST defaults are still secondary sources ([VERIFY]).
+- January 2027: add the 2027-01 month (FFCA Rs 2.86 continues, same QTA quarter); March 2027 needs the next FFCA control period and QTA quarter (maintenance --strict will fail CI otherwise).
+- The monthly auto routine (scheduled task) runs this refresh; see project memory `monthly-data-routine.md`.
+
+## Earlier handoff (after the /favicon.ico fix, v0.9.6) — written by the "Fix favicon.ico 404" thread, 2026-11-28
 
 Owner approved (28 Nov 2026): https://wattlyst.com/favicon.ico gave 404. Hostinger answers /favicon.ico itself with its own "This Page Does Not Exist" page when no file is in the site root, so the request never reaches WordPress (other missing .ico/.png URLs do reach it). Nothing else changed; the `<head>` icon links are as before. The handoff below (GSC audit part 2 batch 1) still holds for the next phase.
 
@@ -990,6 +1016,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-11-10 | GSC audit part 1 (#4 #5 #7 #10 #11): answer-number titles/metas and a Quick answer on H3 C6 C7 H4 H5 B3 E4, two Roman Urdu FAQ items each, hubs P-A P-E P-W as task directories with broad titles, in-text links to 20 weakly linked pages, plugin v0.9.4 | done: tests green | PR pending |
 | 2026-11-22 | GSC audit part 2 batch 1 (owner yes): own section order and page-named H2s on H3 C6 H4 C7 H5 C5 E4 B3 E3 N4 H7 N8 D15 N9 N18 (content `layout`, how + formula in one section), shared template kept on the other pages, plugin v0.9.5 | done: tests green | PR pending |
 | 2026-11-28 | /favicon.ico 404 fix (owner yes): brand icon copied to the site root on sync (owner file kept), WordPress fallback with 200, plugin v0.9.6 | done: tests green, local WordPress checked | PR pending |
+| 2026-12-13 | Audit 2026-12-13 fix Phase 1 (owner yes): bill data to December 2026 from NEPRA PDFs (Aug/Sep FCA, FFCA Rs 2.86 Dec-Feb on this month's units, QTA Dec-Feb Rs 1.1948, 1st quarter QTA verified), QTA default = current quarter on every bill page, F14 FFCA text + per-category FC/GST (F1 = F14), one sanctioned kW on bill pages and Bill Index, maintenance --strict in CI, F1 FAQ wording, newest month in F14/Bill Index H2s; suggestions 3 (slab line under the total), 4 (D10 net metering), 5 (protected above 200 units = unprotected bill + notice), 15 (dataset status lines), 20 (ToU note); OGRA fuel prices 12 Dec; solar panel and system prices refreshed (Toolsfluent and SheikhX dropped), tracker history; plugin v0.9.7 | done: tests green | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.

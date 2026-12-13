@@ -157,6 +157,11 @@ function touTotal(i, d, kw) {
 export const bill_total = calculator((i, d) => {
   const kw = pos(i, 'sanctioned_kw', dflt(d, 'default_sanctioned_kw'));
   if (kw >= dflt(d, 'tou_threshold_kw')) return touTotal(i, d, kw);
+  // Protected ticked above the protected limit (audit 2026-12-13 suggestion 5): the month is billed unprotected, so the
+  // bill pages show that bill with a notice (protected_over_limit) instead of only an error. Lifeline above its limit
+  // still errors (its own category, the user picks it).
+  const over = bool(i.protected) && !bool(i.lifeline) && nonneg(i, 'units') > tariffOf(d).protected.at(-1).upto;
+  if (over) i = { ...i, protected: false };
   const out = billLines(i, d);
   const bands = tariffOf(d).unprotected;
   const flat = { ...i, protected: false, lifeline: false };
@@ -175,6 +180,7 @@ export const bill_total = calculator((i, d) => {
   } else if (out.category === 'unprotected' && !out.band_open_ended) {
     Object.assign(res, { next_units: out.band_upto, next_rs: at(out.band_upto + 1) - at(out.band_upto) });
   }
+  if (over) res.protected_over_limit = true;
   return res;
 }, { allowNegative: [...SIGNED, 'cliff_rs', 'next_rs'] });
 
