@@ -1565,7 +1565,7 @@
   },
   {
     "calc": "battery_bank",
-    "name": "51.2V bank cannot be built from 12V batteries",
+    "name": "51.2 V lithium-class bank from 12 V blocks: four in series",
     "inputs": {
       "load_w": 1000,
       "hours": 2,
@@ -1576,10 +1576,14 @@
       "battery_v": 12
     },
     "expected": {
-      "error": "bank_voltage_not_multiple_of_battery"
+      "series": 4,
+      "strings": 1,
+      "batteries": 4,
+      "bank_v": 48,
+      "ah_required": 49.5274
     },
-    "tolerance": 0,
-    "note": "edge case"
+    "tolerance": 0.01,
+    "note": "edge case Re-derived 2026-12-13 (audit WL-257/261/262): WL-258 counts banks in 12 V / 12.8 V blocks: 51.2 V = 4 blocks, 12 V = 1, so four 12 V batteries in series (48 V); (1000/0.9 + 30) × 2 ÷ (51.2 × 0.9) = 49.53 Ah."
   },
   {
     "calc": "battery_bank",
@@ -3475,14 +3479,15 @@
     },
     "expected": {
       "ib_a": 52.9101,
-      "breaker_a": 63,
-      "min_cable_a": 66.1376,
+      "breaker_a": 80,
+      "min_cable_a": 80,
       "area_mm2": 16,
       "drop_pct": 3.1002,
-      "pk_size": "19/44"
+      "pk_size": "19/44",
+      "method": "C"
     },
     "tolerance": 0.01,
-    "note": "PF forced to 1 for DC; Audit 2026-10-14 (WL-09): a PK size is used only when its real area is at least the IEC size. 7/52 is 9.59 mm2, below 10.; full audit 2026-10-15 WL-121: DC watts ÷ (η_inv 0.9 × V) 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875: 1000 ÷ (0.9 × 21 V) = 52.91 A → 63 A MCB."
+    "note": "PF forced to 1 for DC; Audit 2026-10-14 (WL-09): a PK size is used only when its real area is at least the IEC size. 7/52 is 9.59 mm2, below 10.; full audit 2026-10-15 WL-121: DC watts ÷ (η_inv 0.9 × V) 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875: 1000 ÷ (0.9 × 21 V) = 52.91 A → 63 A MCB. Re-derived 2026-12-13 (audit WL-257/261/262): DC fuse takes the 1.25 margin: 52.91 × 1.25 = 66.14 A → 80 A; DC blank method = clipped (C): 16 mm² C 85 A at 30 °C ≥ 80 A; the drop still decides 16 mm²."
   },
   {
     "calc": "wire_size",
@@ -3531,7 +3536,7 @@
   },
   {
     "calc": "breaker_size",
-    "name": "3 kW geyser: 16 A type B",
+    "name": "3 kW geyser: 20 A type B (continuous resistive load takes the margin)",
     "inputs": {
       "watts": 3000,
       "load_type": "resistive",
@@ -3539,13 +3544,14 @@
     },
     "expected": {
       "ib_a": 13.0435,
-      "breaker_a": 16,
+      "breaker_a": 20,
       "curve": "B",
-      "min_cable_a": 16.3043,
-      "area_mm2": 2.5
+      "min_cable_a": 20,
+      "area_mm2": 4,
+      "pk_size": "7/36"
     },
     "tolerance": 0.01,
-    "note": "Phase 3"
+    "note": "Phase 3 Re-derived 2026-12-13 (audit WL-257/261/262): resistive loads take the 1.25 margin: 13.04 × 1.25 = 16.30 A → 20 A; B1 at 45 °C: 2.5 mm² 24 × 0.79 = 18.96 A < 20, 4 mm² 32 × 0.79 = 25.28 A."
   },
   {
     "calc": "breaker_size",
@@ -4363,12 +4369,13 @@
       "ib_a": 63.4921,
       "breaker_a": 80,
       "min_cable_a": 80,
-      "area_mm2": 25,
-      "ampacity_a": 101,
-      "pk_size": "19/52"
+      "area_mm2": 16,
+      "ampacity_a": 85,
+      "pk_size": "19/44",
+      "method": "C"
     },
     "tolerance": 0.01,
-    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): PF forced to 1; 10 mm2 (57 A) is below 62.5 A; Audit 2026-10-14 (WL-09): a PK size is used only when its real area is at least the IEC size.; full audit 2026-10-15 WL-121: battery current = 2,400 W ÷ (0.9 × 48 V) 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875: 2400 ÷ (0.9 × 42 V) = 63.49 A → 80 A."
+    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): PF forced to 1; 10 mm2 (57 A) is below 62.5 A; Audit 2026-10-14 (WL-09): a PK size is used only when its real area is at least the IEC size.; full audit 2026-10-15 WL-121: battery current = 2,400 W ÷ (0.9 × 48 V) 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875: 2400 ÷ (0.9 × 42 V) = 63.49 A → 80 A. Re-derived 2026-12-13 (audit WL-257/261/262): 63.49 × 1.25 = 79.37 A → 80 A (unchanged); DC blank method = clipped (C): 10 mm² C 63 A < 80, 16 mm² C 85 A."
   },
   {
     "calc": "breaker_size",
@@ -4384,7 +4391,7 @@
   },
   {
     "calc": "breaker_size",
-    "name": "geyser clipped direct still gets the 2.5 mm2 minimum",
+    "name": "geyser clipped direct: 20 A on 2.5 mm2",
     "inputs": {
       "watts": 3000,
       "load_type": "resistive",
@@ -4393,14 +4400,14 @@
       "ambient_c": 30
     },
     "expected": {
-      "breaker_a": 16,
+      "breaker_a": 20,
       "curve": "B",
-      "min_cable_a": 16.3043,
+      "min_cable_a": 20,
       "area_mm2": 2.5,
       "ampacity_a": 27
     },
     "tolerance": 0.01,
-    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): 1.5 mm2 clipped (19.5 A) would carry it but the floor is 2.5 mm2"
+    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): 1.5 mm2 clipped (19.5 A) would carry it but the floor is 2.5 mm2 Re-derived 2026-12-13 (audit WL-257/261/262): 13.04 × 1.25 = 16.30 A → 20 A; 1.5 mm² C is 19.5 A < 20, 2.5 mm² C 27 A at 30 °C (also the 2.5 mm² floor)."
   },
   {
     "calc": "breaker_size",
@@ -7332,11 +7339,11 @@
       "pf": 1,
       "watts": 3000,
       "ib_a": 13.0435,
-      "breaker_a": 16,
-      "area_mm2": 2.5
+      "breaker_a": 20,
+      "area_mm2": 4
     },
     "tolerance": 0.001,
-    "note": "pf_by_load_type resistive 1.0 (Engineer Reviewer 2026-10-15): I_b = 3000 / 230"
+    "note": "pf_by_load_type resistive 1.0 (Engineer Reviewer 2026-10-15): I_b = 3000 / 230 Re-derived 2026-12-13 (audit WL-257/261/262): 13.04 × 1.25 = 16.30 A → 20 A MCB; B1 at 45 °C 2.5 mm² 18.96 A < 20, so 4 mm²."
   },
   {
     "calc": "home_decision",
@@ -9138,11 +9145,13 @@
     },
     "expected": {
       "ib_a": 79.3651,
-      "breaker_a": 80,
-      "min_cable_a": 99.2063
+      "breaker_a": 100,
+      "min_cable_a": 100,
+      "area_mm2": 35,
+      "method": "C"
     },
     "tolerance": 0.01,
-    "note": "full audit MA-03: 69.4 A is above a 63 A device, so the DC fuse list continues above 63 A 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875."
+    "note": "full audit MA-03: 69.4 A is above a 63 A device, so the DC fuse list continues above 63 A 21 Oct 2026 audit Phase 4 WL-177: DC current at the low-battery cut-off, V × 0.875. Re-derived 2026-12-13 (audit WL-257/261/262): 79.37 × 1.25 = 99.21 A → 100 A DC fuse; clipped (C) at 45 °C: 25 mm² 112 × 0.79 = 88.5 A < 100, 35 mm² 138 × 0.79 = 109.0 A."
   },
   {
     "calc": "wire_size",
@@ -10768,30 +10777,31 @@
     },
     "expected": {
       "ib_a": 132.2751,
-      "breaker_a": 160,
-      "min_cable_a": 165.3439,
+      "breaker_a": 200,
+      "min_cable_a": 200,
       "area_mm2": 95,
-      "pk_size": "37/72"
+      "pk_size": "37/72",
+      "method": "C"
     },
     "tolerance": 0.01,
-    "note": "21 Oct 2026 audit Phase 4 WL-170/177: 5000 ÷ (0.9 × 42 V) = 132.28 A; DC fuse 160 A; cable ≥ 165.3 A: B1 at 45 °C 70 mm² 192 × 0.79 = 151.7 A too small, 95 mm² 232 × 0.79 = 183.3 A."
+    "note": "21 Oct 2026 audit Phase 4 WL-170/177: 5000 ÷ (0.9 × 42 V) = 132.28 A; DC fuse 160 A; cable ≥ 165.3 A: B1 at 45 °C 70 mm² 192 × 0.79 = 151.7 A too small, 95 mm² 232 × 0.79 = 183.3 A. Re-derived 2026-12-13 (audit WL-257/261/262): 132.28 × 1.25 = 165.34 A → 200 A DC fuse; cable ≥ 200 A: C at 45 °C 70 mm² 213 × 0.79 = 168.3 A too small, 95 mm² 258 × 0.79 = 203.8 A."
   },
   {
     "calc": "wire_size",
-    "name": "Same feed clipped direct (method C): 70 mm², 37/72 sold as 95 mm²",
+    "name": "Same feed in conduit (method B1): 120 mm²",
     "inputs": {
       "mode": "dc",
       "volts": 48,
       "watts": 5000,
       "length_m": 2,
-      "method": "C"
+      "method": "B1"
     },
     "expected": {
-      "area_mm2": 70,
-      "pk_size": "37/72, sold as 95 mm²"
+      "area_mm2": 120,
+      "breaker_a": 200
     },
     "tolerance": 0.01,
-    "note": "21 Oct 2026 audit Phase 4 WL-170/180: 213 × 0.79 = 168.3 A ≥ 165.3 A; the smallest n/d size not below 70 mm² is 37/72 (97.2 mm²)."
+    "note": "21 Oct 2026 audit Phase 4 WL-170/180: 213 × 0.79 = 168.3 A ≥ 165.3 A; the smallest n/d size not below 70 mm² is 37/72 (97.2 mm²). Re-derived 2026-12-13 (audit WL-257/261/262): B1 at 45 °C: 95 mm² 232 × 0.79 = 183.3 A < 200 A fuse, 120 mm² 269 × 0.79 = 212.5 A."
   },
   {
     "calc": "wire_size",
@@ -11455,5 +11465,348 @@
     },
     "tolerance": 0,
     "note": "Engineer Reviewer 30 Oct 2026 (D10 payback), hand-checked: 200 is within the protected limit: 100 x 10.54 + 100 x 13.01 = 2,355; 2,355 - 892 = 1,463."
+  },
+  {
+    "calc": "solar_for_ac",
+    "name": "WL-255: 1.5 ton inverter AC, Lahore, 10 h by day, no night hours",
+    "inputs": {
+      "ac": "ac-split-1-5ton-inverter",
+      "city": "lahore",
+      "hours": 10,
+      "night_hours": 0
+    },
+    "expected": {
+      "panels": 5,
+      "array_kwh": 10,
+      "daily_kwh": 10
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 1,000 W average × 10 h = 10 units; no battery, so the array makes only the AC's units: 10 ÷ 3.995 = 2.50 kW → 5 × 585 W."
+  },
+  {
+    "calc": "solar_for_ac",
+    "name": "WL-255: same AC with 6 night hours on a 48 V battery: panels refill the battery",
+    "inputs": {
+      "ac": "ac-split-1-5ton-inverter",
+      "city": "lahore",
+      "hours": 10,
+      "night_hours": 6,
+      "battery_v": 48
+    },
+    "expected": {
+      "night_kwh": 8.7,
+      "refill_kwh": 10.1754,
+      "array_kwh": 20.1754,
+      "panels": 9,
+      "inverter_kw": 4.05,
+      "daily_kwh": 10
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: night 1,450 W × 6 h = 8.7 kWh; refill 8.7 ÷ (0.9 inverter × 0.95 LiFePO4 charging) = 10.18 units; 10 + 10.18 = 20.18 units ÷ 3.995 = 5.05 kW → ceil(5050 ÷ 585) = 9 panels (5.27 kW); inverter max(1,450 × 1.25, 5,265 ÷ 1.3) = 4.05 kW. The installer's hand calculation gave 9 panels."
+  },
+  {
+    "calc": "solar_for_ac",
+    "name": "WL-255: 12 night hours need more panels than 6",
+    "inputs": {
+      "ac": "ac-split-1-5ton-inverter",
+      "city": "lahore",
+      "hours": 10,
+      "night_hours": 12,
+      "battery_v": 48
+    },
+    "expected": {
+      "night_kwh": 17.4,
+      "refill_kwh": 20.3509,
+      "array_kwh": 30.3509,
+      "panels": 13
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 1,450 × 12 = 17.4 kWh ÷ 0.855 = 20.35; 30.35 ÷ 3.995 = 7.60 kW → 13 × 585 W."
+  },
+  {
+    "calc": "voltage_drop",
+    "name": "WL-256: W4 string 25 A, 100 V, 30 m on 4 mm² is over the 3% limit",
+    "inputs": {
+      "mode": "dc",
+      "cable": "pv",
+      "amps": 25,
+      "volts": 100,
+      "length_m": 30,
+      "area_mm2": 4,
+      "circuit": "lighting",
+      "method": "surface"
+    },
+    "expected": {
+      "drop_pct": 8.4375,
+      "within_limit": false,
+      "drop_over_limit": true,
+      "area_for_limit_mm2": 16
+    },
+    "tolerance": 0.001,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 2 × 30 × 25 × 0.0225 ÷ 4 = 8.44 V = 8.44% > 3%; within 3% needs 2 × 30 × 25 × 0.0225 ÷ 3 V = 11.25 mm², so the next PV cable is 16 mm²."
+  },
+  {
+    "calc": "voltage_drop",
+    "name": "WL-256: W4 default string is within the limit, no notice",
+    "inputs": {
+      "mode": "dc",
+      "cable": "pv",
+      "amps": 14,
+      "volts": 420,
+      "length_m": 25,
+      "area_mm2": 4,
+      "circuit": "lighting",
+      "method": "surface"
+    },
+    "expected": {
+      "within_limit": true
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 2 × 25 × 14 × 0.0225 ÷ 4 = 3.94 V = 0.94% ≤ 3%."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-258: 48 V inverter with one 51.2 V lithium pack per string",
+    "inputs": {
+      "load_w": 1000,
+      "hours": 6,
+      "volts": 48,
+      "chemistry": "lifepo4",
+      "battery_ah": 100,
+      "battery_v": 51.2
+    },
+    "expected": {
+      "series": 1,
+      "strings": 2,
+      "batteries": 2,
+      "bank_v": 51.2,
+      "ah_required": 167.5654
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: (1000 ÷ 0.85 + 30) × 6 = 7,239 Wh ÷ (48 × 0.9) = 167.6 Ah → 2 × 100 Ah packs in parallel, one in series."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-258: 48 V inverter with two 25.6 V packs in series",
+    "inputs": {
+      "load_w": 1000,
+      "hours": 6,
+      "volts": 48,
+      "chemistry": "lifepo4",
+      "battery_ah": 100,
+      "battery_v": 25.6
+    },
+    "expected": {
+      "series": 2,
+      "strings": 2,
+      "batteries": 4,
+      "bank_v": 51.2
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 48 V = 4 blocks, 25.6 V = 2 blocks → 2 in series × 2 strings."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-258: 24 V inverter cannot take a 51.2 V pack",
+    "inputs": {
+      "load_w": 1000,
+      "hours": 6,
+      "volts": 24,
+      "chemistry": "lifepo4",
+      "battery_ah": 100,
+      "battery_v": 51.2
+    },
+    "expected": {
+      "error": "bank_voltage_not_multiple_of_battery"
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 2 blocks ÷ 4 blocks = 0.5, not a whole number."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-260: 3 kW on a 12 V tubular bank: 12 strings, 297 A, notice",
+    "inputs": {
+      "load_w": 3000,
+      "hours": 4,
+      "volts": 12,
+      "chemistry": "tubular",
+      "battery_ah": 200,
+      "battery_v": 12
+    },
+    "expected": {
+      "ah_required": 2372.9412,
+      "strings": 12,
+      "battery_a": 296.6176,
+      "many_strings": true,
+      "bank_current_high": true
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: (3000 ÷ 0.85 + 30) × 4 ÷ (12 × 0.5) = 2,372.9 Ah → 12 strings of 200 Ah (more than 4 lead-acid strings); 3,559.4 W ÷ 12 V = 296.6 A > 150 A on a bank below 48 V."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-260: 2 kW on 24 V AGM: 7 strings, notice for strings only",
+    "inputs": {
+      "load_w": 2000,
+      "hours": 5,
+      "volts": 24,
+      "chemistry": "agm",
+      "battery_ah": 150,
+      "battery_v": 12
+    },
+    "expected": {
+      "strings": 7,
+      "batteries": 14,
+      "many_strings": true,
+      "bank_current_high": false
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: (2000 ÷ 0.85 + 30) × 5 ÷ (24 × 0.5) = 992.9 Ah → 7 strings × 2; 99.3 A ≤ 150 A."
+  },
+  {
+    "calc": "battery_bank",
+    "name": "WL-260: B4 default bank has no notice",
+    "inputs": {
+      "load_w": 500,
+      "hours": 4,
+      "volts": 24,
+      "chemistry": "tubular",
+      "battery_ah": 200,
+      "battery_v": 12
+    },
+    "expected": {
+      "strings": 2,
+      "many_strings": false,
+      "bank_current_high": false
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 206.1 Ah → 2 strings, 25.8 A."
+  },
+  {
+    "calc": "charge_controller",
+    "name": "WL-259: PWM with 2,000 W of panels on 24 V and one 13.9 A string: notice",
+    "inputs": {
+      "type": "pwm",
+      "panel_w": 2000,
+      "battery_v": 24,
+      "isc": 13.9,
+      "n_parallel": 1
+    },
+    "expected": {
+      "amps": 17.375,
+      "standard_a": 20,
+      "pwm_max_w": 533.76,
+      "pwm_panels_mismatch": true
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 13.9 × 1 × 1.25 = 17.4 A → 20 A; a PWM controller holds panels at the battery: 13.9 × 24 × 1.6 = 534 W, far below 2,000 W."
+  },
+  {
+    "calc": "charge_controller",
+    "name": "WL-259: PWM with a matched 100 W 12 V panel: no notice",
+    "inputs": {
+      "type": "pwm",
+      "panel_w": 100,
+      "battery_v": 12,
+      "isc": 5.8,
+      "n_parallel": 1
+    },
+    "expected": {
+      "standard_a": 10,
+      "pwm_panels_mismatch": false
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 5.8 × 12 × 1.6 = 111 W ≥ 100 W; 5.8 × 1.25 = 7.25 A → 10 A."
+  },
+  {
+    "calc": "wire_size",
+    "name": "WL-257/261: 3 kW inverter on 24 V, 3 m, method Auto",
+    "inputs": {
+      "mode": "dc",
+      "volts": 24,
+      "watts": 3000,
+      "length_m": 3,
+      "method": "auto"
+    },
+    "expected": {
+      "ib_a": 158.7302,
+      "breaker_a": 200,
+      "method": "C",
+      "area_mm2": 95,
+      "pk_size": "37/72"
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 3000 ÷ (0.9 × 21 V) = 158.7 A; × 1.25 = 198.4 A → 200 A DC fuse (was 160 A at 99% load); Auto on DC = clipped (C): 70 mm² 213 × 0.79 = 168.3 A < 200, 95 mm² 258 × 0.79 = 203.8 A (in conduit B1 it was 120 mm²)."
+  },
+  {
+    "calc": "wire_size",
+    "name": "WL-261: Auto on AC stays in conduit (B1)",
+    "inputs": {
+      "watts": 2000,
+      "length_m": 20,
+      "method": "auto"
+    },
+    "expected": {
+      "method": "B1",
+      "breaker_a": 16,
+      "area_mm2": 2.5
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: sockets load 2000 ÷ (230 × 0.8) = 10.87 A, no margin → 16 A; B1 at 45 °C 2.5 mm² 18.96 A ≥ 16 A."
+  },
+  {
+    "calc": "breaker_size",
+    "name": "WL-262: 9 kW heater gets 50 A, not 40 A at 98%",
+    "inputs": {
+      "watts": 9000,
+      "load_type": "resistive"
+    },
+    "expected": {
+      "ib_a": 39.1304,
+      "breaker_a": 50,
+      "area_mm2": 16,
+      "curve": "B"
+    },
+    "tolerance": 0.01,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 9000 ÷ 230 = 39.13 A × 1.25 = 48.9 A → 50 A; B1 at 45 °C 10 mm² 57 × 0.79 = 45.0 A < 50, 16 mm² 76 × 0.79 = 60.0 A."
+  },
+  {
+    "calc": "solar_size",
+    "name": "WL-263: 9,999,999 units a month is refused",
+    "inputs": {
+      "monthly_units": 9999999,
+      "city": "lahore"
+    },
+    "expected": {
+      "error": "monthly_units_too_large"
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: above solar_units_month_max."
+  },
+  {
+    "calc": "solar_size",
+    "name": "WL-263: 100,000 units a month is still sized",
+    "inputs": {
+      "monthly_units": 100000,
+      "city": "lahore"
+    },
+    "expected": {
+      "panels": 1407
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: 100,000 ÷ 30.42 = 3,287.3 kWh a day ÷ 3.995 = 822.9 kW → 1,407 × 585 W."
+  },
+  {
+    "calc": "solar_size",
+    "name": "WL-263: 5,000 kWh a day is refused",
+    "inputs": {
+      "daily_kwh": 5000,
+      "city": "lahore"
+    },
+    "expected": {
+      "error": "daily_kwh_too_large"
+    },
+    "tolerance": 0,
+    "note": "Audit 2026-12-13 Phase 2, hand-checked: above solar_kwh_day_max."
   }
 ]

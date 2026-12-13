@@ -29,7 +29,7 @@
    "label": "Hours the AC runs in daylight",
    "unit": "h",
    "default": 8,
-   "hint": "Hours a day the AC runs while the sun is up. Eight hours is a typical summer afternoon and evening in Pakistan."
+   "hint": "Hours a day the AC runs while the sun is up. Eight hours is a typical summer day, from late morning to late afternoon in Pakistan."
   },
   {
    "name": "city",
@@ -44,7 +44,7 @@
    "label": "Hours to run the AC after sunset on a battery",
    "unit": "h",
    "default": 0,
-   "hint": "Hours to run the AC after sunset on a battery. Leave zero for daytime only; the panels then carry the AC with no battery."
+   "hint": "Hours to run the AC after sunset on a battery. Leave zero for daytime only; the panels then carry the AC with no battery. With night hours the panels are enlarged so they also refill the battery by day."
   },
   {
    "name": "panel_w",
@@ -136,18 +136,25 @@
    "spec": "1",
    "unit": "kWh",
    "optional": true
+  },
+  {
+   "key": "refill_kwh",
+   "label": "Units to refill the battery a day",
+   "spec": "1",
+   "unit": "units",
+   "optional": true
   }
  ],
  "answer": "A 1.5 ton inverter AC running {{in.hours|int}} hours a day in Lahore needs {{out.panels|int}} solar panels of {{out.panel_w|int}} W ({{out.installed_kw|2}} kW installed) and a {{out.inverter_kw|up2}} kW inverter, with no battery for daytime use. It uses about {{out.daily_kwh|1}} units a day, and each kW of panels in Lahore makes about {{out.yield_kwh_per_kwp_day|1}} units a day.",
- "how": "{{out.ac_name}} draws about {{out.ac_avg_w|int}} W on average, so {{in.hours}} hours a day = {{out.daily_kwh|1}} units. Energy: {{out.daily_kwh|1}} units ÷ {{out.yield_kwh_per_kwp_day|1}} units per kW per day in your city = {{out.kw_energy|2}} kW. Power: the panels must also carry the AC's running {{out.running_w|int}} W at midday, {{out.running_w|int}} W ÷ {{out.pr|2}} performance ratio = {{out.kw_power|2}} kW. The larger, {{out.kw|2}} kW, ÷ {{out.panel_w}} W per panel, rounded up = {{out.panels|int}} panels, {{out.installed_kw|2}} kW installed (about {{out.roof_m2|1}} m² of roof). {{out.inverter_text}}",
+ "how": "{{out.ac_name}} draws about {{out.ac_avg_w|int}} W on average, so {{in.hours}} hours a day = {{out.daily_kwh|1}} units. {{out.energy_text}} Power: the panels must also carry the AC's running {{out.running_w|int}} W at midday, {{out.running_w|int}} W ÷ {{out.pr|2}} performance ratio = {{out.kw_power|2}} kW. The larger, {{out.kw|2}} kW, ÷ {{out.panel_w}} W per panel, rounded up = {{out.panels|int}} panels, {{out.installed_kw|2}} kW installed (about {{out.roof_m2|1}} m² of roof). {{out.inverter_text}}",
  "key_facts": [
   "A 1.5 ton inverter AC uses about {{out.daily_kwh|1}} units in {{in.hours|int}} hours (about {{out.ac_avg_w|int}} W average), which in Lahore needs {{out.panels|int}} panels of {{out.panel_w|int}} W, or {{out.installed_kw|2}} kW of solar.",
   "Solar panels for an AC are sized two ways and the larger wins: energy (daily units ÷ the city's units per kW per day) and power (the AC's running watts ÷ the performance ratio of {{d.pr|2}}, so the array can carry the AC at midday without a battery).",
   "A 1 ton inverter AC in Karachi needs {{ex.1.out.panels|int}} panels ({{ex.1.out.installed_kw|2}} kW); a 1.5 ton non-inverter AC in Lahore needs {{ex.2.out.panels|int}} panels ({{ex.2.out.installed_kw|2}} kW) because it uses about {{ex.2.out.daily_kwh|1}} units in the same {{ex.2.in.hours|int}} hours.",
-  "Running a 1.5 ton inverter AC for {{ex.3.in.night_hours|int}} hours after sunset needs about {{ex.3.out.battery_ah|up}} Ah of lithium battery at {{ex.3.out.battery_v|int}} V ({{ex.3.out.battery_kwh|1}} kWh) on top of the panels."
+  "Running a 1.5 ton inverter AC for {{ex.3.in.night_hours|int}} hours after sunset needs about {{ex.3.out.battery_ah|up}} Ah of lithium battery at {{ex.3.out.battery_v|int}} V ({{ex.3.out.battery_kwh|1}} kWh) and {{ex.3.out.panels|int}} panels instead of {{ex.0.out.panels|int}}, because the panels must also refill the battery by day."
  ],
  "formula": {
-  "text": "E = W_avg × h ÷ 1000; kW = max(E ÷ yield, P_run ÷ 1000 ÷ PR); panels = ceil(kW × 1000 ÷ W_panel)",
+  "text": "E = W_avg × h ÷ 1000 (+ night refill); kW = max(E ÷ yield, P_run ÷ 1000 ÷ PR); panels = ceil(kW × 1000 ÷ W_panel)",
   "lines": [
    "E = units the AC uses a day; W_avg = its average draw",
    "h = hours a day it runs in daylight",
@@ -155,7 +162,8 @@
    "P_run = AC running watts; PR = performance ratio",
    "W_panel = watts of one panel; panels are rounded up",
    "Inverter continuous = max(P_run × margin, kW × 1000 ÷ r_max), r_max = largest panel-to-inverter (DC/AC) ratio; surge ≥ AC starting watts",
-   "Battery Ah (night hours set) = P_run × night hours ÷ (V × DoD × inverter efficiency)"
+   "Battery Ah (night hours set) = P_run × night hours ÷ (V × DoD × inverter efficiency)",
+   "Night refill (night hours set) = P_run × night hours ÷ (inverter efficiency × charging efficiency), added to E"
   ]
  },
  "sections": [
@@ -177,13 +185,13 @@
    "h2": "Can I run an AC on solar during the day without a battery?",
    "p": [
     "Yes. With night hours left at zero the calculator sizes the panels so that at midday they produce at least the AC's running watts after losses, and a grid-tied or hybrid inverter runs the AC straight from the panels. Clouds reduce output, so on a dull day the inverter draws the shortfall from the grid or the AC cycles down; this is normal for a battery-free system.",
-    "Running the AC after sunset needs a battery. Set the night hours and the calculator adds the lithium battery capacity at your bank voltage: {{ex.3.in.night_hours|int}} hours of a 1.5 ton inverter AC needs about {{ex.3.out.battery_ah|up}} Ah at {{ex.3.out.battery_v|int}} V, about {{ex.3.out.battery_kwh|1}} kWh, using {{d.dod_lifepo4|pct}} of the battery. Batteries roughly double the cost of a solar AC system, so most Pakistani homes run the AC on solar by day and on the grid or a UPS at night."
+    "Running the AC after sunset needs a battery. Set the night hours and the calculator adds the lithium battery capacity at your bank voltage: {{ex.3.in.night_hours|int}} hours of a 1.5 ton inverter AC needs about {{ex.3.out.battery_ah|up}} Ah at {{ex.3.out.battery_v|int}} V, about {{ex.3.out.battery_kwh|1}} kWh, using {{d.dod_lifepo4|pct}} of the battery. The panels must then also refill that battery the next day, so the array grows from {{ex.0.out.panels|int}} to {{ex.3.out.panels|int}} panels. Batteries roughly double the cost of a solar AC system, so most Pakistani homes run the AC on solar by day and on the grid or a UPS at night."
    ]
   },
   {
    "h2": "What solar inverter for an AC?",
    "p": [
-    "The inverter needs a continuous rating of at least the AC's running watts × {{d.margin|2}} ({{out.inverter_kw_load|2}} kW) and at least the panel kW ÷ {{d.dc_ac_ratio_max|1}} ({{out.inverter_kw_array|2}} kW), because an inverter accepts panels only up to about {{d.dc_ac_ratio_max|1}} times its rating: {{out.inverter_kw|up2}} kW for a 1.5 ton inverter AC. Its surge rating must cover the AC's starting watts: {{out.inverter_surge_w|int}} W for the inverter model, but {{ex.2.out.inverter_surge_w|int}} W for the non-inverter 1.5 ton, which is why a non-inverter AC usually needs a three to five kW hybrid inverter.",
+    "The inverter needs a continuous rating of at least the AC's running watts × {{d.margin|2}} ({{out.inverter_kw_load|up2}} kW) and at least the panel kW ÷ {{d.dc_ac_ratio_max|1}} ({{out.inverter_kw_array|up2}} kW), because an inverter accepts panels only up to about {{d.dc_ac_ratio_max|1}} times its rating: {{out.inverter_kw|up2}} kW for a 1.5 ton inverter AC. Its surge rating must cover the AC's starting watts: {{out.inverter_surge_w|int}} W for the inverter model, but {{ex.2.out.inverter_surge_w|int}} W for the non-inverter 1.5 ton, which is why a non-inverter AC usually needs a three to five kW hybrid inverter.",
     "Buy the inverter for the whole house, not just the AC: add fans, lights and the fridge with the inverter size calculator. A hybrid inverter also lets you add a battery later without changing the panels."
    ]
   },
@@ -233,7 +241,7 @@
     "night_hours": 5
    },
    "title": "1.5 ton inverter AC with {{in.night_hours|int}} hours on battery after sunset",
-   "text": "Daytime: {{out.panels|int}} panels ({{out.installed_kw|2}} kW) and a {{out.inverter_kw|up2}} kW inverter as above. Night: {{out.running_w|int}} W × {{in.night_hours|int}} h = {{out.night_kwh|1}} units, ÷ ({{out.battery_v|int}} V × {{out.battery_dod|pct}} usable × hybrid inverter efficiency) = {{out.battery_ah|up}} Ah of lithium battery at {{out.battery_v|int}} V, about {{out.battery_kwh|1}} kWh. The panels are not enlarged for the night energy here; add it with the solar system from loads calculator if the battery must recharge from solar alone."
+   "text": "Night: {{out.running_w|int}} W × {{in.night_hours|int}} h = {{out.night_kwh|1}} units, ÷ ({{out.battery_v|int}} V × {{out.battery_dod|pct}} usable × hybrid inverter efficiency) = {{out.battery_ah|up}} Ah of lithium battery at {{out.battery_v|int}} V, about {{out.battery_kwh|1}} kWh. Refilling it by day takes {{out.night_kwh|1}} ÷ ({{out.battery_inverter_eff|pct}} × {{out.charge_eff|pct}}) = {{out.refill_kwh|1}} units on top of the AC's {{out.daily_kwh|1}} daytime units, so the panels make {{out.array_kwh|1}} units a day: {{out.panels|int}} panels ({{out.installed_kw|2}} kW) and a {{out.inverter_kw|up2}} kW hybrid inverter."
   }
  ],
  "table": {
@@ -316,7 +324,7 @@
   },
   {
    "q": "Will the AC run on solar in the evening?",
-   "a": "Only with a battery. Enter the hours after sunset and the calculator gives the lithium battery capacity: {{ex.3.in.night_hours|int}} hours of a 1.5 ton inverter AC needs about {{ex.3.out.battery_ah|up}} Ah at {{ex.3.out.battery_v|int}} V. The panels must then also recharge that battery the next day, which the solar system from loads calculator covers."
+   "a": "Only with a battery. Enter the hours after sunset and the calculator gives the lithium battery capacity and enlarges the panels so they refill it by day: {{ex.3.in.night_hours|int}} hours of a 1.5 ton inverter AC needs about {{ex.3.out.battery_ah|up}} Ah at {{ex.3.out.battery_v|int}} V and {{ex.3.out.panels|int}} panels instead of {{ex.0.out.panels|int}}."
   }
  ],
  "related": [

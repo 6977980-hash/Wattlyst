@@ -89,14 +89,18 @@
      "Inverter AC"
     ]
    ],
-   "hint": "Motors, compressors and ACs get a breaker with a margin because they run near full current for long periods."
+   "hint": "Motors, compressors, ACs, heaters and geysers get a breaker with a margin because they run near full current for long periods."
   },
   {
    "name": "method",
    "label": "How the cable is installed",
    "type": "select",
-   "default": "B1",
+   "default": "auto",
    "options": [
+    [
+     "auto",
+     "Auto: in the wall for AC, clipped on the surface for DC"
+    ],
     [
      "B1",
      "In conduit inside the wall"
@@ -105,7 +109,8 @@
      "C",
      "Clipped on the surface"
     ]
-   ]
+   ],
+   "hint": "Auto rates house AC wiring as cable in conduit inside the wall and a DC battery lead as a short cable clipped on a surface, the usual way each is laid. Pick a method if yours differs."
   },
   {
    "name": "ambient_c",
@@ -177,7 +182,7 @@
   }
  ],
  "answer": "A {{in.watts|int}} W single-phase load over a {{in.length_m|int}} m run in conduit needs a {{out.area_mm2|1}} mm² copper cable ({{out.pk_size|raw}} in Pakistani sizes), rated {{out.ampacity_a|int}} A, on a {{out.breaker_a|int}} A MCB, with a {{out.drop_pct|1}}% voltage drop. The cable must carry the design current of {{out.ib_a|1}} A times a {{out.margin|2}} safety margin and keep the drop under {{out.limit_pct|int}}%.",
- "how": "Design current = {{out.watts}} W ÷ ({{out.k|2}} × {{out.current_v|2}} V × {{out.pf|2}} power factor × {{out.inverter_eff|2}}) = {{out.ib_a|1}} A (the first factor is one for single phase and DC, root three for three phase; the last is the inverter efficiency on a DC battery feed, one on AC; on DC the voltage is the battery's at its low-battery cut-off, where the current is highest). MCB (or DC fuse above the largest MCB) = next standard size above {{out.breaker_design_a|1}} A = {{out.breaker_a|int}} A. The cable must be rated at least {{out.min_cable_a|1}} A, the larger of {{out.ib_a|1}} A × {{out.margin|2}} and the MCB, and be at least {{out.min_mm2|1}} mm² for this circuit type: {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) is rated {{out.ampacity_a|int}} A. Voltage drop over the {{in.length_m}} m run = {{out.drop_v|1}} V, which is {{out.drop_pct|1}}% of {{out.volts}} V, within the {{out.limit_pct|int}}% limit.",
+ "how": "Design current = {{out.watts}} W ÷ ({{out.k|2}} × {{out.current_v|2}} V × {{out.pf|2}} power factor × {{out.inverter_eff|2}}) = {{out.ib_a|1}} A (the first factor is one for single phase and DC, root three for three phase; the last is the inverter efficiency on a DC battery feed, one on AC; on DC the voltage is the battery's at its low-battery cut-off, where the current is highest). MCB (or DC fuse above the largest MCB) = next standard size above {{out.breaker_design_a|1}} A (the design current × {{out.margin|2}} for motors, compressors, ACs, heaters and geysers and for every DC battery feed, which run near full current for hours) = {{out.breaker_a|int}} A. The cable must be rated at least {{out.min_cable_a|1}} A, the larger of {{out.ib_a|1}} A × {{out.margin|2}} and the MCB, and be at least {{out.min_mm2|1}} mm² for this circuit type: {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) is rated {{out.ampacity_a|int}} A. Voltage drop over the {{in.length_m}} m run = {{out.drop_v|1}} V, which is {{out.drop_pct|1}}% of {{out.volts}} V, within the {{out.limit_pct|int}}% limit.",
  "key_facts": [
   "Wire size = the smallest copper cable whose current rating covers the design current × {{d.margin|2}} (and the MCB) and whose voltage drop over the run stays under {{d.vdrop_limit_other_pct|int}}% for power circuits or {{d.vdrop_limit_lighting_pct|int}}% for lighting.",
   "Pakistani wire sizes are strands/diameter: 7/29 is rated as a {{out.area_mm2|1}} mm² cable and carries {{out.ampacity_a|int}} A in conduit; 7/36 as {{ex.4.out.area_mm2|1}} mm² at {{ex.4.out.ampacity_a|int}} A (IEC 60364-5-52, PVC copper, in conduit, corrected for {{out.ambient_c|int}} °C air).",
@@ -199,7 +204,7 @@
   {
    "h2": "How does this wire gauge and cable size calculator pick a size?",
    "p": [
-    "It works the way an electrician does, in three steps. First the design current: watts ÷ (volts × power factor), or ÷ (root three × volts × power factor) on three phase. Second the MCB: the next standard size above the design current, with a {{out.margin|2}} margin first for motors, compressors and ACs. Third the cable: the smallest copper size whose rating for the installation method covers the design current × {{out.margin|2}} and the MCB, and whose voltage drop over your run stays under the limit.",
+    "It works the way an electrician does, in three steps. First the design current: watts ÷ (volts × power factor), or ÷ (root three × volts × power factor) on three phase. Second the MCB: the next standard size above the design current, with a {{out.margin|2}} margin first for motors, compressors, ACs, heaters, geysers and DC battery feeds. Third the cable: the smallest copper size whose rating for the installation method covers the design current × {{out.margin|2}} and the MCB, and whose voltage drop over your run stays under the limit.",
     "For the default {{in.watts|int}} W at {{in.length_m|int}} m that is {{out.ib_a|1}} A, a {{out.breaker_a|int}} A MCB and a {{out.area_mm2|1}} mm² cable ({{out.pk_size|raw}}) rated {{out.ampacity_a|int}} A, with a {{out.drop_pct|1}}% drop. The MCB is always rated at or below the cable, so the breaker protects the cable."
    ]
   },

@@ -36,7 +36,7 @@
    "url": "/wiring/solar-cable-size-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -262,6 +262,22 @@
      "value": "0.94"
     },
     {
+     "key": "within_limit",
+     "label": "Within the limit?",
+     "spec": "yesno",
+     "label_ur": "Had ke andar?",
+     "value": "Yes"
+    },
+    {
+     "key": "area_for_limit_mm2",
+     "label": "Smallest cable within the limit",
+     "spec": "1",
+     "unit": "mm²",
+     "optional": true,
+     "label_ur": "Had ke andar sab se patli cable",
+     "value": ""
+    },
+    {
      "key": "drop_v",
      "label": "Volts lost in the cable",
      "spec": "1",
@@ -287,10 +303,10 @@
     },
     {
      "key": "ampacity_a",
-     "label": "Cable current rating on the roof",
+     "label": "Cable current rating",
      "spec": "int",
      "unit": "A",
-     "label_ur": "Chhat par cable ki current rating",
+     "label_ur": "Cable ki current rating",
      "value": "48"
     }
    ],
@@ -308,6 +324,7 @@
     "cable_size_unknown": "Pick a standard cable size.",
     "load_above_standard_breakers": "This load needs more than the largest single-phase MCB. Split it into separate circuits or ask a licensed electrician about a three-phase connection.",
     "dc_load_above_cable_table": "This battery current is above the largest cable in our table. Do not split a battery feed into separate circuits: use a higher battery voltage (it lowers the current) or have a licensed electrician design the busbars, parallel cables and fusing.",
+    "drop_over_limit": "The voltage drop is above the limit you chose, so this cable is too thin for this run. Use the cable size shown as within the limit, a shorter run, or (for solar strings) more panels in series for a higher voltage.",
     "load_above_cable_table": "This load is above the largest cable in our table. Split it into separate circuits and consult a licensed electrician.",
     "ambient_out_of_range": "Enter an air temperature around the cable between 10 and 60 °C.",
     "circuits_out_of_range": "Enter how many circuits share the conduit or bundle, from 1 to 20.",
@@ -471,7 +488,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/solar-cable-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }

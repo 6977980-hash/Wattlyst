@@ -34,9 +34,17 @@ export const voltage_drop = calculator((i, d) => {
   const drop_pct = (drop_v / volts) * 100;
   const limit_pct = circuit === 'lighting' ? dflt(d, 'vdrop_limit_lighting_pct') : dflt(d, 'vdrop_limit_other_pct');
   const out = { mode, volts, current_v, pf, k, kv, inverter_eff: eff, length_m, area_mm2, conductor, rho, amps, drop_v, drop_pct, limit_pct, within_limit: drop_pct <= limit_pct, voltage_at_load: volts - drop_v };
-  if (conductor === 'aluminium') return { ...out, ampacity_checked: false };
   const t = cableTable(d);
-  if (pick(i, 'cable', ['pvc', 'pv'], 'pvc') === 'pv') return { ...out, ...pvRating(i, t, area_mm2, amps) };
+  const pv = pick(i, 'cable', ['pvc', 'pv'], 'pvc') === 'pv';
+  // Over the limit: a notice, and the smallest listed cable that keeps the drop within it (audit 2026-12-13 WL-256).
+  if (!out.within_limit) {
+    out.drop_over_limit = true;
+    const need = (kv * length_m * amps * rho) / ((limit_pct / 100) * volts);
+    const fit = (pv ? t.pv_cables?.cables ?? [] : t.cables).find((c) => c.area_mm2 >= need - 1e-9);
+    if (fit) out.area_for_limit_mm2 = fit.area_mm2;
+  }
+  if (conductor === 'aluminium') return { ...out, ampacity_checked: false };
+  if (pv) return { ...out, ...pvRating(i, t, area_mm2, amps) };
   const method = pick(i, 'method', Object.keys(t.methods), 'B1');
   const der = derating(i, t);
   const rated = [...t.cables].reverse().find((c) => c.area_mm2 <= area_mm2 + 1e-9);
@@ -145,12 +153,14 @@ function designCurrent(i, d, t) {
 }
 
 /**
- * Breaker I_n = next standard size ≥ I_b (≥ I_b × margin for motor-type loads, which run near full
- * current for long periods) and the cable ampacity it needs: I_z ≥ max(I_b × margin, I_n).
+ * Breaker I_n = next standard size ≥ I_b (≥ I_b × margin for motor-type and resistive loads and DC battery feeds, which
+ * run near full current for long periods) and the cable ampacity it needs: I_z ≥ max(I_b × margin, I_n).
  */
 function breakerFor(dc, i, d, t) {
   const margin = num(i, 'margin', { def: dflt(d, 'margin'), min: 1, max: dflt(d, 'margin_max') });
-  const motor = (t.breaker_margin_load_types || []).includes(dc.load_type);
+  // Margin on the device: motor-type and resistive (heater, geyser) loads, and every DC battery feed, which carries the
+  // inverter's continuous current (audit 2026-12-13 WL-257/262, [ENGINEER]).
+  const motor = dc.mode === 'dc' || (t.breaker_margin_load_types || []).includes(dc.load_type);
   const breaker_design_a = motor ? dc.ib_a * margin : dc.ib_a;
   // DC battery feeds above the largest MCB take a DC fuse (data/defaults.json standard_dc_fuse_a, WL-121).
   const sizes = dc.mode === 'dc' ? [...dflt(d, 'standard_breaker_a'), ...dflt(d, 'standard_dc_fuse_a')] : dflt(d, 'standard_breaker_a');
@@ -160,6 +170,13 @@ function breakerFor(dc, i, d, t) {
 }
 
 const minArea = (t, circuit) => t.min_area_mm2?.[circuit] ?? 0;
+
+/** Installation method; blank or "auto" = data default_method for the supply (DC battery leads clipped, WL-261). */
+function methodFor(i, t, mode) {
+  const auto = t.default_method?.[mode === 'dc' ? 'dc' : 'ac'] ?? 'B1';
+  if (String(i.method ?? '').trim() === 'auto') return { method: auto, method_auto: true };
+  return { method: pick(i, 'method', Object.keys(t.methods), auto) };
+}
 
 /**
  * Pakistani n/d size for a standard cable: the smallest one whose real area is at least the IEC size (formulas.md W),
@@ -178,10 +195,10 @@ const aboveTable = (dc) => (dc.mode === 'dc' ? 'dc_load_above_cable_table' : 'lo
  */
 export const wire_size = calculator((i, d) => {
   const t = cableTable(d);
-  const method = pick(i, 'method', Object.keys(t.methods), 'B1');
   const length_m = pos(i, 'length_m');
   const rho = pos(i, 'rho', dflt(d, 'rho_copper'));
   const dc = designCurrent(i, d, t);
+  const { method } = methodFor(i, t, dc.mode);
   // A lighting load is a lighting circuit (its minimum size and drop limit), as on W3, unless the circuit is entered (WL-125).
   const circuit = pick(i, 'circuit', ['lighting', 'other'], dc.load_type === 'lighting' ? 'lighting' : 'other');
   const br = breakerFor(dc, i, d, t);
@@ -217,7 +234,7 @@ export const breaker_size = calculator((i, d) => {
   const br = breakerFor(dc, i, d, t);
   const curve = t.curve_by_load[dc.load_type];
   const cv = t.mcb_curves[curve];
-  const method = pick(i, 'method', Object.keys(t.methods), 'B1');
+  const { method } = methodFor(i, t, dc.mode);
   const der = derating(i, t);
   const iz = (c) => ratingAt30(c, method, dc.mode) * der.derate;
   const min_mm2 = minArea(t, dc.load_type === 'lighting' ? 'lighting' : 'other');
