@@ -121,6 +121,25 @@ export async function checkLinks(links, { fetchImpl = fetch, delayMs = 1000, tim
   return out;
 }
 
+const prevMonth = (ym) => { const [y, m] = ym.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
+
+/**
+ * Bill data that must not be missing (audit 2026-12-13 WL-285): last month's Bill Index month always, this month's
+ * once bill_month_grace_days have passed (NEPRA decides the fuel charge in the first days of the bill month), and a
+ * QTA quarter in data/tariff-pk-2026.json that covers this month. Returns the failures; the CLI exits 1 with --strict.
+ */
+export function billDataFail(today, ix, tariff, cfg) {
+  const fail = [];
+  const month = today.slice(0, 7);
+  const have = new Set((ix.months || []).map((m) => m.month));
+  const prev = prevMonth(month);
+  if (!have.has(prev)) fail.push(`Bill Index has no ${prev} month (data/bill-index.json)`);
+  if (!have.has(month) && Number(today.slice(8, 10)) > cfg.bill_month_grace_days) fail.push(`Bill Index has no ${month} month after day ${cfg.bill_month_grace_days} (data/bill-index.json)`);
+  const quarters = Object.keys(tariff.addons_secondary?.qta_per_unit || {}).filter((k) => /^\d{4}-\d{2}\.\.\d{4}-\d{2}$/.test(k));
+  if (!quarters.some((k) => { const [a, b] = k.split('..'); return a <= month && month <= b; })) fail.push(`No QTA quarter covers ${month} (data/tariff-pk-2026.json addons_secondary.qta_per_unit)`);
+  return fail;
+}
+
 export function report({ today = new Date().toISOString().slice(0, 10), gscCsv = null } = {}) {
   const cfg = readJson('data/maintenance.json');
   const site = readJson('data/site.json');
@@ -137,6 +156,7 @@ export function report({ today = new Date().toISOString().slice(0, 10), gscCsv =
   // Bill Index: one release per calendar month, so the newest month should be this month.
   const latest = readJson('data/bill-index.json').months[0]?.month;
   out.bill_index = { latest, due: !latest || latest < today.slice(0, 7) };
+  out.bill_fail = billDataFail(today, readJson('data/bill-index.json'), readJson('data/tariff-pk-2026.json'), cfg);
 
   // Fuel prices change every few days: flag the price once its effective date is older than the limit (WL-159).
   const fp = readJson('data/generator-fuel.json').prices;
@@ -185,6 +205,7 @@ export function markdown(r, cfg) {
   const stale = [...r.stale_data.map((d) => `- ${d.file} \`${d.path}\`: checked ${d.checked} (${d.days} days)`), ...r.stale_points.map((p) => `- ${p.file}: ${p.old} of ${p.of} price points in use are older than the limit (oldest ${p.oldest}); look for fresher sources`)];
   L.push(...(stale.length ? stale : ['- none']), '');
   L.push('## Monthly releases', '');
+  for (const f of r.bill_fail || []) L.push(`- FAIL: ${f}`);
   L.push(`- Bill Index newest month: ${r.bill_index.latest}${r.bill_index.due ? ' (DUE: add the new month at the top of data/bill-index.json)' : ' (up to date)'}`);
   if (r.fuel) L.push(`- Fuel prices (data/generator-fuel.json): in force from ${r.fuel.effective}, ${r.fuel.days} days${r.fuel.due ? ` (DUE: older than ${cfg.fuel_price_max_age_days} days, refresh from the latest OGRA / Petroleum Division notification)` : ' (up to date)'}`);
   L.push(`- Net-billing buyback: ${r.buyback.verified ? 'verified' : `not verified on a NEPRA page (last checked ${r.buyback.checked})`}`, '');
@@ -211,4 +232,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r = report({ today: arg('today') || undefined, gscCsv: gsc ? readFileSync(gsc, 'utf8') : null });
   if (process.argv.includes('--links')) r.link_check = await checkLinks(outboundLinks());
   process.stdout.write(process.argv.includes('--json') ? JSON.stringify(r, null, 1) + '\n' : markdown(r, readJson('data/maintenance.json')));
+  // --strict (CI and the monthly routine): missing bill data fails the run (WL-285).
+  if (process.argv.includes('--strict') && r.bill_fail.length) { process.stderr.write(`Bill data missing:\n${r.bill_fail.map((f) => `- ${f}`).join('\n')}\n`); process.exitCode = 1; }
 }

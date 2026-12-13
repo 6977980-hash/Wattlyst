@@ -36,7 +36,7 @@
    "url": "/bill/fesco-bill-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -50,14 +50,14 @@
    {
     "h2": "How does the sanctioned load change a FESCO bill?",
     "p": [
-     "Two homes using the same 350 units can get different bills because of the kW printed in their connection details. On 2 kW the fixed charge is Rs 800 and the bill comes to Rs 18,401; on 4 kW the fixed charge is Rs 1,600 and the bill Rs 19,345. The fixed charge is also inside the GST base, so the gap grows a little further after tax.",
+     "Two homes using the same 350 units can get different bills because of the kW printed in their connection details. On 2 kW the fixed charge is Rs 800 and the bill comes to Rs 19,011; on 4 kW the fixed charge is Rs 1,600 and the bill Rs 19,955. The fixed charge is also inside the GST base, so the gap grows a little further after tax.",
      "A sanctioned load of 5 kW or more moves the connection to the time-of-use tariff with peak and off-peak rates and a fixed charge on the higher of half the sanctioned load or the recorded maximum demand; this calculator then prices the bill on those rates, with the peak units and MDI from the bill under Advanced (blank peak units use our estimate). If the bill was raised after a load extension for an AC or a motor, check the kW it now prints."
     ]
    },
    {
     "h2": "FESCO summer vs winter bills in Faisalabad",
     "p": [
-     "Faisalabad summers are long and hot, and the AC decides the bill from May to September. A one and a half ton inverter split draws up to about 1,450 W, so a few hundred units a month is normal with one unit running through the night. In the examples, a summer month of 550 units on 3 kW costs Rs 32,262, while a winter month of 150 protected units costs Rs 2,823.",
+     "Faisalabad summers are long and hot, and the AC decides the bill from May to September. A one and a half ton inverter split draws up to about 1,450 W, so a few hundred units a month is normal with one unit running through the night. In the examples, a summer month of 550 units on 3 kW costs Rs 33,221, while a winter month of 150 protected units costs Rs 3,083.",
      "Because the summer months break the protected run, the lower rates come back only after 6 bills in a row under 200 units. The AC units calculator estimates the units for your tonnage and hours; enter the result here to see the FESCO bill."
     ],
     "l": [
@@ -100,7 +100,7 @@
   "faq": [
    {
     "q": "How do I get a FESCO bill estimate from my units?",
-    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 350 units on 2 kW the estimate is Rs 18,401, FPA included."
+    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 350 units on 1 kW the estimate is Rs 18,539, FPA included."
    },
    {
     "q": "What is the FESCO per unit rate for a home?",
@@ -112,7 +112,7 @@
    },
    {
     "q": "What is the fixed charge on a FESCO bill?",
-    "a": "A monthly charge per kW of sanctioned load, at a rate that depends on the slab the month reaches. For 350 units on 2 kW it is Rs 800; the table above shows how it grows with each extra kW."
+    "a": "A monthly charge per kW of sanctioned load, at a rate that depends on the slab the month reaches. For 350 units on 1 kW it is Rs 400; the table above shows how it grows with each extra kW."
    },
    {
     "q": "Which districts does FESCO serve?",
@@ -142,8 +142,8 @@
    "An unprotected FESCO consumer using 350 units pays Rs 36.46 on every unit, which is Rs 12,761 of energy charge before the fixed charge, FC surcharge, QTA and GST.",
    "The fixed charge is per kW of sanctioned load at the rate of the slab reached: 350 units on 2 kW carry a fixed charge of Rs 800, and the same units on 4 kW carry Rs 1,600, before GST.",
    "A FESCO protected consumer is one whose last 6 bills were all at or under 200 units on a connection below 5 kW; a Faisalabad summer month with an AC usually ends that run.",
-   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 2,807 to a 350 unit FESCO bill; the surcharge and GST defaults are secondary-source figures that change.",
-   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,480 to the bill of an unprotected 2 kW home.",
+   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 2,828 to a 350 unit FESCO bill; the surcharge and GST defaults are secondary-source figures that change.",
+   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,484 to the bill of an unprotected 1 kW home.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
   "mistakes": [
@@ -197,7 +197,7 @@
      "name": "sanctioned_kw",
      "label": "Sanctioned load",
      "unit": "kW",
-     "default": 2,
+     "default": 1,
      "hint": "The kW printed in the connection details of the FESCO bill. Every kW adds to the fixed charge. A connection of 5 kW or more is billed on peak and off-peak (ToU) rates: enter its peak units under Advanced (ToU peak hours).",
      "l": [
       {
@@ -226,7 +226,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in.",
      "options": [
@@ -241,6 +241,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -257,14 +261,14 @@
      "label": "FPA",
      "unit": "Rs per unit",
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
-     "default": 2.0581
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
+     "default": 2.86
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -300,7 +304,23 @@
      "label": "Estimated bill",
      "spec": "rs",
      "label_ur": "Andazan bill",
-     "value": "Rs 18,401"
+     "value": "Rs 18,539"
+    },
+    {
+     "key": "next_units",
+     "label": "Slab limit of this bill (units)",
+     "spec": "int",
+     "optional": true,
+     "label_ur": "Is bill ka slab kitne units par khatam hota hai",
+     "value": "400"
+    },
+    {
+     "key": "next_rs",
+     "label": "One more unit past that limit adds",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Is had se ek unit upar jane par izafa",
+     "value": "Rs 1,347"
     },
     {
      "key": "energy_rs",
@@ -314,7 +334,7 @@
      "label": "Fixed charge",
      "spec": "rs",
      "label_ur": "Fixed charge",
-     "value": "Rs 800"
+     "value": "Rs 400"
     },
     {
      "key": "fc_rs",
@@ -328,42 +348,26 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 182"
+     "value": "Rs 418"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 720"
+     "value": "Rs 1,001"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 2,807"
-    },
-    {
-     "key": "next_units",
-     "label": "This slab ends at (units)",
-     "spec": "int",
-     "optional": true,
-     "label_ur": "Yeh slab kitne units par khatam hota hai",
-     "value": "400"
-    },
-    {
-     "key": "next_rs",
-     "label": "One unit past that limit adds",
-     "spec": "rs",
-     "optional": true,
-     "label_ur": "Is had se ek unit upar jane par izafa",
-     "value": "Rs 1,463"
+     "value": "Rs 2,828"
     }
    ],
    "how": {
     "tpl": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
-    "text": "Energy (unprotected): 350 × Rs 36.46 = Rs 12,761. Fixed charge for 2 kW = Rs 800. FC surcharge Rs 1,131 + QTA Rs 182 + FPA Rs 720. Subtotal Rs 15,594 + GST 18% (Rs 2,807) = Rs 18,401."
+    "text": "Energy (unprotected): 350 × Rs 36.46 = Rs 12,761. Fixed charge for 1 kW = Rs 400. FC surcharge Rs 1,131 + QTA Rs 418 + FPA Rs 1,001. Subtotal Rs 15,711 + GST 18% (Rs 2,828) = Rs 18,539."
    },
    "submit": "Calculate",
    "legal": {
@@ -388,7 +392,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -397,30 +402,30 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "350 units on a 2 kW connection",
-    "text": "350 × Rs 36.46 = Rs 12,761, fixed charge Rs 800 for 2 kW, FC surcharge Rs 1,131, QTA Rs 182, FPA Rs 720, GST Rs 2,807. Estimated FESCO bill Rs 18,401."
+    "text": "350 × Rs 36.46 = Rs 12,761, fixed charge Rs 800 for 2 kW, FC surcharge Rs 1,131, QTA Rs 418, FPA Rs 1,001, GST Rs 2,900. Estimated FESCO bill Rs 19,011."
    },
    {
     "title": "Same 350 units on a 4 kW connection",
-    "text": "The energy charge is unchanged at Rs 12,761, but the fixed charge rises to Rs 1,600 for 4 kW. With FC surcharge Rs 1,131, QTA Rs 182, FPA Rs 720 and GST Rs 2,951 the estimated FESCO bill is Rs 19,345."
+    "text": "The energy charge is unchanged at Rs 12,761, but the fixed charge rises to Rs 1,600 for 4 kW. With FC surcharge Rs 1,131, QTA Rs 418, FPA Rs 1,001 and GST Rs 3,044 the estimated FESCO bill is Rs 19,955."
    },
    {
     "title": "550 units, a Faisalabad summer month with an AC, 3 kW",
-    "text": "550 × Rs 40.22 = Rs 22,121, fixed charge Rs 2,025 for 3 kW, FC surcharge Rs 1,777, QTA Rs 286, FPA Rs 1,132, GST Rs 4,921. Estimated FESCO bill Rs 32,262."
+    "text": "550 × Rs 40.22 = Rs 22,121, fixed charge Rs 2,025 for 3 kW, FC surcharge Rs 1,777, QTA Rs 657, FPA Rs 1,573, GST Rs 5,068. Estimated FESCO bill Rs 33,221."
    },
    {
     "title": "150 units, protected consumer in a winter month, 1 kW",
-    "text": "Energy charge Rs 1,705 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 78, FPA Rs 309, GST Rs 431. Estimated FESCO bill Rs 2,823."
+    "text": "Energy charge Rs 1,705 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 179, FPA Rs 429, GST Rs 470. Estimated FESCO bill Rs 3,083."
    }
   ],
   "table": {
-   "caption": "Estimated FESCO bill by units and sanctioned load with the default surcharges and GST, with the July 2026 FPA; unprotected unless marked",
+   "caption": "Estimated FESCO bill by units and sanctioned load with the default surcharges and GST, with the October to December 2026 FPA; unprotected unless marked",
    "head": [
     "Units",
     "Sanctioned load",
@@ -436,7 +441,7 @@
      "Rs 11.78",
      "Rs 300",
      "Rs 2,355",
-     "Rs 3,742"
+     "Rs 4,090"
     ],
     [
      "350 (unprotected)",
@@ -444,7 +449,7 @@
      "Rs 36.46",
      "Rs 400",
      "Rs 12,761",
-     "Rs 17,929"
+     "Rs 18,539"
     ],
     [
      "350 (unprotected)",
@@ -452,7 +457,7 @@
      "Rs 36.46",
      "Rs 800",
      "Rs 12,761",
-     "Rs 18,401"
+     "Rs 19,011"
     ],
     [
      "350 (unprotected)",
@@ -460,7 +465,7 @@
      "Rs 36.46",
      "Rs 1,200",
      "Rs 12,761",
-     "Rs 18,873"
+     "Rs 19,483"
     ],
     [
      "350 (unprotected)",
@@ -468,7 +473,7 @@
      "Rs 36.46",
      "Rs 1,600",
      "Rs 12,761",
-     "Rs 19,345"
+     "Rs 19,955"
     ],
     [
      "500 (unprotected)",
@@ -476,7 +481,7 @@
      "Rs 38.95",
      "Rs 1,000",
      "Rs 19,475",
-     "Rs 27,587"
+     "Rs 28,458"
     ],
     [
      "500 (unprotected)",
@@ -484,7 +489,7 @@
      "Rs 38.95",
      "Rs 2,000",
      "Rs 19,475",
-     "Rs 28,767"
+     "Rs 29,638"
     ],
     [
      "700 (unprotected)",
@@ -492,11 +497,11 @@
      "Rs 41.85",
      "Rs 2,700",
      "Rs 29,295",
-     "Rs 42,552"
+     "Rs 43,771"
     ]
    ]
   },
-  "answer": "A FESCO home in Faisalabad using 350 units in a month as an unprotected consumer on a 2 kW connection pays about Rs 18,401: Rs 12,761 energy charge at Rs 36.46 per unit, Rs 800 fixed charge for the sanctioned load, plus FC surcharge, QTA, the July 2026 FPA and GST. FESCO bill = units × slab rate + fixed charge + surcharges, then GST.",
+  "answer": "A FESCO home in Faisalabad using 350 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 18,539: Rs 12,761 energy charge at Rs 36.46 per unit, Rs 400 fixed charge for the sanctioned load, plus FC surcharge, QTA, the December 2026 FFCA and GST. FESCO bill = units × slab rate + fixed charge + surcharges, then GST.",
   "formula": {
    "text": "Bill = units × slab rate + fixed Rs/kW × sanctioned kW + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -548,7 +553,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/fesco-bill-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -610,7 +615,7 @@
       "name": "How do I get a FESCO bill estimate from my units?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 350 units on 2 kW the estimate is Rs 18,401, FPA included."
+       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, and replace the pre-filled FPA with the one on your bill under advanced settings. For 350 units on 1 kW the estimate is Rs 18,539, FPA included."
       }
      },
      {
@@ -634,7 +639,7 @@
       "name": "What is the fixed charge on a FESCO bill?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "A monthly charge per kW of sanctioned load, at a rate that depends on the slab the month reaches. For 350 units on 2 kW it is Rs 800; the table above shows how it grows with each extra kW."
+       "text": "A monthly charge per kW of sanctioned load, at a rate that depends on the slab the month reaches. For 350 units on 1 kW it is Rs 400; the table above shows how it grows with each extra kW."
       }
      },
      {

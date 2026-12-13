@@ -3,7 +3,7 @@
  "type": "tool",
  "silo": "D",
  "url": "/solar/net-billing-calculator/",
- "h1": "Net Billing Calculator",
+ "h1": "Net Billing Calculator (Net Metering)",
  "title": "Net Billing Calculator Pakistan 2026 (Old vs New) | Wattlyst",
  "meta": "Compare your bill under old net metering and the 2026 net billing rules. Enter units imported and exported; see the bill and the export credit in PKR.",
  "primary_keyword": "net billing calculator",
@@ -35,11 +35,11 @@
    "url": "/solar/"
   },
   {
-   "name": "Net Billing Calculator",
+   "name": "Net Billing Calculator (Net Metering)",
    "url": "/solar/net-billing-calculator/"
   }
  ],
- "modified": "2026-10-30",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -415,7 +415,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -424,7 +425,7 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
@@ -511,7 +512,7 @@
     ]
    ]
   },
-  "answer": "A home that imports 400 units and exports 300 units pays about Rs 12,145 in energy charges under net billing, against Rs 2,244 under old net metering, so net billing costs Rs 9,901 more that month. Net bill = imported units × slab rate − exported units × buyback rate of Rs 8.13.",
+  "answer": "Net metering is now called net billing. A home that imports 400 units and exports 300 units pays about Rs 12,145 in energy charges under net billing, against Rs 2,244 under old net metering, so net billing costs Rs 9,901 more that month. Net bill = imported units × slab rate − exported units × buyback rate of Rs 8.13.",
   "formula": {
    "text": "Net billing Rs = max(0, import × slab rate − export × buyback); old net metering Rs = max(0, import − export) × slab rate of the net units",
    "lines": [
@@ -547,7 +548,7 @@
      {
       "@type": "ListItem",
       "position": 3,
-      "name": "Net Billing Calculator",
+      "name": "Net Billing Calculator (Net Metering)",
       "item": "https://wattlyst.com/solar/net-billing-calculator/"
      }
     ]
@@ -565,7 +566,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/solar/net-billing-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -573,7 +574,7 @@
    {
     "@type": "WebApplication",
     "@id": "https://wattlyst.com/solar/net-billing-calculator/#app",
-    "name": "Net Billing Calculator",
+    "name": "Net Billing Calculator (Net Metering)",
     "url": "https://wattlyst.com/solar/net-billing-calculator/",
     "description": "Compare your bill under old net metering and the 2026 net billing rules. Enter units imported and exported; see the bill and the export credit in PKR.",
     "applicationCategory": "UtilitiesApplication",

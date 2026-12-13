@@ -36,7 +36,7 @@
    "url": "/bill/pesco-bill-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -50,14 +50,14 @@
    {
     "h2": "PESCO tariff: why the QTA line changes every quarter",
     "p": [
-     "The quarterly tariff adjustment is a per-unit amount NEPRA sets for each three-month block to true up the DISCOs' costs, and it is applied to every unit of the month except on lifeline bills. It can be a charge or a credit. In the examples, 300 units cost Rs 14,186 in the September to November quarter and Rs 13,299 in the June to August quarter, where the adjustment was a credit. Pick the quarter of the billing month under advanced settings, or type the QTA per unit from the bill if your quarter is not listed.",
+     "The quarterly tariff adjustment is a per-unit amount NEPRA sets for each three-month block to true up the DISCOs' costs, and it is applied to every unit of the month except on lifeline bills. It can be a charge or a credit. In the examples, 300 units cost Rs 14,709 in the September to November quarter and Rs 13,583 in the June to August quarter, where the adjustment was a credit. Pick the quarter of the billing month under advanced settings, or type the QTA per unit from the bill if your quarter is not listed.",
      "The FPA is separate: a monthly fuel price adjustment set after the month ends, so this page cannot know it in advance. Copy it from the bill into the FPA field; GST is charged on both lines."
     ]
    },
    {
     "h2": "Winter in Khyber Pakhtunkhwa: heaters and geysers on the PESCO bill",
     "p": [
-     "Peshawar has cold winters and the hill districts colder ones, and when gas pressure falls electric heating takes over. A fan heater draws about 2,000 W, an oil-filled radiator about 1,500 W and a storage geyser about 3,000 W, so a few hours a day of each adds hundreds of units. That is how a home protected in October reaches 480 units in January and a bill of Rs 26,530.",
+     "Peshawar has cold winters and the hill districts colder ones, and when gas pressure falls electric heating takes over. A fan heater draws about 2,000 W, an oil-filled radiator about 1,500 W and a storage geyser about 3,000 W, so a few hours a day of each adds hundreds of units. That is how a home protected in October reaches 480 units in January and a bill of Rs 27,368.",
      "The lower districts such as Dera Ismail Khan and Bannu also have hot summers with AC loads, so some PESCO homes see two peaks a year. The home load calculator adds up your heaters and ACs into units per month; enter that figure here."
     ],
     "l": [
@@ -98,7 +98,7 @@
   "faq": [
    {
     "q": "How do I get a PESCO bill estimate from my units?",
-    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, pick the billing quarter and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,186, FPA included."
+    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, pick the billing quarter and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,709, FPA included."
    },
    {
     "q": "What is the PESCO per unit rate for a home?",
@@ -110,7 +110,7 @@
    },
    {
     "q": "What is the QTA on a PESCO bill?",
-    "a": "The quarterly tariff adjustment, a per-unit charge or credit NEPRA sets for each three-month block and applies to all units except lifeline. For 300 units in the default quarter it comes to Rs 156; pick a different quarter or type the bill's figure to see another."
+    "a": "The quarterly tariff adjustment, a per-unit charge or credit NEPRA sets for each three-month block and applies to all units except lifeline. For 300 units in the default quarter it comes to Rs 358; pick a different quarter or type the bill's figure to see another."
    },
    {
     "q": "Which areas does PESCO cover?",
@@ -138,10 +138,10 @@
   "key_facts": [
    "PESCO, the Peshawar Electric Supply Company, supplies the civil districts of Khyber Pakhtunkhwa from its head office in Peshawar and bills the uniform NEPRA A-1 domestic tariff for 2026, the same slabs as every other ex-WAPDA DISCO.",
    "An unprotected PESCO consumer using 300 units pays Rs 33.10 on every unit, which is Rs 9,930 of energy charge before the fixed charge, FC surcharge, QTA and GST.",
-   "The QTA changes by quarter: the same 300 units come to about Rs 14,186 in the September to November quarter and about Rs 13,299 in the June to August quarter, when the adjustment was a credit.",
-   "A Khyber Pakhtunkhwa winter month of 480 units with a fan heater and an electric geyser costs about Rs 26,530 unprotected, against about Rs 2,974 for a protected spring month of 160 units.",
+   "The QTA changes by quarter: the same 300 units come to about Rs 14,709 in the September to November quarter and about Rs 13,583 in the June to August quarter, when the adjustment was a credit.",
+   "A Khyber Pakhtunkhwa winter month of 480 units with a fan heater and an electric geyser costs about Rs 27,368 unprotected, against about Rs 3,126 for a protected spring month of 160 units.",
    "Protection on PESCO needs every one of the last 6 bills at or under 200 units on a connection below 5 kW; one heater month over the limit ends it for the next 6 bills.",
-   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,481 to the bill of an unprotected 1 kW home.",
+   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,484 to the bill of an unprotected 1 kW home.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
   "mistakes": [
@@ -220,7 +220,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in; pick the quarter of the billing month.",
      "options": [
@@ -235,6 +235,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -259,14 +263,14 @@
      "label": "FPA",
      "unit": "Rs per unit",
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
-     "default": 2.0581
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
+     "default": 2.86
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -302,7 +306,23 @@
      "label": "Estimated bill",
      "spec": "rs",
      "label_ur": "Andazan bill",
-     "value": "Rs 14,186"
+     "value": "Rs 14,709"
+    },
+    {
+     "key": "next_units",
+     "label": "Slab limit of this bill (units)",
+     "spec": "int",
+     "optional": true,
+     "label_ur": "Is bill ka slab kitne units par khatam hota hai",
+     "value": "300"
+    },
+    {
+     "key": "next_rs",
+     "label": "One more unit past that limit adds",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Is had se ek unit upar jane par izafa",
+     "value": "Rs 1,300"
     },
     {
      "key": "energy_rs",
@@ -330,42 +350,26 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 156"
+     "value": "Rs 358"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 617"
+     "value": "Rs 858"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 2,164"
-    },
-    {
-     "key": "next_units",
-     "label": "This slab ends at (units)",
-     "spec": "int",
-     "optional": true,
-     "label_ur": "Yeh slab kitne units par khatam hota hai",
-     "value": "300"
-    },
-    {
-     "key": "next_rs",
-     "label": "One unit past that limit adds",
-     "spec": "rs",
-     "optional": true,
-     "label_ur": "Is had se ek unit upar jane par izafa",
-     "value": "Rs 1,297"
+     "value": "Rs 2,244"
     }
    ],
    "how": {
     "tpl": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
-    "text": "Energy (unprotected): 300 × Rs 33.10 = Rs 9,930. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 969 + QTA Rs 156 + FPA Rs 617. Subtotal Rs 12,022 + GST 18% (Rs 2,164) = Rs 14,186."
+    "text": "Energy (unprotected): 300 × Rs 33.10 = Rs 9,930. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 969 + QTA Rs 358 + FPA Rs 858. Subtotal Rs 12,465 + GST 18% (Rs 2,244) = Rs 14,709."
    },
    "submit": "Calculate",
    "legal": {
@@ -390,7 +394,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -399,26 +404,26 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "160 units, protected consumer in a spring month",
-    "text": "Energy charge Rs 1,835 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA for the March to May quarter Rs 56, FPA Rs 329, GST Rs 454. Estimated PESCO bill Rs 2,974."
+    "text": "Energy charge Rs 1,835 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA for the March to May quarter Rs 56, FPA Rs 458, GST Rs 477. Estimated PESCO bill Rs 3,126."
    },
    {
     "title": "300 units, unprotected, September to November quarter",
-    "text": "300 × Rs 33.10 = Rs 9,930, fixed charge Rs 350, FC surcharge Rs 969, QTA Rs 156, FPA Rs 617, GST Rs 2,164. Estimated PESCO bill Rs 14,186."
+    "text": "300 × Rs 33.10 = Rs 9,930, fixed charge Rs 350, FC surcharge Rs 969, QTA Rs 358, FPA Rs 858, GST Rs 2,244. Estimated PESCO bill Rs 14,709."
    },
    {
     "title": "Same 300 units, June to August quarter",
-    "text": "The energy charge Rs 9,930 and fixed charge Rs 350 are unchanged, but the quarter's QTA was a credit, so with the FPA of Rs 617 the subtotal falls to Rs 11,270 and GST to Rs 2,029. Estimated PESCO bill Rs 13,299."
+    "text": "The energy charge Rs 9,930 and fixed charge Rs 350 are unchanged, but the quarter's QTA was a credit, so with the FPA of Rs 858 the subtotal falls to Rs 11,511 and GST to Rs 2,072. Estimated PESCO bill Rs 13,583."
    },
    {
     "title": "480 units, winter month with a fan heater and geyser, 2 kW",
-    "text": "The heater month breaks the protected run, so all 480 units are billed at Rs 38.95 = Rs 18,696, fixed charge Rs 1,000 for 2 kW, FC surcharge Rs 1,550, QTA Rs 249, FPA Rs 988, GST Rs 4,047. Estimated PESCO bill Rs 26,530."
+    "text": "The heater month breaks the protected run, so all 480 units are billed at Rs 38.95 = Rs 18,696, fixed charge Rs 1,000 for 2 kW, FC surcharge Rs 1,550, QTA Rs 574, FPA Rs 1,373, GST Rs 4,175. Estimated PESCO bill Rs 27,368."
    },
    {
     "title": "80 units, lifeline consumer",
@@ -426,7 +431,7 @@
    }
   ],
   "table": {
-   "caption": "Estimated PESCO bill by units on a 1 kW connection in the September to November quarter with the default surcharges and GST, with the July 2026 FPA; unprotected unless marked",
+   "caption": "Estimated PESCO bill by units on a 1 kW connection in the September to November quarter with the default surcharges and GST, with the October to December 2026 FPA; unprotected unless marked",
    "head": [
     "Units",
     "Average rate per unit",
@@ -441,60 +446,60 @@
      "Rs 22.44",
      "Rs 2,244",
      "Rs 275",
-     "Rs 52",
-     "Rs 3,658"
+     "Rs 119",
+     "Rs 3,831"
     ],
     [
      "200 (protected)",
      "Rs 11.78",
      "Rs 2,355",
      "Rs 300",
-     "Rs 104",
-     "Rs 3,742"
+     "Rs 239",
+     "Rs 4,090"
     ],
     [
      "200 (unprotected)",
      "Rs 28.91",
      "Rs 5,782",
      "Rs 300",
-     "Rs 104",
-     "Rs 8,548"
+     "Rs 239",
+     "Rs 8,896"
     ],
     [
      "300 (unprotected)",
      "Rs 33.10",
      "Rs 9,930",
      "Rs 350",
-     "Rs 156",
-     "Rs 14,186"
+     "Rs 358",
+     "Rs 14,709"
     ],
     [
      "400 (unprotected)",
      "Rs 36.46",
      "Rs 14,584",
      "Rs 400",
-     "Rs 208",
-     "Rs 20,422"
+     "Rs 478",
+     "Rs 21,120"
     ],
     [
      "500 (unprotected)",
      "Rs 38.95",
      "Rs 19,475",
      "Rs 500",
-     "Rs 260",
-     "Rs 26,997"
+     "Rs 597",
+     "Rs 27,868"
     ],
     [
      "600 (unprotected)",
      "Rs 40.22",
      "Rs 24,132",
      "Rs 675",
-     "Rs 312",
-     "Rs 33,385"
+     "Rs 717",
+     "Rs 34,430"
     ]
    ]
   },
-  "answer": "A PESCO home in Peshawar or elsewhere in Khyber Pakhtunkhwa using 300 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 14,186: Rs 9,930 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, the quarter's QTA, the July 2026 FPA and GST. PESCO bill = units × slab rate + fixed charge + surcharges, then GST.",
+  "answer": "A PESCO home in Peshawar or elsewhere in Khyber Pakhtunkhwa using 300 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 14,709: Rs 9,930 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, the quarter's QTA, the December 2026 FFCA and GST. PESCO bill = units × slab rate + fixed charge + surcharges, then GST.",
   "formula": {
    "text": "Bill = units × slab rate + fixed Rs/kW × sanctioned kW + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -546,7 +551,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/pesco-bill-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -608,7 +613,7 @@
       "name": "How do I get a PESCO bill estimate from my units?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, pick the billing quarter and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,186, FPA included."
+       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill prints that category, pick the billing quarter and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,709, FPA included."
       }
      },
      {
@@ -632,7 +637,7 @@
       "name": "What is the QTA on a PESCO bill?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "The quarterly tariff adjustment, a per-unit charge or credit NEPRA sets for each three-month block and applies to all units except lifeline. For 300 units in the default quarter it comes to Rs 156; pick a different quarter or type the bill's figure to see another."
+       "text": "The quarterly tariff adjustment, a per-unit charge or credit NEPRA sets for each three-month block and applies to all units except lifeline. For 300 units in the default quarter it comes to Rs 358; pick a different quarter or type the bill's figure to see another."
       }
      },
      {

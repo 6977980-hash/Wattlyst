@@ -10,7 +10,7 @@ import { data, root, readJson } from './load-data.js';
 
 const page = (id) => JSON.parse(readFileSync(join(root, 'generated/pages', `${id}.json`), 'utf8')).content;
 const manifest = readJson('generated/manifest.json');
-const ix = readJson('data/bill-index.json');
+const ix = { ...readJson('data/bill-index.json'), sanctioned_kw: readJson('data/defaults.json').default_sanctioned_kw };
 const F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'];
 const dflt = (c) => Object.fromEntries(c.tool.fields.filter((f) => f.default !== undefined).map((f) => [f.name, f.default]));
 // "100 × Rs 10.54 + 50 × Rs 13.01" -> its value.

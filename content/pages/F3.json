@@ -42,7 +42,7 @@
    "label": "Billing quarter for QTA",
    "type": "select",
    "options_from": "qta_periods",
-   "default": "2026-09..2026-11",
+   "default": "@data.qta_current",
    "advanced": true,
    "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in."
   },
@@ -66,7 +66,7 @@
    "name": "fpa_units",
    "label": "Units in the FPA month",
    "unit": "units",
-   "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+   "hint": "{{data.fpa_latest.units_hint}}",
    "placeholder": "Blank = this month's units",
    "advanced": true
   },
@@ -102,6 +102,18 @@
    "spec": "rs"
   },
   {
+   "key": "next_units",
+   "label": "Slab limit of this bill (units)",
+   "spec": "int",
+   "optional": true
+  },
+  {
+   "key": "next_rs",
+   "label": "One more unit past that limit adds",
+   "spec": "rs",
+   "optional": true
+  },
+  {
    "key": "energy_rs",
    "label": "Energy charge",
    "spec": "rs"
@@ -130,21 +142,9 @@
    "key": "gst_rs",
    "label": "GST",
    "spec": "rs"
-  },
-  {
-   "key": "next_units",
-   "label": "This slab ends at (units)",
-   "spec": "int",
-   "optional": true
-  },
-  {
-   "key": "next_rs",
-   "label": "One unit past that limit adds",
-   "spec": "rs",
-   "optional": true
   }
  ],
- "answer": "An IESCO home in Islamabad or Rawalpindi using {{in.units|int}} units in a month as an unprotected consumer on a {{in.sanctioned_kw|int}} kW connection pays about {{out.total_rs|rs}}: {{out.energy_rs|rs}} energy charge at {{out.rate|rs2}} per unit, plus fixed charge, FC surcharge, QTA, the {{data.fpa_latest.fpa_for}} FPA and GST. IESCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
+ "answer": "An IESCO home in Islamabad or Rawalpindi using {{in.units|int}} units in a month as an unprotected consumer on a {{in.sanctioned_kw|int}} kW connection pays about {{out.total_rs|rs}}: {{out.energy_rs|rs}} energy charge at {{out.rate|rs2}} per unit, plus fixed charge, FC surcharge, QTA, the {{data.fpa_latest.short}} and GST. IESCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
  "how": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
  "key_facts": [
   "IESCO, the Islamabad Electric Supply Company, bills the uniform NEPRA A-1 domestic tariff for 2026 across Islamabad, Rawalpindi, Attock, Chakwal and Jhelum, so {{out.units|int}} units cost the same in Rawalpindi as in Lahore apart from the monthly FPA line.",

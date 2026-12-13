@@ -36,7 +36,7 @@
    "url": "/bill/iesco-bill-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -50,7 +50,7 @@
    {
     "h2": "Why is the winter IESCO bill as high as the summer one?",
     "p": [
-     "Islamabad and Rawalpindi have real winters, and when gas pressure drops many homes switch to electric heating. A fan heater draws about 2,000 W and a storage geyser about 3,000 W, so a few hours a day of each adds hundreds of units to the month. That is how a home that was protected in autumn lands at 450 units and a bill of Rs 24,358 in January.",
+     "Islamabad and Rawalpindi have real winters, and when gas pressure drops many homes switch to electric heating. A fan heater draws about 2,000 W and a storage geyser about 3,000 W, so a few hours a day of each adds hundreds of units to the month. That is how a home that was protected in autumn lands at 450 units and a bill of Rs 25,142 in January.",
      "Summer in the capital region is milder than south Punjab, but an inverter AC still adds a few hundred units. The AC units calculator estimates the units for your tonnage and hours; this page then turns those units into the IESCO bill."
     ],
     "l": [
@@ -91,7 +91,7 @@
   "faq": [
    {
     "q": "How do I get an IESCO bill estimate from my units?",
-    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,186, FPA included."
+    "a": "Enter the units and the sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,709, FPA included."
    },
    {
     "q": "What is the IESCO per unit rate for a home?",
@@ -131,10 +131,10 @@
   "key_facts": [
    "IESCO, the Islamabad Electric Supply Company, bills the uniform NEPRA A-1 domestic tariff for 2026 across Islamabad, Rawalpindi, Attock, Chakwal and Jhelum, so 300 units cost the same in Rawalpindi as in Lahore apart from the monthly FPA line.",
    "An unprotected IESCO consumer using 300 units pays Rs 33.10 on every unit, which is Rs 9,930 of energy charge before the fixed charge, FC surcharge, QTA and GST.",
-   "A heater month of 450 units in an Islamabad winter costs about Rs 24,358 unprotected, while the same home stays at about Rs 3,372 in a protected month of 180 units.",
+   "A heater month of 450 units in an Islamabad winter costs about Rs 25,142 unprotected, while the same home stays at about Rs 3,688 in a protected month of 180 units.",
    "Protection on IESCO needs every one of the last 6 bills at or under 200 units on a connection below 5 kW; one winter month over the limit moves every later bill to unprotected rates until the run is rebuilt.",
-   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 2,164 to a 300 unit IESCO bill; the surcharge and GST defaults are secondary-source figures that change.",
-   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,481 to the bill of an unprotected 1 kW home.",
+   "GST at 18% is charged on the energy charge, fixed charge and surcharges together and adds Rs 2,244 to a 300 unit IESCO bill; the surcharge and GST defaults are secondary-source figures that change.",
+   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,484 to the bill of an unprotected 1 kW home.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
   "mistakes": [
@@ -213,7 +213,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in.",
      "options": [
@@ -228,6 +228,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -244,14 +248,14 @@
      "label": "FPA",
      "unit": "Rs per unit",
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
-     "default": 2.0581
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
+     "default": 2.86
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -287,7 +291,23 @@
      "label": "Estimated bill",
      "spec": "rs",
      "label_ur": "Andazan bill",
-     "value": "Rs 14,186"
+     "value": "Rs 14,709"
+    },
+    {
+     "key": "next_units",
+     "label": "Slab limit of this bill (units)",
+     "spec": "int",
+     "optional": true,
+     "label_ur": "Is bill ka slab kitne units par khatam hota hai",
+     "value": "300"
+    },
+    {
+     "key": "next_rs",
+     "label": "One more unit past that limit adds",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Is had se ek unit upar jane par izafa",
+     "value": "Rs 1,300"
     },
     {
      "key": "energy_rs",
@@ -315,42 +335,26 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 156"
+     "value": "Rs 358"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 617"
+     "value": "Rs 858"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 2,164"
-    },
-    {
-     "key": "next_units",
-     "label": "This slab ends at (units)",
-     "spec": "int",
-     "optional": true,
-     "label_ur": "Yeh slab kitne units par khatam hota hai",
-     "value": "300"
-    },
-    {
-     "key": "next_rs",
-     "label": "One unit past that limit adds",
-     "spec": "rs",
-     "optional": true,
-     "label_ur": "Is had se ek unit upar jane par izafa",
-     "value": "Rs 1,297"
+     "value": "Rs 2,244"
     }
    ],
    "how": {
     "tpl": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
-    "text": "Energy (unprotected): 300 × Rs 33.10 = Rs 9,930. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 969 + QTA Rs 156 + FPA Rs 617. Subtotal Rs 12,022 + GST 18% (Rs 2,164) = Rs 14,186."
+    "text": "Energy (unprotected): 300 × Rs 33.10 = Rs 9,930. Fixed charge for 1 kW = Rs 350. FC surcharge Rs 969 + QTA Rs 358 + FPA Rs 858. Subtotal Rs 12,465 + GST 18% (Rs 2,244) = Rs 14,709."
    },
    "submit": "Calculate",
    "legal": {
@@ -375,7 +379,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -384,30 +389,30 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "180 units, protected consumer in a Rawalpindi flat",
-    "text": "Energy charge Rs 2,095 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 93, FPA Rs 370, GST Rs 514. Estimated IESCO bill Rs 3,372."
+    "text": "Energy charge Rs 2,095 slab-wise at protected rates, fixed charge Rs 300 for 1 kW, FC surcharge Rs 0, QTA Rs 215, FPA Rs 515, GST Rs 563. Estimated IESCO bill Rs 3,688."
    },
    {
     "title": "450 units, winter month with a fan heater and geyser",
-    "text": "The heater month breaks the protected run, so all 450 units are billed at Rs 38.95 = Rs 17,528, fixed charge Rs 500, FC surcharge Rs 1,454, QTA Rs 234, FPA Rs 926, GST Rs 3,716. Estimated IESCO bill Rs 24,358."
+    "text": "The heater month breaks the protected run, so all 450 units are billed at Rs 38.95 = Rs 17,528, fixed charge Rs 500, FC surcharge Rs 1,454, QTA Rs 538, FPA Rs 1,287, GST Rs 3,835. Estimated IESCO bill Rs 25,142."
    },
    {
     "title": "300 units, unprotected, no AC or heater",
-    "text": "300 × Rs 33.10 = Rs 9,930, fixed charge Rs 350, FC surcharge Rs 969, QTA Rs 156, FPA Rs 617, GST Rs 2,164. Estimated IESCO bill Rs 14,186."
+    "text": "300 × Rs 33.10 = Rs 9,930, fixed charge Rs 350, FC surcharge Rs 969, QTA Rs 358, FPA Rs 858, GST Rs 2,244. Estimated IESCO bill Rs 14,709."
    },
    {
     "title": "550 units, summer with an inverter AC, 2 kW connection, FPA from the bill",
-    "text": "550 × Rs 40.22 = Rs 22,121, fixed charge Rs 1,350 for 2 kW, FC surcharge Rs 1,777, QTA Rs 286, FPA Rs 825, GST Rs 4,745. Estimated IESCO bill Rs 31,104 including the FPA entered."
+    "text": "550 × Rs 40.22 = Rs 22,121, fixed charge Rs 1,350 for 2 kW, FC surcharge Rs 1,777, QTA Rs 657, FPA Rs 825, GST Rs 4,811. Estimated IESCO bill Rs 31,541 including the FPA entered."
    }
   ],
   "table": {
-   "caption": "Estimated IESCO bill by units on a 1 kW connection with the default surcharges and GST, with the July 2026 FPA; unprotected unless marked",
+   "caption": "Estimated IESCO bill by units on a 1 kW connection with the default surcharges and GST, with the October to December 2026 FPA; unprotected unless marked",
    "head": [
     "Units",
     "Average rate per unit",
@@ -422,60 +427,60 @@
      "Rs 22.44",
      "Rs 2,244",
      "Rs 275",
-     "Rs 558",
-     "Rs 3,658"
+     "Rs 584",
+     "Rs 3,831"
     ],
     [
      "200 (protected)",
      "Rs 11.78",
      "Rs 2,355",
      "Rs 300",
-     "Rs 571",
-     "Rs 3,742"
+     "Rs 624",
+     "Rs 4,090"
     ],
     [
      "200 (unprotected)",
      "Rs 28.91",
      "Rs 5,782",
      "Rs 300",
-     "Rs 1,304",
-     "Rs 8,548"
+     "Rs 1,357",
+     "Rs 8,896"
     ],
     [
      "300 (unprotected)",
      "Rs 33.10",
      "Rs 9,930",
      "Rs 350",
-     "Rs 2,164",
-     "Rs 14,186"
+     "Rs 2,244",
+     "Rs 14,709"
     ],
     [
      "400 (unprotected)",
      "Rs 36.46",
      "Rs 14,584",
      "Rs 400",
-     "Rs 3,115",
-     "Rs 20,422"
+     "Rs 3,222",
+     "Rs 21,120"
     ],
     [
      "500 (unprotected)",
      "Rs 38.95",
      "Rs 19,475",
      "Rs 500",
-     "Rs 4,118",
-     "Rs 26,997"
+     "Rs 4,251",
+     "Rs 27,868"
     ],
     [
      "700 (unprotected)",
      "Rs 41.85",
      "Rs 29,295",
      "Rs 675",
-     "Rs 6,126",
-     "Rs 40,162"
+     "Rs 6,312",
+     "Rs 41,381"
     ]
    ]
   },
-  "answer": "An IESCO home in Islamabad or Rawalpindi using 300 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 14,186: Rs 9,930 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, QTA, the July 2026 FPA and GST. IESCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
+  "answer": "An IESCO home in Islamabad or Rawalpindi using 300 units in a month as an unprotected consumer on a 1 kW connection pays about Rs 14,709: Rs 9,930 energy charge at Rs 33.10 per unit, plus fixed charge, FC surcharge, QTA, the December 2026 FFCA and GST. IESCO bill = units × slab rate + fixed charge + surcharges, then GST on the subtotal.",
   "formula": {
    "text": "Bill = units × slab rate + fixed Rs/kW × sanctioned kW + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -527,7 +532,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/iesco-bill-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -589,7 +594,7 @@
       "name": "How do I get an IESCO bill estimate from my units?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,186, FPA included."
+       "text": "Enter the units and the sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 300 units the estimate is Rs 14,709, FPA included."
       }
      },
      {

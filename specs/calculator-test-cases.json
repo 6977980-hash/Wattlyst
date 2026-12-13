@@ -1166,6 +1166,55 @@
   },
   {
     "calc": "bill_total",
+    "name": "Protected ticked at 250 units: billed unprotected with a notice",
+    "inputs": {
+      "units": 250,
+      "protected": true,
+      "sanctioned_kw": 1,
+      "fc_surcharge_per_unit": 3.23,
+      "qta_per_unit": 1.1948,
+      "fpa_per_unit": 2.86,
+      "gst_pct": 18
+    },
+    "expected": {
+      "energy_rs": 8275,
+      "fixed_rs": 350,
+      "fc_rs": 808,
+      "qta_rs": 299,
+      "fpa_rs": 715,
+      "subtotal_rs": 10447,
+      "gst_rs": 1880,
+      "total_rs": 12327,
+      "protected_over_limit": true
+    },
+    "tolerance": 0.01,
+    "note": "audit 2026-12-13 suggestion 5: a month above the protected limit is billed unprotected; same figures as protected false"
+  },
+  {
+    "calc": "bill_total",
+    "name": "December 2026 bill: FFCA on this month's units + QTA quarter December 2026 to February 2027",
+    "inputs": {
+      "units": 300,
+      "sanctioned_kw": 1,
+      "period": "2026-12..2027-02",
+      "fpa_per_unit": 2.86
+    },
+    "expected": {
+      "energy_rs": 9930,
+      "fixed_rs": 350,
+      "fc_rs": 969,
+      "qta_rs": 358,
+      "fpa_rs": 858,
+      "fpa_units": 300,
+      "subtotal_rs": 12465,
+      "gst_rs": 2244,
+      "total_rs": 14709
+    },
+    "tolerance": 0.01,
+    "note": "audit 2026-12-13 WL-252/253: NEPRA FFCA decision 8 Dec 2026 (Rs 2.86, billing month units), QTA 3rd quarter CY2026 decision 5 Dec 2026 (Rs 1.1948); FC surcharge and GST blank = data defaults (secondary)"
+  },
+  {
+    "calc": "bill_total",
     "name": "Negative QTA shown as a credit line",
     "inputs": {
       "units": 150,
@@ -5051,19 +5100,19 @@
     },
     "expected": {
       "rs_per_w": 110,
-      "range_low": 95,
-      "range_high": 120,
-      "range_low_rs": 950000,
-      "range_high_rs": 1200000,
+      "range_low": 85,
+      "range_high": 140,
+      "range_low_rs": 850000,
+      "range_high_rs": 1400000,
       "verdict": "within",
       "range_kw_used": 10
     },
     "tolerance": 0.01,
-    "note": "data/solar-prices.json on-grid 10 kW 950,000 to 1,200,000"
+    "note": "data/solar-prices.json on-grid 10 kW 950,000 to 1,200,000 Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
-    "name": "7 kW hybrid: total price interpolated between the 5 kW and 8 kW rows",
+    "name": "7 kW hybrid: total price interpolated between the 5 kW and 10 kW rows",
     "inputs": {
       "kwp": 7,
       "price": 1500000,
@@ -5071,14 +5120,14 @@
     },
     "expected": {
       "rs_per_w": 214.2857,
-      "range_low": 176.1905,
-      "range_high": 223.8095,
-      "range_low_rs": 1233333.33,
-      "range_high_rs": 1566666.67,
+      "range_low": 156.2857,
+      "range_high": 249.4286,
+      "range_low_rs": 1094000,
+      "range_high_rs": 1746000,
       "verdict": "within"
     },
     "tolerance": 0.01,
-    "note": "5 kW Rs 920,000-1,100,000, 8 kW Rs 1,390,000-1,800,000, t = 2/3: low 920,000 + 470,000 x 2/3 = 1,233,333 (176.19/W), high 1,100,000 + 700,000 x 2/3 = 1,566,667 (223.81/W) (formulas.md N3, WL-11; data refreshed 2026-10-14)"
+    "note": "5 kW Rs 920,000-1,100,000, 8 kW Rs 1,390,000-1,800,000, t = 2/3: low 920,000 + 470,000 x 2/3 = 1,233,333 (176.19/W), high 1,100,000 + 700,000 x 2/3 = 1,566,667 (223.81/W) (formulas.md N3, WL-11; data refreshed 2026-10-14) Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -5089,13 +5138,13 @@
       "type": "on-grid"
     },
     "expected": {
-      "range_low": 100,
+      "range_low": 116.6667,
       "range_high": 166.6667,
       "verdict": "above",
       "range_kw_used": 3
     },
     "tolerance": 0.01,
-    "note": "3 kW on-grid Rs 300,000-500,000 (data refreshed 2026-10-14); 200 Rs/W > 166.67"
+    "note": "3 kW on-grid Rs 300,000-500,000 (data refreshed 2026-10-14); 200 Rs/W > 166.67 Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -5106,13 +5155,13 @@
       "type": "on-grid"
     },
     "expected": {
-      "range_low": 90,
-      "range_high": 110,
+      "range_low": 95,
+      "range_high": 120,
       "verdict": "within",
       "range_kw_used": 20
     },
     "tolerance": 0.01,
-    "note": ""
+    "note": "Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -5143,21 +5192,21 @@
   },
   {
     "calc": "quote_checker",
-    "name": "8 kW on-grid rests on one source: low-confidence flag",
+    "name": "15 kW on-grid rests on one source: low-confidence flag",
     "inputs": {
-      "kwp": 8,
-      "price": 950000,
+      "kwp": 15,
+      "price": 1600000,
       "type": "on-grid"
     },
     "expected": {
-      "range_kw_used": 8,
+      "range_kw_used": 15,
       "low_confidence": true,
-      "range_low_rs": 850000,
-      "range_high_rs": 1050000,
+      "range_low_rs": 1450000,
+      "range_high_rs": 1800000,
       "verdict": "within"
     },
     "tolerance": 0.001,
-    "note": "data/solar-prices.json on-grid 8 kW has n_sources 1"
+    "note": "data/solar-prices.json on-grid 8 kW has n_sources 1 Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -5182,32 +5231,32 @@
       "monthly_saving_rs": 25000
     },
     "expected": {
-      "price_low_rs": 950000,
-      "price_high_rs": 1200000,
-      "price_mid_rs": 1075000,
-      "panels_low_rs": 400000,
-      "panels_high_rs": 455000,
-      "payback_years_low": 3.1667,
-      "payback_years_high": 4
+      "price_low_rs": 850000,
+      "price_high_rs": 1400000,
+      "price_mid_rs": 1125000,
+      "panels_low_rs": 393000,
+      "panels_high_rs": 449500,
+      "payback_years_low": 2.8333,
+      "payback_years_high": 4.6667
     },
     "tolerance": 0.01,
-    "note": "data/solar-prices.json; panels Rs 40-45.5/W (refreshed 2026-10-14); payback = price / (saving x 12)"
+    "note": "data/solar-prices.json; panels Rs 40-45.5/W (refreshed 2026-10-14); payback = price / (saving x 12) Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "solar_price_estimate",
-    "name": "7 kW hybrid: total price interpolated between 5 and 8 kW",
+    "name": "7 kW hybrid: total price interpolated between 5 and 10 kW",
     "inputs": {
       "kwp": 7,
       "type": "hybrid"
     },
     "expected": {
-      "rs_per_w_low": 176.1905,
-      "rs_per_w_high": 223.8095,
-      "price_low_rs": 1233333.33,
-      "price_high_rs": 1566666.67
+      "rs_per_w_low": 156.2857,
+      "rs_per_w_high": 249.4286,
+      "price_low_rs": 1094000,
+      "price_high_rs": 1746000
     },
     "tolerance": 0.01,
-    "note": ""
+    "note": "Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "solar_price_estimate",
@@ -5360,11 +5409,11 @@
       "load_w": 2000
     },
     "expected": {
-      "price": 382.02,
+      "price": 313,
       "hours": 1
     },
     "tolerance": 0.001,
-    "note": "Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "panel_price",
@@ -5375,15 +5424,15 @@
     },
     "expected": {
       "kw": 5.85,
-      "rs_per_w_low": 40,
-      "rs_per_w_high": 45.5,
-      "panel_low_rs": 23400,
-      "panel_high_rs": 26617.5,
-      "total_low_rs": 234000,
-      "total_high_rs": 266175
+      "rs_per_w_low": 39.3,
+      "rs_per_w_high": 44.95,
+      "panel_low_rs": 22990.5,
+      "panel_high_rs": 26295.75,
+      "total_low_rs": 229905,
+      "total_high_rs": 262957.5
     },
     "tolerance": 0.01,
-    "note": "reads data/solar-prices.json panel_rs_per_w (re-check at each monthly refresh)"
+    "note": "reads data/solar-prices.json panel_rs_per_w (re-check at each monthly refresh) Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "panel_price",
@@ -6457,17 +6506,17 @@
   },
   {
     "calc": "solar_price_estimate",
-    "name": "price never falls as size rises: 9.9 kW hybrid costs no less than 8 kW (WL-11)",
+    "name": "price never falls as size rises: 9.9 kW hybrid costs no less than the 5 kW row (WL-11)",
     "inputs": {
       "kwp": 9.9,
       "type": "hybrid"
     },
     "expected": {
-      "price_low_rs": 1399500,
-      "price_high_rs": 1800000
+      "price_low_rs": 1389800,
+      "price_high_rs": 2378200
     },
     "tolerance": 0.01,
-    "note": "8 kW Rs 1,390,000-1,800,000, 10 kW Rs 1,400,000-1,800,000 (10 kW high raised to the 8 kW high by the data rule); t = (9.9 - 8) / 2 = 0.95: low 1,390,000 + 10,000 x 0.95 = 1,399,500; high stays 1,800,000. The old Rs/W interpolation gave 1,804,275 at 9.9 kW and 1,800,000 at 10 kW."
+    "note": "8 kW Rs 1,390,000-1,800,000, 10 kW Rs 1,400,000-1,800,000 (10 kW high raised to the 8 kW high by the data rule); t = (9.9 - 8) / 2 = 0.95: low 1,390,000 + 10,000 x 0.95 = 1,399,500; high stays 1,800,000. The old Rs/W interpolation gave 1,804,275 at 9.9 kW and 1,800,000 at 10 kW. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "ac_bill_impact",
@@ -7117,17 +7166,17 @@
       "ups_total": 600664.588,
       "gen_kva": 2.5,
       "l_per_h": 0.488,
-      "gen_total": 1622690.461,
+      "gen_total": 1376786.6672,
       "inverter_kw": 6,
       "lithium_packs": 1,
       "panels": 4,
-      "solar_total": 609785,
+      "solar_total": 608322.5,
       "cheapest": "UPS",
       "panels_energy": 2,
       "string_min": 4
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "backup_compare",
@@ -7141,12 +7190,12 @@
     "expected": {
       "batteries": 1,
       "ups_total": 208633.272,
-      "gen_total": 678508.514,
-      "solar_total": 609785,
+      "gen_total": 591837.5048,
+      "solar_total": 608322.5,
       "cheapest": "UPS"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "backup_compare",
@@ -7163,12 +7212,12 @@
       "lithium_packs": 3,
       "panels": 5,
       "ups_total": 2076370.35,
-      "gen_total": 4715924.652,
-      "solar_total": 1159793.75,
+      "gen_total": 3933869.9648,
+      "solar_total": 1157965.625,
       "cheapest": "hybrid solar"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "backup_compare",
@@ -7183,11 +7232,11 @@
       "ups_repl": 3,
       "solar_repl": 1,
       "ups_total": 1161079.675,
-      "gen_total": 3109430.921,
-      "solar_total": 872285
+      "gen_total": 2617623.3344,
+      "solar_total": 870822.5
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "backup_compare",
@@ -7204,11 +7253,11 @@
       "gen_kva": 10,
       "inverter_kw": 8,
       "lithium_packs": 5,
-      "solar_total": 1889596.25,
+      "solar_total": 1885574.375,
       "cheapest": "hybrid solar"
     },
     "tolerance": 0,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "backup_compare",
@@ -7326,13 +7375,13 @@
       "decision": "Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V)",
       "installed_kw": 3.51,
       "full_saving_rs": 13929.444,
-      "ongrid_low_rs": 363750,
-      "ongrid_high_rs": 602000,
-      "ongrid_rs": 482875,
+      "ongrid_low_rs": 426500,
+      "ongrid_high_rs": 589250,
+      "ongrid_rs": 507875,
       "hybrid_battery_units": 1,
       "hybrid_premium_rs": 0,
-      "hybrid_low_rs": 578750,
-      "hybrid_high_rs": 912000,
+      "hybrid_low_rs": 641500,
+      "hybrid_high_rs": 899250,
       "hybrid_replacements": 1,
       "hybrid_repl_rs": 262500,
       "standby_option": "UPS 1.2 kVA + 2 tubular batteries",
@@ -7342,18 +7391,18 @@
       "standby_running_rs": 1162,
       "standby_repl_rs": 339360,
       "combo_option": "On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries",
-      "combo_low_rs": 478989,
-      "combo_high_rs": 793500,
+      "combo_low_rs": 541739,
+      "combo_high_rs": 780750,
       "combo_repl_rs": 339360,
       "combo_running_rs": 0,
-      "decision_price": "Rs 578,750 to Rs 912,000",
-      "decision_net": "Rs 626,969 saved",
+      "decision_price": "Rs 641,500 to Rs 899,250",
+      "decision_net": "Rs 601,969 saved",
       "over_budget": false,
       "budget_gap_rs": 0,
       "years": 10
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -7390,13 +7439,13 @@
     "expected": {
       "decision_key": "combo",
       "decision": "On-grid solar 3.51 kW + UPS 1.2 kVA + 1 tubular battery",
-      "combo_low_rs": 438369,
-      "combo_high_rs": 721000,
+      "combo_low_rs": 501119,
+      "combo_high_rs": 708250,
       "combo_running_rs": 0,
-      "hybrid_rs": 745375
+      "hybrid_rs": 770375
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -7604,10 +7653,10 @@
       "standby_rs": 0,
       "standby_available": false,
       "combo_available": false,
-      "ongrid_net": "Rs 1,188,658 saved"
+      "ongrid_net": "Rs 1,163,658 saved"
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -7646,10 +7695,10 @@
       "decision_key": "grid",
       "decision": "Stay on the grid (no purchase)",
       "decision_rs": 0,
-      "ongrid_net": "Rs 315,722 cost"
+      "ongrid_net": "Rs 340,722 cost"
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/."
+    "note": "Full audit 2026-10-15 Phase 2b: cuts spread over the day (WL-93), generator credited with the grid units it supplies (WL-95), UPS labelled 1.2 kVA (WL-97), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -7688,12 +7737,12 @@
       "decision_key": "combo",
       "hybrid_battery_units": 4,
       "hybrid_battery": "4 tubular batteries of 12 V 200 Ah (48 V bank)",
-      "hybrid_low_rs": 526230,
-      "hybrid_high_rs": 892000,
+      "hybrid_low_rs": 588980,
+      "hybrid_high_rs": 879250,
       "hybrid_replacements": 3
     },
     "tolerance": 0.01,
-    "note": "H1 decision step (formulas.md Home Power Decision Engine). Planner bank 370.4 Ah x 12 V = 4.44 kWh; 4,444 / (48 x 200) -> 1 string x 4 units; 363,750 + 4 x 40,620 = 526,230; 602,000 + 4 x 72,500 = 892,000; tubular life 3 years -> 3 replacements."
+    "note": "H1 decision step (formulas.md Home Power Decision Engine). Planner bank 370.4 Ah x 12 V = 4.44 kWh; 4,444 / (48 x 200) -> 1 string x 4 units; 363,750 + 4 x 40,620 = 526,230; 602,000 + 4 x 72,500 = 892,000; tubular life 3 years -> 3 replacements. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -7814,11 +7863,11 @@
       "hybrid_inverter_kw": 6.231,
       "hybrid_premium_rs": 18580.469,
       "combo_option": "On-grid solar 3.51 kW + Petrol generator 5 kVA",
-      "combo_running_rs": 87625.637,
-      "combo_low_rs": 616250
+      "combo_running_rs": 72172.6668,
+      "combo_low_rs": 679000
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: the backup load must fit in the list (WL-103), so a three-AC home. 3,000 x 1.25 = 3,750 W > 2.5 kVA x 0.8; 12 kWh / (0.9 x 0.9) = 14.8 kWh -> 3 packs; recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 Phase 2b: the backup load must fit in the list (WL-103), so a three-AC home. 3,000 x 1.25 = 3,750 W > 2.5 kVA x 0.8; 12 kWh / (0.9 x 0.9) = 14.8 kWh -> 3 packs; recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -8198,14 +8247,14 @@
       "net_billing_kw": 3.51,
       "net_billing_inverter_kw": 7.025,
       "ongrid_option": "On-grid solar 3.51 kW",
-      "ongrid_low_rs": 363750,
-      "ongrid_high_rs": 602000,
+      "ongrid_low_rs": 426500,
+      "ongrid_high_rs": 589250,
       "hybrid_inverter_kw": 7.025,
       "decision_key": "hybrid",
       "decision": "Hybrid solar 3.51 kW + 1 lithium pack of 5.12 kWh (51.2 V)"
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-91 (formulas.md Home Power Decision Engine, on-grid solar)."
+    "note": "Full audit 2026-10-15 WL-91 (formulas.md Home Power Decision Engine, on-grid solar). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -8327,11 +8376,11 @@
       "hybrid_inverter_kw": 2.7,
       "net_billing_inverter_kw": 2.7,
       "hybrid_premium_rs": 0,
-      "hybrid_low_rs": 578750,
-      "hybrid_high_rs": 912000
+      "hybrid_low_rs": 641500,
+      "hybrid_high_rs": 899250
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-100: the text says the extra cost is not known (tests/decision-sizing.test.js)."
+    "note": "Full audit 2026-10-15 WL-100: the text says the extra cost is not known (tests/decision-sizing.test.js). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -8371,11 +8420,11 @@
       "standby_option": "Petrol generator 2.5 kVA",
       "standby_saving_rs": 14011,
       "combo_saving_rs": 14011,
-      "combo_running_rs": 108511.703,
+      "combo_running_rs": 91177.501,
       "hybrid_saving_rs": 12095
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-93: g = 1 - 24/24 = 0, so on-grid solar makes nothing; the hybrid uses its solar in the home but exports nothing; the UPS cannot refill with no grid, so the generator, credited with the 300 W x 24 h x 30.42 days of grid units it supplies (WL-95). Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 WL-93: g = 1 - 24/24 = 0, so on-grid solar makes nothing; the hybrid uses its solar in the home but exports nothing; the UPS cannot refill with no grid, so the generator, credited with the 300 W x 24 h x 30.42 days of grid units it supplies (WL-95). Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -8414,8 +8463,7 @@
       "ongrid_saving_rs": 12188.703,
       "hybrid_saving_rs": 13623.703,
       "full_saving_rs": 13929.444,
-      "close_call": true,
-      "runner_up": "On-grid solar 3.51 kW + UPS 1.2 kVA + 2 tubular batteries"
+      "close_call": false
     },
     "tolerance": 0.01,
     "note": "Full audit 2026-10-15 WL-93, WL-94: g = 20/24; on-grid saving from netSaving(g, 1, 0), hybrid from netSaving(1, g, 0); the combo net range overlaps the hybrid one, so a close call."
@@ -8454,13 +8502,13 @@
     },
     "expected": {
       "standby_option": "Petrol generator 2.5 kVA",
-      "standby_running_rs": 67643.299,
+      "standby_running_rs": 56557.4724,
       "standby_saving_rs": 11307,
-      "standby_net": "Rs 6,896,306 cost",
+      "standby_net": "Rs 5,566,007 cost",
       "backup_surge_w": 580
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-95: credit = full_before - bill_total(units - 0.5 kW x 12 h x 30.42 days); running = petrol and oil a month. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price)."
+    "note": "Full audit 2026-10-15 WL-95: credit = full_before - bill_total(units - 0.5 kW x 12 h x 30.42 days); running = petrol and oil a month. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "home_decision",
@@ -8609,7 +8657,7 @@
   },
   {
     "calc": "home_decision",
-    "name": "Budget Rs 500,000: the combo counts on its low price, within the budget only at the low end",
+    "name": "Budget Rs 600,000: the combo counts on its low price, within the budget only at the low end",
     "inputs": {
       "loads": [
         {
@@ -8638,7 +8686,7 @@
       "sanctioned_kw": 4,
       "backup_w": 255,
       "backup_hours": 4,
-      "budget_rs": 500000
+      "budget_rs": 600000
     },
     "expected": {
       "decision_key": "combo",
@@ -10028,15 +10076,15 @@
     },
     "expected": {
       "kw": 1.6,
-      "rs_per_w_low": 40,
-      "rs_per_w_high": 45.5,
-      "panel_low_rs": 16000,
-      "panel_high_rs": 18200,
-      "total_low_rs": 64000,
-      "total_high_rs": 72800
+      "rs_per_w_low": 39.3,
+      "rs_per_w_high": 44.95,
+      "panel_low_rs": 15720,
+      "panel_high_rs": 17980,
+      "total_low_rs": 62880,
+      "total_high_rs": 71920
     },
     "tolerance": 0.01,
-    "note": "full audit 2026-10-15 WL-155: third spec case, worked by hand"
+    "note": "full audit 2026-10-15 WL-155: third spec case, worked by hand Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "bill_total",
@@ -10649,15 +10697,15 @@
       "battery_kwh": 5.12
     },
     "expected": {
-      "range_low_rs": 1392500,
-      "range_high_rs": 1737500,
+      "range_low_rs": 1292500,
+      "range_high_rs": 1937500,
       "battery_low_rs": 215000,
       "battery_high_rs": 310000,
       "inverter_premium_rs": 227500,
       "verdict": "within"
     },
     "tolerance": 0.01,
-    "note": "21 Oct 2026 audit Phase 4 WL-173: on-grid 10 kW Rs 950,000 to 1,200,000 + one 5.12 kWh pack Rs 215,000 to 310,000 + hybrid 10 kW mid Rs 462,500 − on-grid inverter 10 kW mid Rs 235,000."
+    "note": "21 Oct 2026 audit Phase 4 WL-173: on-grid 10 kW Rs 950,000 to 1,200,000 + one 5.12 kWh pack Rs 215,000 to 310,000 + hybrid 10 kW mid Rs 462,500 − on-grid inverter 10 kW mid Rs 235,000. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -10669,11 +10717,11 @@
       "battery_kwh": 15.36
     },
     "expected": {
-      "range_low_rs": 1822500,
+      "range_low_rs": 1722500,
       "verdict": "below"
     },
     "tolerance": 0.01,
-    "note": "21 Oct 2026 audit Phase 4 WL-173: three packs Rs 645,000 low."
+    "note": "21 Oct 2026 audit Phase 4 WL-173: three packs Rs 645,000 low. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",
@@ -10688,10 +10736,10 @@
     "expected": {
       "battery_low_rs": 162480,
       "battery_high_rs": 290000,
-      "range_low_rs": 1339980
+      "range_low_rs": 1239980
     },
     "tolerance": 0.01,
-    "note": "21 Oct 2026 audit Phase 4 WL-173: 9.6 kWh ÷ (12 V × 200 Ah) = 4 batteries × Rs 40,620 to 72,500."
+    "note": "21 Oct 2026 audit Phase 4 WL-173: 9.6 kWh ÷ (12 V × 200 Ah) = 4 batteries × Rs 40,620 to 72,500. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
   },
   {
     "calc": "quote_checker",

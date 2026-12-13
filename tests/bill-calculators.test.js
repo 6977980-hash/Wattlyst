@@ -132,7 +132,7 @@ test('WL-116: every 300-unit bill answer names its kW and FPA basis; the home pa
     const a = page(id).answer;
     if (!/\b300 units\b/.test(a)) continue;
     assert.match(a, /\d kW connection/, id);
-    assert.match(a, /(before the month's (FPA|FCA)|FPA added from your bill|FPA from your bill|the [A-Z][a-z]+ \d{4} (FPA|FCA))/, id);
+    assert.match(a, /(before the month's (FPA|FCA)|FPA added from your bill|FPA from your bill|the [A-Z][a-z]+ \d{4} (FPA|FCA|FFCA))/, id);
   }
   const h1 = JSON.stringify(page('H1'));
   assert.doesNotMatch(h1, /no two pages can disagree/);

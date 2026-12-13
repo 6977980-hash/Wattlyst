@@ -37,7 +37,7 @@
    "url": "/guides/peak-hours-pakistan/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -133,7 +133,7 @@
    "Under the latest NEPRA schedule found (the 2023 IESCO tariff determination; PITC's bill portal confirms only the December to February window), peak hours are 5 pm to 9 pm in December to February, 6 pm to 10 pm in March to May, 7 pm to 11 pm in June to August and 6 pm to 10 pm in September to November; every other hour is off-peak.",
    "Peak hours change the price only on a time-of-use (ToU) meter, which domestic connections of 5 kW sanctioned load or more must have; smaller connections pay the normal slab rate at any hour.",
    "On the A-1 domestic ToU tariff a peak unit costs Rs 46.85 and an off-peak unit Rs 34.53, so every unit moved out of peak hours saves the difference between the two.",
-   "A ToU home using 150 peak and 650 off-peak units pays Rs 29,472 in energy charges and about Rs 42,251 in all with the fixed charge, FC surcharge, QTA, FPA and GST; with only 50 of the same units in peak hours the bill falls to Rs 40,797.",
+   "A ToU home using 150 peak and 650 off-peak units pays Rs 29,472 in energy charges and about Rs 43,646 in all with the fixed charge, FC surcharge, QTA, FPA and GST; with only 50 of the same units in peak hours the bill falls to Rs 42,192.",
    "K-Electric publishes its own peak-hour timings, so Karachi consumers should check K-Electric's schedule rather than the DISCO one; the rates and the fuel adjustment are the same uniform figures.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
@@ -212,7 +212,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in.",
      "options": [
@@ -227,6 +227,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -234,15 +238,15 @@
      "name": "fpa_per_unit",
      "label": "FPA / FCA",
      "unit": "Rs per unit",
-     "default": 2.0581,
+     "default": 2.86,
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the rate printed on your bill (negative is a credit)."
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the rate printed on your bill (negative is a credit)."
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -270,7 +274,7 @@
      "label": "Estimated ToU bill",
      "spec": "rs",
      "label_ur": "Andaazan ToU bill",
-     "value": "Rs 42,251"
+     "value": "Rs 43,646"
     },
     {
      "key": "energy_rs",
@@ -298,21 +302,21 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 416"
+     "value": "Rs 956"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 1,646"
+     "value": "Rs 2,288"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 6,445"
+     "value": "Rs 6,658"
     },
     {
      "key": "units",
@@ -333,7 +337,7 @@
    ],
    "how": {
     "tpl": "Energy: {{out.energy_calc}} (peak + off-peak) = {{out.energy_rs|rs}} for {{out.units|int}} units. Fixed charge: billed on {{out.billable_kw|1}} kW, the higher of half the {{out.sanctioned_kw|1}} kW sanctioned load and the MDI entered ({{out.mdi_kw|1}} kW) = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}}, QTA {{out.qta_rs|rs}}, FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}}; GST at {{out.gst_pct}}% = {{out.gst_rs|rs}}. Estimated bill {{out.total_rs|rs}}.",
-    "text": "Energy: 150 × Rs 46.85 + 650 × Rs 34.53 (peak + off-peak) = Rs 29,472 for 800 units. Fixed charge: billed on 2.5 kW, the higher of half the 5 kW sanctioned load and the MDI entered (0 kW) = Rs 1,688. FC surcharge Rs 2,584, QTA Rs 416, FPA Rs 1,646. Subtotal Rs 35,806; GST at 18% = Rs 6,445. Estimated bill Rs 42,251."
+    "text": "Energy: 150 × Rs 46.85 + 650 × Rs 34.53 (peak + off-peak) = Rs 29,472 for 800 units. Fixed charge: billed on 2.5 kW, the higher of half the 5 kW sanctioned load and the MDI entered (0 kW) = Rs 1,688. FC surcharge Rs 2,584, QTA Rs 956, FPA Rs 2,288. Subtotal Rs 36,988; GST at 18% = Rs 6,658. Estimated bill Rs 43,646."
    },
    "submit": "Work out the ToU bill",
    "legal": {
@@ -358,7 +362,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -367,26 +372,26 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "150 peak and 650 off-peak units on a 5 kW connection",
-    "text": "Energy Rs 29,472 for 800 units, fixed charge on 2.5 kW Rs 1,688, FC surcharge Rs 2,584, QTA Rs 416, FPA Rs 1,646, GST Rs 6,445. Estimated bill Rs 42,251."
+    "text": "Energy Rs 29,472 for 800 units, fixed charge on 2.5 kW Rs 1,688, FC surcharge Rs 2,584, QTA Rs 956, FPA Rs 2,288, GST Rs 6,658. Estimated bill Rs 43,646."
    },
    {
     "title": "Same 800 units, peak use cut to 50",
-    "text": "Energy Rs 28,240 instead of Rs 29,472, by moving the iron, the water motor and some AC hours out of the peak window. The fixed charge stays Rs 1,688, and the whole bill falls to Rs 40,797 from Rs 42,251."
+    "text": "Energy Rs 28,240 instead of Rs 29,472, by moving the iron, the water motor and some AC hours out of the peak window. The fixed charge stays Rs 1,688, and the whole bill falls to Rs 42,192 from Rs 43,646."
    },
    {
     "title": "Evening AC in the peak: 300 peak units",
-    "text": "Energy Rs 31,320 for the same 800 units, the most expensive way to use them: the whole bill is Rs 44,432."
+    "text": "Energy Rs 31,320 for the same 800 units, the most expensive way to use them: the whole bill is Rs 45,826."
    },
    {
     "title": "Large house: 10 kW sanctioned, MDI 7 kW",
-    "text": "Energy Rs 51,422 for 1,400 units. The MDI of 7 kW is above half the sanctioned load, so the fixed charge is billed on 7 kW: Rs 4,725. With surcharges, FPA and GST the estimated bill is Rs 75,847."
+    "text": "Energy Rs 51,422 for 1,400 units. The MDI of 7 kW is above half the sanctioned load, so the fixed charge is billed on 7 kW: Rs 4,725. With surcharges, FPA and GST the estimated bill is Rs 78,288."
    }
   ],
   "table": {
@@ -404,46 +409,46 @@
      "800",
      "Rs 27,624",
      "Rs 1,688",
-     "Rs 40,070"
+     "Rs 41,465"
     ],
     [
      "50",
      "750",
      "Rs 28,240",
      "Rs 1,688",
-     "Rs 40,797"
+     "Rs 42,192"
     ],
     [
      "100",
      "700",
      "Rs 28,856",
      "Rs 1,688",
-     "Rs 41,524"
+     "Rs 42,919"
     ],
     [
      "150",
      "650",
      "Rs 29,472",
      "Rs 1,688",
-     "Rs 42,251"
+     "Rs 43,646"
     ],
     [
      "200",
      "600",
      "Rs 30,088",
      "Rs 1,688",
-     "Rs 42,978"
+     "Rs 44,373"
     ],
     [
      "300",
      "500",
      "Rs 31,320",
      "Rs 1,688",
-     "Rs 44,432"
+     "Rs 45,826"
     ]
    ]
   },
-  "answer": "Peak hours for LESCO and the other ex-WAPDA DISCOs are 6 pm to 10 pm in September to November, 5 pm to 9 pm in December to February, 6 pm to 10 pm in March to May and 7 pm to 11 pm in June to August, per NEPRA's 2023 IESCO schedule, not yet re-confirmed for 2026. On a time-of-use meter (5 kW and above) 800 units cost about Rs 42,251.",
+  "answer": "Peak hours for LESCO and the other ex-WAPDA DISCOs are 6 pm to 10 pm in September to November, 5 pm to 9 pm in December to February, 6 pm to 10 pm in March to May and 7 pm to 11 pm in June to August, per NEPRA's 2023 IESCO schedule, not yet re-confirmed for 2026. On a time-of-use meter (5 kW and above) 800 units cost about Rs 43,646.",
   "formula": {
    "text": "ToU bill = peak units × peak rate + off-peak units × off-peak rate + fixed rate per kW × max(half the sanctioned load, MDI) + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -495,7 +500,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/guides/peak-hours-pakistan/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -515,7 +520,7 @@
      "@id": "https://wattlyst.com/#organization"
     },
     "datePublished": "2026-10-14",
-    "dateModified": "2026-10-21"
+    "dateModified": "2026-12-13"
    },
    {
     "@type": "Person",

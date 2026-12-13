@@ -36,7 +36,7 @@
    "url": "/bill/sepco-bill-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-13",
  "content": {
   "intro": "",
   "sections": [
@@ -107,7 +107,7 @@
   "faq": [
    {
     "q": "How do I get a SEPCO bill estimate from my units?",
-    "a": "Enter the units and sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 400 units on 2 kW the estimate is Rs 20,894, FPA included."
+    "a": "Enter the units and sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 400 units on 1 kW the estimate is Rs 21,120, FPA included."
    },
    {
     "q": "What is the SEPCO per unit rate for a home?",
@@ -149,9 +149,9 @@
   "key_facts": [
    "SEPCO, the Sukkur Electric Power Company Limited, bills the uniform NEPRA A-1 domestic tariff for 2026 from its head office at the old thermal power station in Sukkur; it has no slab rates of its own.",
    "The SEPCO per unit rate for an unprotected home using 400 units is Rs 36.46 on every unit, giving Rs 14,584 in energy charges before the fixed charge, surcharges and GST.",
-   "The fixed charge on a SEPCO bill is Rs per kW of sanctioned load, set by the slab reached: a 2 kW connection using 400 units pays Rs 800, and the per-kW figure rises with every slab.",
+   "The fixed charge on a SEPCO bill is Rs per kW of sanctioned load, set by the slab reached: a 1 kW connection using 400 units pays Rs 400, and the per-kW figure rises with every slab.",
    "A SEPCO consumer is protected only while all of the last 6 bills are at or under 200 units on a connection below 5 kW; the first summer month above the limit moves every unit to unprotected rates.",
-   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,480 to the bill of an unprotected 2 kW home.",
+   "The bill jumps at 700 units: up to there every unit is billed at Rs 41.85, but one unit more moves all of them to the top slab rate of Rs 47.20, which adds Rs 4,484 to the bill of an unprotected 1 kW home.",
    "Income tax is not in this estimate: under section 235 of the Income Tax Ordinance 2001, a home not on FBR's Active Taxpayers List pays advance income tax of 7.5% on a monthly bill of Rs 25,000 or more; consumers on the list pay none."
   ],
   "mistakes": [
@@ -197,7 +197,7 @@
      "name": "sanctioned_kw",
      "label": "Sanctioned load",
      "unit": "kW",
-     "default": 2,
+     "default": 1,
      "hint": "The kW printed on the bill; one to three for most homes in Sukkur, Larkana and Khairpur. It sets the fixed charge. A connection of 5 kW or more is billed on peak and off-peak (ToU) rates: enter its peak units under Advanced (ToU peak hours).",
      "l": [
       {
@@ -226,7 +226,7 @@
      "label": "Billing quarter for QTA",
      "type": "select",
      "options_from": "qta_periods",
-     "default": "2026-09..2026-11",
+     "default": "2026-12..2027-02",
      "advanced": true,
      "hint": "The quarterly tariff adjustment depends on the quarter the bill falls in.",
      "options": [
@@ -241,6 +241,10 @@
       [
        "2026-09..2026-11",
        "2026-09 to 2026-11"
+      ],
+      [
+       "2026-12..2027-02",
+       "2026-12 to 2027-02"
       ]
      ]
     },
@@ -257,14 +261,14 @@
      "label": "FPA",
      "unit": "Rs per unit",
      "advanced": true,
-     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for July 2026 charged on September 2026 bills. October 2026 bills carry Rs 1.11 per unit for August 2026, reported in the news; this page keeps the latest NEPRA-verified rate until that decision is published. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
-     "default": 2.0581
+     "hint": "Pre-filled with the latest NEPRA-verified fuel adjustment, the one for October to December 2026 charged on December 2026 bills. December 2026 bills use this rate. Replace it with the FPA rate printed on your bill (negative is a credit). Protected homes pay it too; lifeline bills carry none.",
+     "default": 2.86
     },
     {
      "name": "fpa_units",
      "label": "Units in the FPA month",
      "unit": "units",
-     "hint": "NEPRA charges the FPA on the units of the month it adjusts (the FPA month, usually two months before this bill), not on this month's units. Copy that month's units from the units history on your bill. Blank = this month's units.",
+     "hint": "December 2026 bills carry the forward-looking fuel charge (FFCA), which NEPRA charges on the units billed in the bill month itself: leave this blank. Only for an older bill with a monthly FPA, enter the units of the month it adjusted from the units history on the bill.",
      "placeholder": "Blank = this month's units",
      "advanced": true
     },
@@ -300,7 +304,23 @@
      "label": "Estimated bill",
      "spec": "rs",
      "label_ur": "Andazan bill",
-     "value": "Rs 20,894"
+     "value": "Rs 21,120"
+    },
+    {
+     "key": "next_units",
+     "label": "Slab limit of this bill (units)",
+     "spec": "int",
+     "optional": true,
+     "label_ur": "Is bill ka slab kitne units par khatam hota hai",
+     "value": "400"
+    },
+    {
+     "key": "next_rs",
+     "label": "One more unit past that limit adds",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Is had se ek unit upar jane par izafa",
+     "value": "Rs 1,347"
     },
     {
      "key": "energy_rs",
@@ -314,7 +334,7 @@
      "label": "Fixed charge",
      "spec": "rs",
      "label_ur": "Fixed charge",
-     "value": "Rs 800"
+     "value": "Rs 400"
     },
     {
      "key": "fc_rs",
@@ -328,42 +348,26 @@
      "label": "QTA",
      "spec": "rs",
      "label_ur": "QTA",
-     "value": "Rs 208"
+     "value": "Rs 478"
     },
     {
      "key": "fpa_rs",
      "label": "FPA (fuel price adjustment)",
      "spec": "rs",
      "label_ur": "FPA (fuel price adjustment)",
-     "value": "Rs 823"
+     "value": "Rs 1,144"
     },
     {
      "key": "gst_rs",
      "label": "GST",
      "spec": "rs",
      "label_ur": "GST",
-     "value": "Rs 3,187"
-    },
-    {
-     "key": "next_units",
-     "label": "This slab ends at (units)",
-     "spec": "int",
-     "optional": true,
-     "label_ur": "Yeh slab kitne units par khatam hota hai",
-     "value": "400"
-    },
-    {
-     "key": "next_rs",
-     "label": "One unit past that limit adds",
-     "spec": "rs",
-     "optional": true,
-     "label_ur": "Is had se ek unit upar jane par izafa",
-     "value": "Rs 1,463"
+     "value": "Rs 3,222"
     }
    ],
    "how": {
     "tpl": "Energy ({{out.category}}): {{out.energy_calc}} = {{out.energy_rs|rs}}. Fixed charge {{out.fixed_basis}} = {{out.fixed_rs|rs}}. FC surcharge {{out.fc_rs|rs}} + QTA {{out.qta_rs|rs}} + FPA {{out.fpa_rs|rs}}. Subtotal {{out.subtotal_rs|rs}} + GST {{out.gst_pct}}% ({{out.gst_rs|rs}}) = {{out.total_rs|rs}}.",
-    "text": "Energy (unprotected): 400 × Rs 36.46 = Rs 14,584. Fixed charge for 2 kW = Rs 800. FC surcharge Rs 1,292 + QTA Rs 208 + FPA Rs 823. Subtotal Rs 17,707 + GST 18% (Rs 3,187) = Rs 20,894."
+    "text": "Energy (unprotected): 400 × Rs 36.46 = Rs 14,584. Fixed charge for 1 kW = Rs 400. FC surcharge Rs 1,292 + QTA Rs 478 + FPA Rs 1,144. Subtotal Rs 17,898 + GST 18% (Rs 3,222) = Rs 21,120."
    },
    "submit": "Calculate",
    "legal": {
@@ -388,7 +392,8 @@
     "period_unknown": "We do not have the QTA rate for that quarter. Enter the QTA from your bill.",
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
-    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure.",
+    "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
     "internal_non_finite": "These numbers are outside a realistic range. Please check your inputs."
@@ -397,22 +402,22 @@
     {
      "label": "Pakistan electricity tariff (NEPRA notification)",
      "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf",
-     "checked": "2026-10-21"
+     "checked": "2026-12-13"
     }
    ]
   },
   "examples": [
    {
     "title": "200 units, SEPCO protected consumer on 1 kW",
-    "text": "Energy charge Rs 2,355 slab-wise at protected rates, fixed charge Rs 300, FC surcharge Rs 0, QTA Rs 104, FPA Rs 412, GST Rs 571. Estimated SEPCO bill Rs 3,742."
+    "text": "Energy charge Rs 2,355 slab-wise at protected rates, fixed charge Rs 300, FC surcharge Rs 0, QTA Rs 239, FPA Rs 572, GST Rs 624. Estimated SEPCO bill Rs 4,090."
    },
    {
-    "title": "400 units, unprotected, 2 kW connection",
-    "text": "400 units all at Rs 36.46 = Rs 14,584, fixed charge Rs 800 for 2 kW, FC surcharge Rs 1,292, QTA Rs 208, FPA Rs 823, GST Rs 3,187. Estimated SEPCO bill Rs 20,894."
+    "title": "400 units, unprotected, 1 kW connection",
+    "text": "400 units all at Rs 36.46 = Rs 14,584, fixed charge Rs 400 for 1 kW, FC surcharge Rs 1,292, QTA Rs 478, FPA Rs 1,144, GST Rs 3,222. Estimated SEPCO bill Rs 21,120."
    },
    {
     "title": "650 units in a Jacobabad summer, two ACs, 3 kW",
-    "text": "650 × Rs 41.85 = Rs 27,203, fixed charge Rs 2,025 for 3 kW, FC surcharge Rs 2,100, QTA Rs 338, FPA Rs 1,338, GST Rs 5,941. Estimated SEPCO bill Rs 38,945."
+    "text": "650 × Rs 41.85 = Rs 27,203, fixed charge Rs 2,025 for 3 kW, FC surcharge Rs 2,100, QTA Rs 777, FPA Rs 1,859, GST Rs 6,114. Estimated SEPCO bill Rs 40,078."
    },
    {
     "title": "100 units, lifeline consumer",
@@ -420,7 +425,7 @@
    }
   ],
   "table": {
-   "caption": "Estimated SEPCO bill by units on a 2 kW connection with the default surcharges and GST, with the July 2026 FPA; unprotected unless marked",
+   "caption": "Estimated SEPCO bill by units on a 1 kW connection with the default surcharges and GST, with the October to December 2026 FPA; unprotected unless marked",
    "head": [
     "Units",
     "Average rate per unit",
@@ -433,61 +438,61 @@
      "120 (unprotected)",
      "Rs 28.91",
      "Rs 3,469",
-     "Rs 600",
-     "Rs 5,624"
+     "Rs 300",
+     "Rs 5,479"
     ],
     [
      "200 (protected)",
      "Rs 11.78",
      "Rs 2,355",
-     "Rs 600",
-     "Rs 4,096"
+     "Rs 300",
+     "Rs 4,090"
     ],
     [
      "200 (unprotected)",
      "Rs 28.91",
      "Rs 5,782",
-     "Rs 600",
-     "Rs 8,902"
+     "Rs 300",
+     "Rs 8,896"
     ],
     [
      "300 (unprotected)",
      "Rs 33.10",
      "Rs 9,930",
-     "Rs 700",
-     "Rs 14,599"
+     "Rs 350",
+     "Rs 14,709"
     ],
     [
      "400 (unprotected)",
      "Rs 36.46",
      "Rs 14,584",
-     "Rs 800",
-     "Rs 20,894"
+     "Rs 400",
+     "Rs 21,120"
     ],
     [
      "500 (unprotected)",
      "Rs 38.95",
      "Rs 19,475",
-     "Rs 1,000",
-     "Rs 27,587"
+     "Rs 500",
+     "Rs 27,868"
     ],
     [
      "650 (unprotected)",
      "Rs 41.85",
      "Rs 27,203",
-     "Rs 1,350",
-     "Rs 38,148"
+     "Rs 675",
+     "Rs 38,485"
     ],
     [
      "900 (unprotected)",
      "Rs 47.20",
      "Rs 42,480",
-     "Rs 1,350",
-     "Rs 57,886"
+     "Rs 675",
+     "Rs 58,659"
     ]
    ]
   },
-  "answer": "A SEPCO home in Sukkur or upper Sindh using 400 units a month as an unprotected consumer on a 2 kW connection pays about Rs 20,894: Rs 14,584 energy charge at Rs 36.46 per unit, plus Rs 800 fixed charge, FC surcharge, QTA, the July 2026 FPA and GST. SEPCO bill = units × slab rate + fixed charge + surcharges + GST, with the month's FPA from your bill.",
+  "answer": "A SEPCO home in Sukkur or upper Sindh using 400 units a month as an unprotected consumer on a 1 kW connection pays about Rs 21,120: Rs 14,584 energy charge at Rs 36.46 per unit, plus Rs 400 fixed charge, FC surcharge, QTA, the December 2026 FFCA and GST. SEPCO bill = units × slab rate + fixed charge + surcharges + GST, with the month's FPA from your bill.",
   "formula": {
    "text": "Bill = units × slab rate + fixed Rs/kW × sanctioned kW + (FC + QTA + FPA) × units, then + GST",
    "lines": [
@@ -539,7 +544,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/sepco-bill-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-13",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -601,7 +606,7 @@
       "name": "How do I get a SEPCO bill estimate from my units?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Enter the units and sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 400 units on 2 kW the estimate is Rs 20,894, FPA included."
+       "text": "Enter the units and sanctioned load from the bill, tick protected only if the bill says so, and replace the pre-filled FPA with the one on your bill under advanced settings. For 400 units on 1 kW the estimate is Rs 21,120, FPA included."
       }
      },
      {
