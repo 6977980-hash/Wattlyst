@@ -191,6 +191,13 @@
     "This SEPCO bill calculator estimates the bill from your units and category. It cannot see your account, arrears, the exact FPA for the month or any local charge, so treat the result as a planning estimate and as a check on the slab you were billed in. The printed bill and the payment status are available from SEPCO and through the online bill lookup by reference number.",
     "The full [[F1|electricity bill calculator for Pakistan]] explains the slabs and the protected check in more depth; the maths is the same. Every bill also carries an FPA line; see [[F14|what the FPA line on your bill means]]. A home on a time-of-use meter can check the [[F13|peak hours for SEPCO]]."
    ]
+  },
+  {
+   "h2": "SEPCO service record: the highest losses (NEPRA FY 2024-25)",
+   "p": [
+    "SEPCO had the highest transmission and distribution losses in NEPRA's FY 2024-25 performance report: {{data.disco_perf.sepco.loss_pct|2}}% of the units it bought, against the {{data.disco_perf.sepco.loss_allowed_pct|2}}% allowed in the tariff. It collected {{data.disco_perf.sepco.recovery_pct|1}}% of what it billed.",
+    "SEPCO reported {{data.disco_perf.sepco.shedding_h|1}} hours of load shedding a day on average, and a consumer saw about {{data.disco_perf.sepco.saifi|int}} interruptions and about {{data.disco_perf.sepco.saidi_h|int}} hours without power in the year. On high-loss feeders the cuts run longer than the average, so a Sukkur or Larkana home planning backup should size it for its own feeder's schedule with the [[B1|battery backup time calculator]]."
+   ]
   }
  ],
  "examples": [
@@ -332,7 +339,8 @@
   "A-1",
   "section 235",
   "Ordinance 2001",
-  "Rs 25,000"
+  "Rs 25,000",
+  "FY 2024-25"
  ],
  "sources": [
   {
@@ -350,6 +358,10 @@
   {
    "label": "PkRevenue: income tax on domestic electricity bills of Rs 25,000 or more (section 235, FBR withholding rates)",
    "url": "https://pkrevenue.com/domestic-electricity-consumers-to-pay-tax-on-monthly-bill-above-rs25000/"
+  },
+  {
+   "label": "NEPRA Performance Evaluation Report of Distribution Companies FY 2024-25 (losses, recovery, outages, load shedding by DISCO)",
+   "url": "https://nepra.org.pk/M&E/PER/Distribution/2026/PER%202024-25%20Distribution%20Companies.pdf"
   }
  ]
 }

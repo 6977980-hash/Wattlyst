@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './load-data.js';
 import { build, INTERNAL_TEXT } from '../tools/build.js';
+import { fmt } from '../engine/format.js';
 
 const files = await build();
 const pages = Object.entries(files).filter(([p]) => p.startsWith('generated/pages/')).map(([, b]) => JSON.parse(b));
@@ -65,4 +66,21 @@ test('WL-294: IESCO and HESCO pages say the FPA line is the same, not a differen
 test('WL-295: peak hours heading no longer calls the 2023 schedule "Latest"', () => {
   assert.doesNotMatch(byId.get('F13').h1, /Latest/);
   assert.match(byId.get('F13').h1, /2023 Determination/);
+});
+
+test('WL-276: every DISCO page has its own NEPRA service record from data/disco-performance.json', () => {
+  const perf = JSON.parse(read('data/disco-performance.json'));
+  assert.ok(perf._meta.source && perf._meta.checked && perf._meta.source_url);
+  const ids = { F2: 'lesco', F3: 'iesco', F4: 'mepco', F5: 'gepco', F6: 'fesco', F7: 'pesco', F8: 'hesco', F9: 'sepco', F10: 'qesco' };
+  for (const [id, key] of Object.entries(ids)) {
+    const p = byId.get(id);
+    const s = p.content.sections.find((x) => /service record/.test(x.h2));
+    assert.ok(s, id);
+    assert.match(s.p.join(' '), new RegExp(`${fmt(perf[key].loss_pct, '2').replace('.', '\\.')}%`), `${id} prints its own loss figure`);
+    assert.ok(p.content.sources.some((x) => x.url === perf._meta.source_url), `${id} cites the NEPRA report`);
+  }
+  const t = byId.get('F11').content.sections.find((x) => /service record/.test(x.h2)).p.join(' ');
+  assert.match(t, /leaves TESCO out/);
+  assert.equal(perf.tesco, null);
+  assert.ok(byId.get('ur-F2').content.sections.some((x) => /نیپرا/.test(x.h2)));
 });
