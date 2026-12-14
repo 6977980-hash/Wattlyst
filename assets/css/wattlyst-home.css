@@ -19,6 +19,7 @@
 .wl-hero.wl-hero-home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin:0 0 2rem;padding:2.25rem;border:0;border-radius:22px;color:#d3e8de;background:radial-gradient(90% 120% at 100% 0,rgba(255,191,71,.2) 0,rgba(255,191,71,0) 45%),radial-gradient(70% 90% at 0 100%,rgba(22,133,95,.5) 0,rgba(22,133,95,0) 60%),linear-gradient(135deg,#0b3d2e 0,#0f5a43 100%);box-shadow:var(--wl-shadow-lg)}
 .wl-hero-home .wl-h1{color:#fff;margin-top:0}
 .wl-hero-home .wl-answer{color:#d3e8de;font-size:1.02rem;line-height:1.65}
+.wl-page .wl-hero-home .wl-lang-link a{color:#ffd27a;text-decoration:underline}.wl-page .wl-hero-home .wl-lang-link a:hover,.wl-page .wl-hero-home .wl-lang-link a:focus{color:#fff}
 .wl-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 1rem}
 .wl-page a.wl-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 1.35rem;border-radius:999px;background:var(--wl-spark);color:#13221c;font-weight:700;text-decoration:none;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);transition:transform .15s,filter .15s}
 .wl-page a.wl-cta:hover{color:#13221c;transform:translateY(-2px);filter:brightness(1.05)}
@@ -168,4 +169,4 @@
 /* Phones: the hub title and its first tools; the hub page carries the description (WL-78). */
 @media (max-width:600px){.wl-page .wl-tasks .wl-card>p,.wl-page .wl-steps{display:none}}
 @media (prefers-reduced-motion:reduce){.wl-card:hover,.wl-page a.wl-chip:hover,.wl-page a.wl-cta:hover{transform:none}.wl-card-cta::after{transition:none}}
-@media print{.wl-hero-cats,.wl-ctas,.wl-page .wl-pills,.wl-steps,.wl-out-title{display:none!important}.wl-hero.wl-hero-home{display:block;padding:0;background:none;box-shadow:none;color:#000}.wl-hero-home .wl-h1,.wl-hero-home .wl-answer{color:#000}}
+@media print{.wl-hero-cats,.wl-ctas,.wl-page .wl-pills,.wl-steps,.wl-out-title{display:none!important}.wl-hero.wl-hero-home{display:block;padding:0;background:none;box-shadow:none;color:#000}.wl-hero-home .wl-h1,.wl-hero-home .wl-answer,.wl-page .wl-hero-home .wl-lang-link a{color:#000}}

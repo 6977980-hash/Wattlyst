@@ -780,6 +780,9 @@ function websiteSchema(site, pluginUrl) {
   };
 }
 
+// Ticket ids and audit labels belong in notes and commits, never in page output (WL-264).
+export const INTERNAL_TEXT = /\bWL-\d+\b|\b[Aa]udit 20\d\d-\d\d/;
+
 function renderTrust(id, html, ctx) {
   const { site, data } = ctx;
   const flags = ctx.flags || {};
@@ -798,10 +801,16 @@ function renderTrust(id, html, ctx) {
     return blocks[b]();
   });
   // Conditional sections: <!--if:analytics.enabled--> ... <!--endif--> and <!--ifnot:...-->
-  out = out.replace(/<!--(if|ifnot):([\w.]+)-->([\s\S]*?)<!--endif-->/g, (_, kind, path, body) => {
-    const v = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), { ...site, flags });
-    return (kind === 'if') === Boolean(v) ? body : '';
-  });
+  // Innermost block first, so a block can sit inside another (privacy policy consent wording inside analytics, WL-283).
+  const cond = /<!--(if|ifnot):([\w.]+)-->((?:(?!<!--(?:if|ifnot):)[\s\S])*?)<!--endif-->/g;
+  for (let prev = ''; prev !== out;) {
+    prev = out;
+    out = out.replace(cond, (_, kind, path, body) => {
+      const v = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), { ...site, flags });
+      return (kind === 'if') === Boolean(v) ? body : '';
+    });
+  }
+  if (/<!--(if|ifnot|endif)/.test(out)) fail(`${id}: unmatched <!--if--> block`);
   const filled = out.replace(/\{\{\s*([\w.]+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, (m, path, spec) => {
     const s = render(m, scope);
     if (s === null) fail(`${id}: no value for ${path}`);
@@ -856,7 +865,7 @@ function dataSources(ctx) {
     ['Peak sun hours by city', ctx.citiesMeta],
     ['Appliance wattages', ctx.appliances._meta],
   ];
-  return `<ul>${items.filter(([, m]) => m).map(([label, m]) => `<li><strong>${esc(label)}</strong>: ${esc(m.source)}. Last checked ${esc(m.checked)}.</li>`).join('')}</ul>`;
+  return `<ul>${items.filter(([, m]) => m).map(([label, m]) => `<li><strong>${esc(label)}</strong>: ${esc(String(m.source).replace(/\.\s*$/, ''))}. Last checked ${esc(m.checked)}.</li>`).join('')}</ul>`;
 }
 
 function llmsTxt(pages, ctx) {
@@ -1032,7 +1041,11 @@ export async function build(opts = {}) {
     page.schema = schemaFor(r, built, pageCtx);
     delete page.hasTool;
     delete page.hasList;
-    files[`generated/pages/${r.id}.json`] = JSON.stringify(page, null, 1) + '\n';
+    const json = JSON.stringify(page, null, 1);
+    // Internal ticket and audit text never reaches a page (audit 2026-12-13 WL-264: /methodology/ printed "WL-218").
+    const leak = json.match(INTERNAL_TEXT);
+    if (leak) fail(`${r.id}: internal text "${leak[0]}" in page output; keep ticket ids in a data note that is not printed`);
+    files[`generated/pages/${r.id}.json`] = json + '\n';
   }
   const dist = distFiles();
   const manifest = {

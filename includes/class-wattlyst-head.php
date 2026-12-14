@@ -32,10 +32,14 @@ final class Wattlyst_Head {
 		add_filter( 'language_attributes', array( $this, 'lang' ) );
 	}
 
-	/** An Urdu page (/ur/...) is lang="ur" dir="rtl"; every other page keeps WordPress's own attributes. */
+	/** An Urdu page (/ur/...) is lang="ur" dir="rtl"; other pages get lang="en" in place of the en-US locale. */
 	public function lang( $attrs ) {
+		if ( is_admin() ) {
+			return $attrs;
+		}
 		$page = $this->current();
-		return $page && 'ur' === ( $page['lang'] ?? '' ) ? 'lang="ur" dir="rtl"' : $attrs;
+		// English pages say plain "en" (the hreflang value), not the WordPress locale "en-US": the site targets Pakistan and the world (audit 2026-12-13 WL-277).
+		return $page && 'ur' === ( $page['lang'] ?? '' ) ? 'lang="ur" dir="rtl"' : (string) preg_replace( '/\blang="en-[A-Za-z]+"/', 'lang="en"', (string) $attrs );
 	}
 
 	/** Brand logo in the GeneratePress header until the owner sets a Custom Logo (the SVG holds the wordmark). */
