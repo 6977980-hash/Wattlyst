@@ -193,6 +193,13 @@
     "Use the estimate to understand what each printed line should be, to plan the next month, or to see whether a bill that looks high is explained by the slab it reached. Every bill also carries an FPA line; see [[F14|what the FPA line on your bill means]]. A home on a time-of-use meter can check the [[F13|peak hours for GEPCO]].",
     "Gujranwala, Gujrat, Sialkot, Narowal, Hafizabad, Mandi Bahauddin and Wazirabad, from its head office in Gujranwala. If your bill carries another company's name, use that company's calculator instead."
    ]
+  },
+  {
+   "h2": "GEPCO service record: many short interruptions (NEPRA FY 2024-25)",
+   "p": [
+    "GEPCO lost {{data.disco_perf.gepco.loss_pct|2}}% of its units in transmission and distribution in FY 2024-25, a little above the {{data.disco_perf.gepco.loss_allowed_pct|2}}% NEPRA allows, and collected {{data.disco_perf.gepco.recovery_pct|1}}% of its bills, according to NEPRA's performance report.",
+    "GEPCO reported {{data.disco_perf.gepco.shedding_h|int}} hours of scheduled load shedding, yet a consumer saw about {{data.disco_perf.gepco.saifi|int}} interruptions in the year, far above NEPRA's limit of {{data.disco_perf._meta.saifi_limit|int}}, and about {{data.disco_perf.gepco.saidi_h|int}} hours without power. Frequent short trips are hard on fridges and inverter ACs; a voltage protector and a UPS sized with the [[B5|UPS backup time calculator]] cover most of them."
+   ]
   }
  ],
  "examples": [
@@ -334,7 +341,8 @@
   "section 235",
   "Ordinance 2001",
   "Rs 25,000",
-  "118"
+  "118",
+  "FY 2024-25"
  ],
  "sources": [
   {
@@ -364,6 +372,10 @@
   {
    "label": "Government of Pakistan, Press Information Department: helpline 118 smart call centre for every DISCO's consumers (12 March 2026)",
    "url": "https://pid.gov.pk/site/press_detail/32142"
+  },
+  {
+   "label": "NEPRA Performance Evaluation Report of Distribution Companies FY 2024-25 (losses, recovery, outages, load shedding by DISCO)",
+   "url": "https://nepra.org.pk/M&E/PER/Distribution/2026/PER%202024-25%20Distribution%20Companies.pdf"
   }
  ]
 }

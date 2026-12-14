@@ -186,6 +186,13 @@
     "For the full version of this tool with every DISCO and a longer explanation of the slabs, see the [[F1|electricity bill calculator for Pakistan]]. Every bill also carries an FPA line; see [[F14|what the FPA line on your bill means]].",
     "If a bill looks too high, run it through the [[N1|bill overbilling check]], and see this month's bill at every level of units in the [[bill-index|Pakistan electricity bill index]]. Before adding an appliance, check your connection with the [[N4|sanctioned load calculator]] and what one AC adds to the bill with the [[N16|AC bill calculator]]."
    ]
+  },
+  {
+   "h2": "LESCO service record: losses, outages and load shedding (NEPRA FY 2024-25)",
+   "p": [
+    "NEPRA's yearly performance report shows how LESCO runs the network that sends your bill. LESCO lost {{data.disco_perf.lesco.loss_pct|2}}% of the units it bought in transmission and distribution, against the {{data.disco_perf.lesco.loss_allowed_pct|2}}% NEPRA allows in the tariff, and collected {{data.disco_perf.lesco.recovery_pct|1}}% of what it billed, so arrears were also recovered.",
+    "Supply is steady by Pakistani standards: LESCO reported {{data.disco_perf.lesco.shedding_h|2}} hours of load shedding a day on average, but a consumer still saw about {{data.disco_perf.lesco.saifi|int}} interruptions in the year (NEPRA's limit is {{data.disco_perf._meta.saifi_limit|int}}) and about {{data.disco_perf.lesco.saidi_h|int}} hours without power in total. Short faults matter more than scheduled cuts in Lahore, so a small UPS for fans, lights and the router covers most outages; the [[B5|UPS backup time calculator]] shows how long one battery lasts."
+   ]
   }
  ],
  "examples": [
@@ -327,7 +334,8 @@
   "section 235",
   "Ordinance 2001",
   "Rs 25,000",
-  "118"
+  "118",
+  "FY 2024-25"
  ],
  "sources": [
   {
@@ -353,6 +361,10 @@
   {
    "label": "Government of Pakistan, Press Information Department: helpline 118 smart call centre for electricity consumers, LESCO complaint figures (12 March 2026)",
    "url": "https://pid.gov.pk/site/press_detail/32142"
+  },
+  {
+   "label": "NEPRA Performance Evaluation Report of Distribution Companies FY 2024-25 (losses, recovery, outages, load shedding by DISCO)",
+   "url": "https://nepra.org.pk/M&E/PER/Distribution/2026/PER%202024-25%20Distribution%20Companies.pdf"
   }
  ]
 }
