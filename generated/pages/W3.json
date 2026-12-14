@@ -38,7 +38,7 @@
    "url": "/wiring/breaker-size-calculator/"
   }
  ],
- "modified": "2026-12-13",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
@@ -96,12 +96,16 @@
     "a": "About 3,000 W of sockets on a 230 V circuit: that load draws 16.3 A and takes a 20 A type C MCB on 4 mm² (7/36) cable. A 16 A MCB suits about 2,000 W and a 32 A MCB about 5,500 W."
    },
    {
+    "q": "How many watts can a 6 A MCB take?",
+    "a": "Up to 1,380 W of lights at 230 V (6 A × 230 V), or about 1,104 W of mixed sockets at power factor 0.8. That is why a 6 A MCB suits lighting circuits; an iron, geyser or AC needs its own bigger breaker."
+   },
+   {
     "q": "What MCB for a 3,000 W geyser?",
     "a": "20 A type B: the geyser draws 13 A with no surge, but for hours, so the breaker is chosen at 16.3 A with the 1.25 margin, on 4 mm² (7/36) cable."
    },
    {
     "q": "What is the MCB rating for lights?",
-    "a": "Usually 6 A type B on 1 mm² (3/29) cable; a 400 W lighting circuit draws only 1.7 A."
+    "a": "Usually 6 A type B on 1 mm² (3/29) cable, which carries up to 1,380 W of lights at 230 V, far more than the LED lights of a few rooms."
    },
    {
     "q": "Which MCB for a water motor or pump?",
@@ -112,12 +116,8 @@
     "a": "Not unless the cable is rated for the bigger breaker. The MCB exists to protect the cable; repeated tripping means an overload or a fault on the circuit, which is what to fix."
    },
    {
-    "q": "What is the difference between an MCB and an RCD?",
-    "a": "An MCB trips on overload and short circuit to protect the cable. An RCD or RCCB trips on earth leakage to protect people from shock. A home needs both: MCBs per circuit and an RCD on sockets and wet areas."
-   },
-   {
-    "q": "Does a three-phase load need a smaller MCB?",
-    "a": "Yes. On a 400 V three-phase supply the current is shared by three phases and divided by root three × the line voltage, so a ten kW motor takes a smaller MCB per phase than a five kW single-phase load. Choose Three phase above to see it."
+    "q": "6 amp MCB par kitne watt ka load chal sakta hai?",
+    "a": "6 A MCB 230 V par 1,380 W tak ki lights aur taqreeban 1,104 W ka mixed socket load utha sakta hai. Is se zyada load par MCB trip karega; iron, geyser ya AC ke liye alag bara MCB chahiye, jis ka size upar calculator batata hai."
    }
   ],
   "key_facts": [
@@ -363,8 +363,8 @@
     "text": "3,000 W ÷ (230 V × 1) = 13 A; a geyser heats for hours, so × 1.25 = 16.3 A and a 20 A type B MCB: no surge, so the B curve's lower instant trip (60 to 100 A) protects the cable better. Cable rated at least 20 A: 4 mm² (7/36)."
    },
    {
-    "title": "Lighting circuit of 400 W",
-    "text": "400 W ÷ 230 V = 1.7 A, so the smallest MCB, 6 A type B, on 1 mm² (3/29) cable, the usual lighting size. The breaker could feed several more lights on this circuit."
+    "title": "Most load on a 6 A MCB: lights",
+    "text": "6 A × 230 V × 1 = 1,380 W: the most a 6 A type B MCB carries all day on a lighting circuit, on 1 mm² (3/29) cable."
    },
    {
     "title": "Two hp water pump, about 1,900 W input",
@@ -393,8 +393,8 @@
      "2.5 mm² (7/29)"
     ],
     [
-     "1,000 W",
-     "5.4 A",
+     "1,104 W",
+     "6 A",
      "6 A",
      "C",
      "2.5 mm² (7/29)"
@@ -444,6 +444,7 @@
    ]
   },
   "answer": "A 2,000 W socket circuit on 230 V draws 10.9 A, so the MCB is the next standard size up: 16 A, type C, on at least 2.5 mm² (7/29) copper cable. MCB rating = next standard size above watts ÷ (volts × power factor); motor-type, heater and geyser loads add a 1.25 × margin, and the curve follows the load type.",
+  "quick": "A 6 A MCB carries up to 1,380 W of lights and about 1,104 W of mixed sockets at 230 V. Your 2,000 W socket load draws 10.9 A and needs a 16 A type C MCB on 2.5 mm² (7/29) cable.",
   "formula": {
    "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor loads); I_z ≥ max(I_b × margin, I_n)",
    "lines": [
@@ -495,7 +496,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/breaker-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -570,6 +571,14 @@
      },
      {
       "@type": "Question",
+      "name": "How many watts can a 6 A MCB take?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Up to 1,380 W of lights at 230 V (6 A × 230 V), or about 1,104 W of mixed sockets at power factor 0.8. That is why a 6 A MCB suits lighting circuits; an iron, geyser or AC needs its own bigger breaker."
+      }
+     },
+     {
+      "@type": "Question",
       "name": "What MCB for a 3,000 W geyser?",
       "acceptedAnswer": {
        "@type": "Answer",
@@ -581,7 +590,7 @@
       "name": "What is the MCB rating for lights?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Usually 6 A type B on 1 mm² (3/29) cable; a 400 W lighting circuit draws only 1.7 A."
+       "text": "Usually 6 A type B on 1 mm² (3/29) cable, which carries up to 1,380 W of lights at 230 V, far more than the LED lights of a few rooms."
       }
      },
      {
@@ -602,18 +611,10 @@
      },
      {
       "@type": "Question",
-      "name": "What is the difference between an MCB and an RCD?",
+      "name": "6 amp MCB par kitne watt ka load chal sakta hai?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "An MCB trips on overload and short circuit to protect the cable. An RCD or RCCB trips on earth leakage to protect people from shock. A home needs both: MCBs per circuit and an RCD on sockets and wet areas."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "Does a three-phase load need a smaller MCB?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes. On a 400 V three-phase supply the current is shared by three phases and divided by root three × the line voltage, so a ten kW motor takes a smaller MCB per phase than a five kW single-phase load. Choose Three phase above to see it."
+       "text": "6 A MCB 230 V par 1,380 W tak ki lights aur taqreeban 1,104 W ka mixed socket load utha sakta hai. Is se zyada load par MCB trip karega; iron, geyser ya AC ke liye alag bara MCB chahiye, jis ka size upar calculator batata hai."
       }
      }
     ]

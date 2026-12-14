@@ -236,12 +236,12 @@
   },
   {
    "inputs": {
-    "watts": 400,
+    "amps": 6,
     "load_type": "lighting",
     "pf": 1
    },
-   "title": "Lighting circuit of {{out.watts|int}} W",
-   "text": "{{out.watts|int}} W ÷ {{out.volts|int}} V = {{out.ib_a|1}} A, so the smallest MCB, {{out.breaker_a|int}} A type {{out.curve|raw}}, on {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) cable, the usual lighting size. The breaker could feed several more lights on this circuit."
+   "title": "Most load on a {{out.breaker_a|int}} A MCB: lights",
+   "text": "{{out.ib_a|1}} A × {{out.volts|int}} V × {{out.pf|1}} = {{out.watts|int}} W: the most a {{out.breaker_a|int}} A type {{out.curve|raw}} MCB carries all day on a lighting circuit, on {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) cable."
   },
   {
    "inputs": {
@@ -267,7 +267,7 @@
     "watts": 500
    },
    {
-    "watts": 1000
+    "amps": 6
    },
    {
     "watts": 2000
@@ -329,12 +329,16 @@
    "a": "About {{table.3.out.watts|int}} W of sockets on a {{table.3.out.volts|int}} V circuit: that load draws {{table.3.out.ib_a|1}} A and takes a {{table.3.out.breaker_a|int}} A type {{table.3.out.curve|raw}} MCB on {{table.3.out.area_mm2|1}} mm² ({{table.3.out.pk_size|raw}}) cable. A {{table.2.out.breaker_a|int}} A MCB suits about {{table.2.out.watts|int}} W and a {{ex.4.out.breaker_a|int}} A MCB about {{ex.4.in.watts|int}} W."
   },
   {
+   "q": "How many watts can a {{ex.2.out.breaker_a|int}} A MCB take?",
+   "a": "Up to {{ex.2.out.watts|int}} W of lights at {{ex.2.out.volts|int}} V ({{ex.2.out.breaker_a|int}} A × {{ex.2.out.volts|int}} V), or about {{table.1.out.watts|int}} W of mixed sockets at power factor {{table.1.out.pf|1}}. That is why a {{ex.2.out.breaker_a|int}} A MCB suits lighting circuits; an iron, geyser or AC needs its own bigger breaker."
+  },
+  {
    "q": "What MCB for a {{ex.1.in.watts|int}} W geyser?",
    "a": "{{ex.1.out.breaker_a|int}} A type {{ex.1.out.curve|raw}}: the geyser draws {{ex.1.out.ib_a|1}} A with no surge, but for hours, so the breaker is chosen at {{ex.1.out.breaker_design_a|1}} A with the {{ex.1.out.margin|2}} margin, on {{ex.1.out.area_mm2|1}} mm² ({{ex.1.out.pk_size|raw}}) cable."
   },
   {
    "q": "What is the MCB rating for lights?",
-   "a": "Usually {{ex.2.out.breaker_a|int}} A type {{ex.2.out.curve|raw}} on {{ex.2.out.area_mm2|1}} mm² ({{ex.2.out.pk_size|raw}}) cable; a {{ex.2.in.watts|int}} W lighting circuit draws only {{ex.2.out.ib_a|1}} A."
+   "a": "Usually {{ex.2.out.breaker_a|int}} A type {{ex.2.out.curve|raw}} on {{ex.2.out.area_mm2|1}} mm² ({{ex.2.out.pk_size|raw}}) cable, which carries up to {{ex.2.out.watts|int}} W of lights at {{ex.2.out.volts|int}} V, far more than the LED lights of a few rooms."
   },
   {
    "q": "Which MCB for a water motor or pump?",
@@ -345,12 +349,8 @@
    "a": "Not unless the cable is rated for the bigger breaker. The MCB exists to protect the cable; repeated tripping means an overload or a fault on the circuit, which is what to fix."
   },
   {
-   "q": "What is the difference between an MCB and an RCD?",
-   "a": "An MCB trips on overload and short circuit to protect the cable. An RCD or RCCB trips on earth leakage to protect people from shock. A home needs both: MCBs per circuit and an RCD on sockets and wet areas."
-  },
-  {
-   "q": "Does a three-phase load need a smaller MCB?",
-   "a": "Yes. On a {{d.v_3ph|int}} V three-phase supply the current is shared by three phases and divided by root three × the line voltage, so a ten kW motor takes a smaller MCB per phase than a five kW single-phase load. Choose Three phase above to see it."
+   "q": "{{ex.2.out.breaker_a|int}} amp MCB par kitne watt ka load chal sakta hai?",
+   "a": "{{ex.2.out.breaker_a|int}} A MCB {{ex.2.out.volts|int}} V par {{ex.2.out.watts|int}} W tak ki lights aur taqreeban {{table.1.out.watts|int}} W ka mixed socket load utha sakta hai. Is se zyada load par MCB trip karega; iron, geyser ya AC ke liye alag bara MCB chahiye, jis ka size upar calculator batata hai."
   }
  ],
  "related": [
@@ -386,5 +386,6 @@
    "label": "Wattlyst methodology and default values",
    "url": "/methodology/"
   }
- ]
+ ],
+ "quick": "A {{ex.2.out.breaker_a|int}} A MCB carries up to {{ex.2.out.watts|int}} W of lights and about {{table.1.out.watts|int}} W of mixed sockets at {{out.volts|int}} V. Your {{out.watts|int}} W socket load draws {{out.ib_a|1}} A and needs a {{out.breaker_a|int}} A type {{out.curve|raw}} MCB on {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) cable."
 }

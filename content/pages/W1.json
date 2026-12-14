@@ -314,6 +314,10 @@
   {
    "q": "Do I need a separate breaker for each AC?",
    "a": "Yes. Each AC gets its own cable from the distribution board and its own type C MCB, so a fault on one AC does not cut the others and the cable is protected by a breaker sized for it."
+  },
+  {
+   "q": "1.5 ton AC ke liye kitna mm wire chahiye?",
+   "a": "1.5 ton AC, inverter ho ya non-inverter, ke liye {{ex.0.out.area_mm2|1}} mm² ({{ex.0.out.pk_size|raw}}) copper wire aur apna alag {{ex.0.out.breaker_a|int}} A MCB, {{ex.0.in.length_m|int}} m tak conduit mein. 2 ton non-inverter AC ko {{table.5.out.area_mm2|1}} mm² ({{table.5.out.pk_size|raw}}) chahiye. Run lamba ho to upar calculator mein length daal kar voltage drop check karein."
   }
  ],
  "related": [
@@ -347,5 +351,6 @@
    "label": "Wattlyst methodology and default values",
    "url": "/methodology/"
   }
- ]
+ ],
+ "quick": "A 1.5 ton AC, inverter or non-inverter, needs {{ex.0.out.area_mm2|1}} mm² ({{ex.0.out.pk_size|raw}}) copper wire on its own {{ex.0.out.breaker_a|int}} A MCB for a {{ex.0.in.length_m|int}} m run in conduit. A 2 ton non-inverter AC needs {{table.5.out.area_mm2|1}} mm² ({{table.5.out.pk_size|raw}}) and a {{table.5.out.breaker_a|int}} A MCB."
 }

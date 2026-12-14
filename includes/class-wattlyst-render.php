@@ -434,6 +434,12 @@ final class Wattlyst_Render {
 		$config = array(
 			'calc'    => $t['calc'],
 			'module'  => $t['module'],
+			// Each dynamic import's own ?ver= (WL-288): calculator module, appliance list, extra module.
+			'v'       => array(
+				'm' => $this->plugin->file_ver( 'dist/engine/' . basename( (string) $t['module'] ) ),
+				'l' => $this->plugin->file_ver( 'dist/assets/js/wattlyst-loads.js' ),
+				'x' => $this->plugin->file_ver( 'dist/assets/js/wattlyst-extra.js' ),
+			),
 			'fields'  => array_map(
 				static fn( $f ) => array_filter(
 					array(
@@ -796,7 +802,7 @@ final class Wattlyst_Render {
 		foreach ( $this->c['tables'] ?? array() as $t ) {
 			$opts .= '<option value="' . esc_attr( $t['key'] ) . '">' . esc_html( $t['label'] ) . '</option>';
 		}
-		return '<form class="wl-tool wl-lookup" data-wl-lookup onsubmit="return false"><div class="wl-fields">' .
+		return '<form class="wl-tool wl-lookup" data-wl-lookup data-wl-pv="' . esc_attr( $this->plugin->file_ver( 'dist/assets/js/wattlyst-page.js' ) ) . '" onsubmit="return false"><div class="wl-fields">' .
 			'<div class="wl-field"><label for="' . esc_attr( $id ) . '-brand">' . esc_html( $l['label'] ) . '</label><select id="' . esc_attr( $id ) . '-brand" data-wl-group-select>' . $opts . '</select></div>' .
 			'<div class="wl-field"><label for="' . esc_attr( $id ) . '-q">' . esc_html( $l['text_label'] ) . '</label><input type="search" id="' . esc_attr( $id ) . '-q" data-wl-filter autocomplete="off" placeholder="For example 02, 1010, F03, grid"><p class="wl-hint">Type the code as the display shows it, or a word such as battery, fan or grid. ' . esc_html( (string) $l['count'] ) . ' codes from manufacturer manuals, last checked <time datetime="' . esc_attr( $l['checked'] ) . '">' . esc_html( $this->date( $l['checked'] ) ) . '</time>.</p></div>' .
 			'</div><p class="wl-error wl-notice" data-wl-nomatch role="status" hidden>No code matches. Check the brand, or try a shorter text such as the code alone.</p>' .
@@ -847,7 +853,7 @@ final class Wattlyst_Render {
 				'<p><a href="' . esc_url( Wattlyst_Tools::link( $e['url'] ) ) . '">Open the full ' . esc_html( $e['h1'] ) . '</a></p>' .
 				// The script code first: it fits the frame to the calculator; the iframe code has a fixed height (WL-238).
 				'<label for="' . esc_attr( $id ) . '-script">Script code (recommended, resizes itself)</label><textarea id="' . esc_attr( $id ) . '-script" readonly rows="3">' . esc_textarea( $e['script'] ) . '</textarea>' .
-				'<button type="button" class="wl-btn-secondary" data-wl-copy="' . esc_attr( $id ) . '-script">Copy script code</button>' .
+				'<button type="button" class="wl-btn-secondary" data-wl-pv="' . esc_attr( $this->plugin->file_ver( 'dist/assets/js/wattlyst-page.js' ) ) . '" data-wl-copy="' . esc_attr( $id ) . '-script">Copy script code</button>' .
 				'<label for="' . esc_attr( $id ) . '-iframe">Iframe code (fixed height, for editors that strip scripts)</label><textarea id="' . esc_attr( $id ) . '-iframe" readonly rows="4">' . esc_textarea( $e['iframe'] ) . '</textarea>' .
 				'<button type="button" class="wl-btn-secondary" data-wl-copy="' . esc_attr( $id ) . '-iframe">Copy iframe code</button></details>';
 		}

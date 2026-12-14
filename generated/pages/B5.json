@@ -39,7 +39,7 @@
    "url": "/battery/ups-backup-time-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
@@ -95,6 +95,10 @@
    {
     "q": "Which UPS is right for a gaming PC?",
     "a": "A gaming PC can draw 600 W or more, which is beyond a 1,000 VA line-interactive UPS. A 1,500 VA home UPS with external batteries delivers about 900 W, and with two 200 Ah batteries at 24 V it gives about 3 h 15 min. Choose a pure sine wave model for a PC power supply."
+   },
+   {
+    "q": "PC ke liye UPS kitna backup deta hai?",
+    "a": "1,000 VA UPS aur ek 150 Ah battery par 300 W ka desktop PC aur monitor taqreeban 2 h 21 min chalta hai. 600 W ka gaming PC 1,500 VA UPS aur do 200 Ah batteries par taqreeban 3 h 15 min chalta hai. Backup load ke watt aur battery ke Ah par depend karta hai, is liye apne figures upar calculator mein daalein."
    }
   ],
   "key_facts": [
@@ -381,6 +385,7 @@
    ]
   },
   "answer": "A 1,000 VA UPS with a 150 Ah, 12 V tubular battery runs a 300 W desktop PC for about 2 h 21 min. The UPS can deliver at most 600 W (1,000 VA × 0.6 power factor), so this load uses 50% of it. Backup hours = Ah × volts × usable depth ÷ (load watts ÷ inverter efficiency + the inverter's idle draw).",
+  "quick": "A desktop PC with monitor (300 W) on a 1,000 VA UPS with one 150 Ah 12 V tubular battery runs about 2 h 21 min. A 60 W router and CCTV on a 650 VA UPS run about 5 h 57 min.",
   "formula": {
    "text": "P_max = VA × PF (load must be ≤ P_max); t = (Ah × V × DoD) ÷ (P ÷ η + P_idle)",
    "lines": [
@@ -435,7 +440,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/battery/ups-backup-time-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -546,6 +551,14 @@
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "A gaming PC can draw 600 W or more, which is beyond a 1,000 VA line-interactive UPS. A 1,500 VA home UPS with external batteries delivers about 900 W, and with two 200 Ah batteries at 24 V it gives about 3 h 15 min. Choose a pure sine wave model for a PC power supply."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "PC ke liye UPS kitna backup deta hai?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "1,000 VA UPS aur ek 150 Ah battery par 300 W ka desktop PC aur monitor taqreeban 2 h 21 min chalta hai. 600 W ka gaming PC 1,500 VA UPS aur do 200 Ah batteries par taqreeban 3 h 15 min chalta hai. Backup load ke watt aur battery ke Ah par depend karta hai, is liye apne figures upar calculator mein daalein."
       }
      }
     ]

@@ -131,11 +131,12 @@ export function staticImports(code) {
 }
 
 /**
- * Adds ?ver=<ver> to every static relative import, so a browser that cached an older module under the
+ * Adds ?ver=<ver> to every static relative import (the build passes each target's own version), so a browser that cached an older module under the
  * long asset cache can never mix it with a newer one after a deploy (audit WL-56), and every module is
- * requested under the one URL the page preloads (WL-55). The dynamic engine import in wattlyst-tool.js
- * appends the same ver read from its own script URL.
+ * requested under the one URL the page preloads (WL-55). The dynamic imports in wattlyst-tool.js take each
+ * file's own ver from the page config.
  */
 export function stampImports(code, ver) {
-  return code.replace(IMPORT_RE, (_, pre, q, path) => `${pre}${q}${path}?ver=${ver}${q}`);
+  // ver is one string for every import, or a function of the import path (per-file versions, audit 2026-12-13 WL-288).
+  return code.replace(IMPORT_RE, (_, pre, q, path) => `${pre}${q}${path}?ver=${typeof ver === 'function' ? ver(path) : ver}${q}`);
 }

@@ -7,7 +7,7 @@
 //   node tools/build.js --ur-preview  every Urdu draft live, for a local WordPress check only (never commit it;
 //                                     run node tools/build.js again afterwards, --check fails until you do)
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseCsv } from './lib/csv.js';
 import { stripJs, stampImports, staticImports } from './lib/strip.js';
@@ -1100,17 +1100,34 @@ ExpiresDefault "access plus 1 year"
 
 /**
  * The browser loads dist/: the same modules with comments and indentation removed (tools/lib/strip.js).
- * Every relative import carries ?ver=<hash of all shipped JS>, the same ver the PHP puts on the script tag
- * and on every modulepreload, so each module is fetched once and a deploy never mixes old and new modules.
- * assets.deps lists each engine module's nested imports so the head can preload the whole chain.
+ * Every file has its own ?ver= (audit 2026-12-13 WL-288): the hash of its stripped code with its imports already
+ * stamped, so a change in one module gives a new URL to that module and to every module that imports it, and
+ * every other module keeps its URL (and its place in Googlebot's and the browser's cache) across a deploy.
+ * The PHP prints each script tag and modulepreload with the file's own ver (assets.files); the tool script's
+ * dynamic imports read theirs from the page config (Wattlyst_Render::tool `v`). assets.ver (hash of all files)
+ * is the fallback for a file missing from the list. assets.deps lists each engine module's nested imports so the
+ * head can preload the whole chain.
  */
 function distFiles() {
   const src = {};
   for (const f of readdirSync(join(root, 'engine')).filter((x) => x.endsWith('.js')).sort()) src[`dist/engine/${f}`] = stripJs(read(`engine/${f}`));
   for (const f of ['wattlyst-tool.js', 'wattlyst-loads.js', 'wattlyst-extra.js', 'wattlyst-page.js']) src[`dist/assets/js/${f}`] = stripJs(read(`assets/js/${f}`));
-  const hash = createHash('sha256');
-  for (const [p, code] of Object.entries(src)) hash.update(`${p}\n${code}\n`);
-  const ver = hash.digest('hex').slice(0, 10);
+  const all = createHash('sha256');
+  for (const [p, code] of Object.entries(src)) all.update(`${p}\n${code}\n`);
+  const ver = all.digest('hex').slice(0, 10);
+  const target = (p, rel) => posix.normalize(posix.join(posix.dirname(p), rel));
+  const vers = {};
+  const files = {};
+  const stamp = (p, path = []) => {
+    if (vers[p]) return vers[p];
+    if (path.includes(p)) throw new Error(`dist: import cycle ${[...path, p].join(' -> ')}`);
+    if (!(p in src)) throw new Error(`dist: ${path.at(-1)} imports ${p}, which is not shipped`);
+    const code = stampImports(src[p], (rel) => stamp(target(p, rel), [...path, p]));
+    files[p] = code;
+    vers[p] = createHash('sha256').update(`${p}\n${code}\n`).digest('hex').slice(0, 10);
+    return vers[p];
+  };
+  for (const p of Object.keys(src)) stamp(p);
   const deps = {};
   const direct = (f) => staticImports(src[`dist/engine/${f}`]).map((p) => p.replace('./', ''));
   for (const f of Object.keys(src).filter((p) => p.startsWith('dist/engine/') && p !== 'dist/engine/index.js').map((p) => p.slice('dist/engine/'.length))) {
@@ -1119,9 +1136,9 @@ function distFiles() {
     walk(f);
     deps[f] = [...seen].sort();
   }
-  const files = Object.fromEntries(Object.entries(src).map(([p, code]) => [p, stampImports(code, ver)]));
-  files['dist/.htaccess'] = DIST_HTACCESS;
-  return { files, assets: { ver, deps } };
+  const out = Object.fromEntries(Object.keys(src).map((p) => [p, files[p]])); // same order as before (generated/ diff stays small)
+  out['dist/.htaccess'] = DIST_HTACCESS;
+  return { files: out, assets: { ver, files: Object.fromEntries(Object.keys(src).sort().map((p) => [p, vers[p]])), deps } };
 }
 
 async function main() {

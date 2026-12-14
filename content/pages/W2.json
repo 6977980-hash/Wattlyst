@@ -261,14 +261,12 @@
   },
   {
    "inputs": {
-    "watts": 10000,
-    "length_m": 20,
-    "mode": "ac3",
-    "load_type": "motor",
-    "pf": 0.85
+    "amps": 6,
+    "load_type": "lighting",
+    "pf": 1
    },
-   "title": "Ten kW three-phase motor, {{in.length_m|int}} m",
-   "text": "{{out.watts|int}} W ÷ (root three × {{out.volts|int}} V × {{out.pf|2}}) = {{out.ib_a|1}} A per phase. Motor loads take the margin on the breaker: {{out.breaker_design_a|1}} A, so a {{out.breaker_a|int}} A MCB. Cable {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) rated {{out.ampacity_a|int}} A per core; drop {{out.drop_pct|1}}%."
+   "title": "{{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) lighting wire on a {{out.breaker_a|int}} A MCB",
+   "text": "A {{out.breaker_a|int}} A lighting circuit at {{out.volts|int}} V carries up to {{out.ib_a|1}} A × {{out.volts|int}} V = {{out.watts|int}} W. The calculator picks {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}), rated {{out.ampacity_a|1}} A in conduit in {{out.ambient_c|int}} °C air, so the breaker, not the wire, sets the load limit. Voltage drop over {{in.length_m|int}} m is {{out.drop_pct|1}}%."
   },
   {
    "inputs": {
@@ -353,12 +351,12 @@
  "safety": "These sizes are planning values for copper cable in {{out.ambient_c|int}} °C air with {{out.circuits|int}} circuit in the conduit; the air temperature default awaits review by a PEC-registered engineer. A licensed electrician must confirm the cable, MCB and earth on site.",
  "faq": [
   {
-   "q": "Does this wire size calculator use Pakistani wire sizes?",
-   "a": "Yes. Every result shows the mm² size and the Pakistani name (3/29, 7/29, 7/36, 7/44 and up), using the copper current ratings of IEC 60364-5-52 for cable in conduit or clipped on a surface."
-  },
-  {
    "q": "What is the maximum load on 7/29 wire?",
    "a": "7/29 carries {{out.ampacity_a|int}} A in conduit in {{out.ambient_c|int}} °C air. With the {{out.margin|2}} planning margin a {{in.watts|int}} W single-phase load ({{out.ib_a|1}} A) fits with a {{out.breaker_a|int}} A MCB; a {{ex.4.in.watts|int}} W load ({{ex.4.out.ib_a|1}} A) does not and moves up to 7/36."
+  },
+  {
+   "q": "How much load can 1 mm² wire take in watts?",
+   "a": "On a lighting circuit 1 mm² ({{ex.2.out.pk_size|raw}}) copper is rated {{ex.2.out.ampacity_a|1}} A in conduit in {{ex.2.out.ambient_c|int}} °C air and sits on a {{ex.2.out.breaker_a|int}} A MCB, so it carries up to {{ex.2.out.watts|int}} W of lights at {{ex.2.out.volts|int}} V. Sockets, ACs and heaters need at least {{out.area_mm2|1}} mm² ({{out.pk_size|raw}})."
   },
   {
    "q": "What size wire for a five kW load at {{out.volts|int}} V?",
@@ -373,16 +371,16 @@
    "a": "Yes, through voltage drop. {{ex.1.in.watts|int}} W at {{ex.1.in.length_m|int}} m needs {{ex.1.out.area_mm2|1}} mm² to keep the drop at {{ex.1.out.drop_pct|1}}%, under the {{ex.1.out.limit_pct|int}}% limit, while the same load at {{in.length_m|int}} m fits on {{out.area_mm2|1}} mm²."
   },
   {
-   "q": "What cable for a three-phase motor?",
-   "a": "The current divides over three phases: a ten kW motor at {{ex.2.out.volts|int}} V draws {{ex.2.out.ib_a|1}} A per phase and takes a {{ex.2.out.breaker_a|int}} A MCB on {{ex.2.out.area_mm2|1}} mm² ({{ex.2.out.pk_size|raw}}) cable."
-  },
-  {
    "q": "Which wire between the battery and the inverter?",
    "a": "DC current is high because the voltage is low: {{ex.3.out.watts|int}} W from a {{ex.3.out.volts|int}} V battery is {{ex.3.out.ib_a|1}} A by the time the battery is low, needing {{ex.3.out.area_mm2|1}} mm² ({{ex.3.out.pk_size|raw}}) over a {{ex.3.in.length_m|int}} m run with a DC-rated breaker or fuse. Keep battery cables as short as possible."
   },
   {
    "q": "What do 3/29, 7/29 and 7/36 mean?",
    "a": "The number of copper strands and each strand's diameter in thousandths of an inch: 7/29 is seven strands of twenty-nine thousandths of an inch. The calculator converts each to its area in mm² and rates it as the largest IEC size that area reaches, so a cable is never rated above its real copper."
+  },
+  {
+   "q": "1 mm² (3/29) wire par kitne watt ka load chal sakta hai?",
+   "a": "Lighting circuit par 1 mm² ({{ex.2.out.pk_size|raw}}) wire {{ex.2.out.breaker_a|int}} A MCB ke saath {{ex.2.out.volts|int}} V par {{ex.2.out.watts|int}} W tak ki lights chala sakti hai; conduit mein {{ex.2.out.ambient_c|int}} °C garmi mein is ki rating {{ex.2.out.ampacity_a|1}} A hai. Sockets, AC aur heater ke liye kam az kam {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) lagayein."
   }
  ],
  "related": [
@@ -424,5 +422,6 @@
    "label": "Wattlyst methodology and default values",
    "url": "/methodology/"
   }
- ]
+ ],
+ "quick": "Pick the wire by current: {{out.watts|int}} W of sockets at {{out.volts|int}} V draws {{out.ib_a|1}} A and needs {{out.area_mm2|1}} mm² ({{out.pk_size|raw}}) on a {{out.breaker_a|int}} A MCB. A {{ex.2.out.area_mm2|1}} mm² ({{ex.2.out.pk_size|raw}}) lighting wire on a {{ex.2.out.breaker_a|int}} A MCB carries up to {{ex.2.out.watts|int}} W."
 }

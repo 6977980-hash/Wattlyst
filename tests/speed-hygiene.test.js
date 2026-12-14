@@ -17,7 +17,7 @@ test('WL-136 the result-table, diagram and forecast module is not on the start-u
   const tool = read('assets/js/wattlyst-tool.js');
   const start = tool.slice(tool.indexOf('await Promise.all('), tool.indexOf('\n', tool.indexOf('await Promise.all(')));
   assert.doesNotMatch(start, /wattlyst-extra/);
-  assert.match(tool, /x \|\|= import\(`\.\/wattlyst-extra\.js\$\{q\}`\)/, 'loaded once, on first use');
+  assert.match(tool, /x \|\|= import\(`\.\/wattlyst-extra\.js\$\{q\('x'\)\}`\)/, 'loaded once, on first use (its own ver, WL-288)');
   // The head does not preload it for result-table pages either (only the live forecast and the diagram need it early).
   assert.doesNotMatch(read('includes/class-wattlyst-head.php'), /rtable/);
   assert.ok(page('H1').content.tool.rtable, 'the homepage has a result table');
