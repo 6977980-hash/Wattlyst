@@ -345,10 +345,6 @@
    "a": "One that can supply the {{out.peak_w|int}} W starting surge, not just the {{out.running_w|int}} W running load. The generator size for well pump calculator applies the motor starting rule to your pump size and other loads and gives the next standard kVA."
   },
   {
-   "q": "Can I run a water motor on solar?",
-   "a": "Yes, best at midday. The array must carry {{out.running_w|int}} W and the inverter must handle the {{out.peak_w|int}} W start unless a solar pump drive with soft start is used. One hour of pumping a day is {{out.daily_kwh|2}} kWh, a small share of a home solar system's output."
-  },
-  {
    "q": "How many watts is a 1 hp motor?",
    "a": "One hp is {{d.w_per_hp|1}} W of shaft power. Because a small motor is about {{d.motor_eff|pct}} efficient, a 1 hp water motor draws about {{out.running_w|int}} W from the supply, with real motors from about {{appliance.running_w_range.0|int}} W to {{appliance.running_w_range.1|int}} W."
   },
@@ -359,6 +355,10 @@
   {
    "q": "Kya UPS par pani ki motor chal sakti hai?",
    "a": "Aam ghar ka UPS nahi chala sakta, kyun ke motor start hote waqt taqreeban {{out.peak_w|int}} W leti hai. Is se zyada surge rating wala hybrid ya sine-wave inverter, ya itna start utha sakne wala generator chahiye."
+  },
+  {
+   "q": "1 hp motor kitne watt ki hoti hai?",
+   "a": "1 hp {{d.w_per_hp|1}} W ki shaft power hai. Choti motor taqreeban {{d.motor_eff|pct}} efficient hoti hai, is liye 1 hp pani ki motor supply se taqreeban {{out.running_w|int}} W leti hai (asal motorein {{appliance.running_w_range.0|int}} W se {{appliance.running_w_range.1|int}} W tak), aur har start par ek lamhe ke liye taqreeban {{out.peak_w|int}} W."
   }
  ],
  "related": [
@@ -389,9 +389,9 @@
  "layout": {
   "order": [
    "s0",
+   "table",
    "s1",
    "how",
-   "table",
    "facts",
    "s2",
    "s3",

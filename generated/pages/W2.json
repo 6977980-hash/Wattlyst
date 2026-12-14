@@ -38,7 +38,7 @@
    "url": "/wiring/wire-size-calculator/"
   }
  ],
- "modified": "2026-12-13",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
@@ -85,12 +85,12 @@
   ],
   "faq": [
    {
-    "q": "Does this wire size calculator use Pakistani wire sizes?",
-    "a": "Yes. Every result shows the mm² size and the Pakistani name (3/29, 7/29, 7/36, 7/44 and up), using the copper current ratings of IEC 60364-5-52 for cable in conduit or clipped on a surface."
-   },
-   {
     "q": "What is the maximum load on 7/29 wire?",
     "a": "7/29 carries 19 A in conduit in 45 °C air. With the 1.25 planning margin a 2,000 W single-phase load (10.9 A) fits with a 16 A MCB; a 3,000 W load (16.3 A) does not and moves up to 7/36."
+   },
+   {
+    "q": "How much load can 1 mm² wire take in watts?",
+    "a": "On a lighting circuit 1 mm² (3/29) copper is rated 10.7 A in conduit in 45 °C air and sits on a 6 A MCB, so it carries up to 1,380 W of lights at 230 V. Sockets, ACs and heaters need at least 2.5 mm² (7/29)."
    },
    {
     "q": "What size wire for a five kW load at 230 V?",
@@ -105,16 +105,16 @@
     "a": "Yes, through voltage drop. 2,000 W at 60 m needs 4 mm² to keep the drop at 3.2%, under the 5% limit, while the same load at 20 m fits on 2.5 mm²."
    },
    {
-    "q": "What cable for a three-phase motor?",
-    "a": "The current divides over three phases: a ten kW motor at 400 V draws 17 A per phase and takes a 25 A MCB on 6 mm² (7/44) cable."
-   },
-   {
     "q": "Which wire between the battery and the inverter?",
     "a": "DC current is high because the voltage is low: 3,000 W from a 48 V battery is 79.4 A by the time the battery is low, needing 35 mm² (19/64) over a 3 m run with a DC-rated breaker or fuse. Keep battery cables as short as possible."
    },
    {
     "q": "What do 3/29, 7/29 and 7/36 mean?",
     "a": "The number of copper strands and each strand's diameter in thousandths of an inch: 7/29 is seven strands of twenty-nine thousandths of an inch. The calculator converts each to its area in mm² and rates it as the largest IEC size that area reaches, so a cable is never rated above its real copper."
+   },
+   {
+    "q": "1 mm² (3/29) wire par kitne watt ka load chal sakta hai?",
+    "a": "Lighting circuit par 1 mm² (3/29) wire 6 A MCB ke saath 230 V par 1,380 W tak ki lights chala sakti hai; conduit mein 45 °C garmi mein is ki rating 10.7 A hai. Sockets, AC aur heater ke liye kam az kam 2.5 mm² (7/29) lagayein."
    }
   ],
   "key_facts": [
@@ -377,8 +377,8 @@
     "text": "2,000 W draws 10.9 A and 2.5 mm² would carry it, but over 60 m the drop would pass the 5% limit, so the calculator moves to 4 mm² (7/36), which drops 7.3 V, or 3.2%. MCB 16 A."
    },
    {
-    "title": "Ten kW three-phase motor, 20 m",
-    "text": "10,000 W ÷ (root three × 400 V × 0.85) = 17 A per phase. Motor loads take the margin on the breaker: 21.2 A, so a 25 A MCB. Cable 6 mm² (7/44) rated 28 A per core; drop 0.6%."
+    "title": "1 mm² (3/29) lighting wire on a 6 A MCB",
+    "text": "A 6 A lighting circuit at 230 V carries up to 6 A × 230 V = 1,380 W. The calculator picks 1 mm² (3/29), rated 10.7 A in conduit in 45 °C air, so the breaker, not the wire, sets the load limit. Voltage drop over 20 m is 2.3%."
    },
    {
     "title": "48 V battery to inverter cable, 3,000 W, 3 m",
@@ -458,6 +458,7 @@
    ]
   },
   "answer": "A 2,000 W single-phase load over a 20 m run in conduit needs a 2.5 mm² copper cable (7/29 in Pakistani sizes), rated 19 A, on a 16 A MCB, with a 1.7% voltage drop. The cable must carry the design current of 10.9 A times a 1.25 safety margin and keep the drop under 5%.",
+  "quick": "Pick the wire by current: 2,000 W of sockets at 230 V draws 10.9 A and needs 2.5 mm² (7/29) on a 16 A MCB. A 1 mm² (3/29) lighting wire on a 6 A MCB carries up to 1,380 W.",
   "formula": {
    "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b; I_z = I_z,table × f_temp × f_group ≥ max(I_b × margin, I_n); ΔV% = k_v × L × I_b × ρ ÷ A ÷ V × 100",
    "lines": [
@@ -511,7 +512,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/wire-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -570,18 +571,18 @@
     "mainEntity": [
      {
       "@type": "Question",
-      "name": "Does this wire size calculator use Pakistani wire sizes?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes. Every result shows the mm² size and the Pakistani name (3/29, 7/29, 7/36, 7/44 and up), using the copper current ratings of IEC 60364-5-52 for cable in conduit or clipped on a surface."
-      }
-     },
-     {
-      "@type": "Question",
       "name": "What is the maximum load on 7/29 wire?",
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "7/29 carries 19 A in conduit in 45 °C air. With the 1.25 planning margin a 2,000 W single-phase load (10.9 A) fits with a 16 A MCB; a 3,000 W load (16.3 A) does not and moves up to 7/36."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much load can 1 mm² wire take in watts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "On a lighting circuit 1 mm² (3/29) copper is rated 10.7 A in conduit in 45 °C air and sits on a 6 A MCB, so it carries up to 1,380 W of lights at 230 V. Sockets, ACs and heaters need at least 2.5 mm² (7/29)."
       }
      },
      {
@@ -610,14 +611,6 @@
      },
      {
       "@type": "Question",
-      "name": "What cable for a three-phase motor?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "The current divides over three phases: a ten kW motor at 400 V draws 17 A per phase and takes a 25 A MCB on 6 mm² (7/44) cable."
-      }
-     },
-     {
-      "@type": "Question",
       "name": "Which wire between the battery and the inverter?",
       "acceptedAnswer": {
        "@type": "Answer",
@@ -630,6 +623,14 @@
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "The number of copper strands and each strand's diameter in thousandths of an inch: 7/29 is seven strands of twenty-nine thousandths of an inch. The calculator converts each to its area in mm² and rates it as the largest IEC size that area reaches, so a cable is never rated above its real copper."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "1 mm² (3/29) wire par kitne watt ka load chal sakta hai?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Lighting circuit par 1 mm² (3/29) wire 6 A MCB ke saath 230 V par 1,380 W tak ki lights chala sakti hai; conduit mein 45 °C garmi mein is ki rating 10.7 A hai. Sockets, AC aur heater ke liye kam az kam 2.5 mm² (7/29) lagayein."
       }
      }
     ]

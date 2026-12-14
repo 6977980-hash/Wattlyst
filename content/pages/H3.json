@@ -336,10 +336,6 @@
    "a": "One AC ceiling fan on {{appliance.typical_hours_per_day|int}} hours a day costs about {{out.monthly_rs|rs}} a month in energy charge at {{out.tariff|rs2}} per unit; a DC fan about {{ex.0.out.monthly_rs|rs}}. Four AC fans cost about {{ex.1.out.monthly_rs|rs}}. Your slab rate, fixed charges and tax change the final figure."
   },
   {
-   "q": "How long will a fan run on a UPS battery?",
-   "a": "It depends on the battery. A tubular battery gives about {{d.dod_lead_acid|pct}} of its rating as usable energy and a home UPS converts about {{d.inverter_eff_ups|pct}} of that to AC, so the backup equals the usable watt-hours divided by the fan's watts. A {{ex.0.out.running_w|int}} W DC fan runs more than twice as long as an {{out.running_w|int}} W AC fan. The battery backup time calculator gives the hours for your battery."
-  },
-  {
    "q": "How many watts does a pedestal fan use?",
    "a": "About {{a.pedestal-fan.running_w|int}} W for an AC pedestal fan and about {{a.pedestal-fan-dc.running_w|int}} W for a DC one; a bracket fan is about {{a.bracket-fan.running_w|int}} W and an exhaust fan about {{a.exhaust-fan.running_w|int}} W. Pick them in the calculator to see units and cost."
   },
@@ -350,6 +346,10 @@
   {
    "q": "Ek fan ka mahine ka bill kitna aata hai?",
    "a": "Roz {{appliance.typical_hours_per_day|int}} ghante chalne wala ek AC fan {{out.tariff|rs2}} fi unit par mahine mein taqreeban {{out.monthly_rs|rs}} ka energy charge banata hai, aur DC fan taqreeban {{ex.0.out.monthly_rs|rs}}. Aap ka slab, fixed charges aur tax asal bill badal dete hain."
+  },
+  {
+   "q": "Inverter fan kitne watt ka hota hai?",
+   "a": "DC inverter ceiling fan poori speed par taqreeban {{ex.0.out.running_w|int}} W leta hai, yani ek ghante mein {{ex.0.out.running_kw|3}} unit, jab ke aam AC fan {{out.running_w|int}} W leta hai. Roz {{appliance.typical_hours_per_day|int}} ghante chalne par inverter fan mahine mein taqreeban {{ex.0.out.monthly_units|1}} unit leta hai."
   }
  ],
  "related": [

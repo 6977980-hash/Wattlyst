@@ -345,8 +345,8 @@
    "a": "Per hour, yes: steam irons are rated higher, around {{ex.2.out.running_w|int}} W against about {{out.running_w|int}} W for a basic dry iron, so {{ex.2.out.running_kw|2}} kWh per hour against {{out.running_kw|2}}. Per shirt the gap is smaller because the hotter plate finishes faster and the thermostat rests the element more."
   },
   {
-   "q": "Does the thermostat reduce the iron's consumption?",
-   "a": "Yes. Once the plate reaches the set temperature the element switches off until the plate cools a little, so over an hour the iron draws less than its rated {{out.running_w|int}} W on average. The calculator uses the rated watts, which gives a safe upper estimate; a lower setting for synthetics rests the element longer."
+   "q": "Iron kitne watt ka hota hai?",
+   "a": "Aam dry iron taqreeban {{out.running_w|int}} W ka hota hai aur steam iron {{ex.1.out.running_w|int}} W se {{ex.4.out.running_w|int}} W tak; asal rating iron ke neeche ya plug par likhi hoti hai. {{out.running_w|int}} W ka iron element on hone par ek ghante mein {{out.running_kw|2}} unit leta hai aur {{out.volts|int}} V par {{out.amps|1}} A current leta hai."
   }
  ],
  "related": [
@@ -374,10 +374,10 @@
  ],
  "layout": {
   "order": [
-   "how",
    "s0",
-   "s1",
    "table",
+   "how",
+   "s1",
    "examples",
    "facts",
    "s2",
@@ -397,5 +397,6 @@
    "related": "Other appliance and backup tools",
    "sources": "Iron rating and tariff sources"
   }
- }
+ },
+ "quick": "An electric iron is rated {{appliance.running_w_range.0|int}} W to {{appliance.running_w_range.1|int}} W. A {{out.running_w|int}} W iron uses {{out.running_kw|2}} kWh (units) per hour with the element on and draws {{out.amps|1}} A at {{out.volts|int}} V."
 }

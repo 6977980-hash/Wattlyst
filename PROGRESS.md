@@ -1,6 +1,26 @@
 # Progress
 
-## Handoff for next phase (after audit 2026-12-13 fix Phase 4, trust and text, v0.9.10) — written by the "Fix Phase 4 trust and text" thread, 2026-12-14
+## Handoff for next phase (after audit 2026-12-13 fix Phase 6, GSC + Bing search fixes, v0.9.11) — written by the "Fix Phase 6 Google and Bing search" thread, 2026-12-14
+
+Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 6 did WL-290, WL-291 and WL-288. WL-289 (merge the generator pages C1 to C4) waits for the owner's choice on a card in the Phase 6 thread; it comes as its own PR. WL-293 (no sitewide template changes, fewest deploys) applied: only content on the named pages and the JS versioning changed. The Phase 1 to 4 handoffs below still hold.
+
+**What is where**
+- WL-290 (pages Google still shows): `quick` answers on H7, W1, W2, W3, B5; exact-match Roman Urdu FAQs on H7, H5, H3, W1, W2, W3, B5 and C5 (4.5 kVA + water motor); an English "1 mm² wire load" FAQ on W2 and "watts on a 6 A MCB" on W3. W2 example 3 and W3 example 3 are the 1 mm² / 6 A lighting circuit (input `amps`), W3 table row 2 is the 6 A socket circuit. H7 and H5 layouts put the table right after the first section. To keep the FAQ (4 to 8) and example (3 to 5) limits, one low-value FAQ was dropped on H3, H5, H7 and two on W2, W3; W2's three-phase motor example and A5's 380 V example were replaced.
+- WL-291 (Bing winners, additions only): `quick` on E6 and A9; A5 example 5 = 55 kW at 400 V. N2 and F14 unchanged (F14 month was done in Phase 1).
+- WL-288 (per-file JS versions): `tools/build.js` `distFiles()` stamps each import with the target file's own hash (`stampImports` in `tools/lib/strip.js` takes a function); manifest `assets.files` = ver per dist/ file, `assets.ver` = hash of all JS (fallback). PHP: `Wattlyst_Tools::script_url()` → `file_ver()`. Dynamic imports: the page config `v` (`m` calculator module, `l` list, `x` extra) in `Wattlyst_Render::tool()`, `data-wl-pv` on the lookup form and the embed copy buttons for wattlyst-page.js; `assets/js/wattlyst-tool.js` `q(k)`.
+- Tests: `tests/search-phase6.test.js`; `tests/deploy.test.js` (per-file versions) and `tests/speed-hygiene.test.js` (extra import call) updated for WL-288.
+
+**Do not touch / watch**
+- The page layouts of W1, W2, W3, B5 were NOT changed: `tests/page-layout.test.js` keeps exactly the 15 owner-approved layout pages; more layouts need the owner's yes (GSC audit part 2 batches).
+- A new dist/ file must be listed in `distFiles()`; an import of a file that is not shipped, or an import cycle, fails the build.
+- The W2/W3/C5 Roman Urdu FAQs type "1 mm²", "6 amp" (rendered from the example) and "4.5 kVA"; `tests/search-phase6.test.js` checks the engine still agrees.
+
+**Open to-dos**
+- WL-289 [OWNER]: generator pages C1 to C4 merge shape (recommended: two pages, C2 into C1 and C4 into C3, 301s one hop, keywords kept as secondaries).
+- WL-276 [OWNER]: DISCO pages, as in the Phase 4 handoff.
+- Owner: request indexing in GSC for the changed pages and the 20 "Discovered" pages (about 10 a day); GSC + Bing recheck about 10 Jan 2027.
+
+## Earlier handoff (after audit 2026-12-13 fix Phase 4, trust and text, v0.9.10) — written by the "Fix Phase 4 trust and text" thread, 2026-12-14
 
 Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 4 fixed WL-264, 265, 275, 277, 282, 283, 294, 295 and the filler-FAQ part of WL-276. Next: Phase 6 (GSC + Bing search fixes WL-288 to 291) per `audit/fix-phases-2026-12-13.md` in the project folder; Phase 5 suggestions were done in Phase 1. The Phase 1 to 3 handoffs below still hold.
 
@@ -1086,6 +1106,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-12-13 | Audit 2026-12-13 fix Phase 2 (owner yes, phases back to back): D5 panels refill the night battery (WL-255), W4 within-limit row + smallest cable within the limit + notice (WL-256), DC fuse ≥ 1.25 × current (WL-257), B4 accepts 48 V + 51.2 V / 25.6 V lithium (WL-258), D16 PWM panel check (WL-259), B4 parallel strings / high current notice (WL-260), W2/W3 method Auto (DC clipped, WL-261), heater/geyser MCB margin (WL-262), D7 usage bounds (WL-263), D5 inverter rounding (WL-278) and daylight hint (WL-279); D15 in its own module; plugin v0.9.8 | done: tests green, local WordPress checked, live checked | PR #67 merged 2026-12-13 |
 | 2026-12-13 | Audit 2026-12-13 fix Phase 3 (owner yes, phases back to back): list row errors under the row (WL-266), share link opens at the plan (WL-267), hybrid battery range (WL-268), UPS/combo replacements named (WL-269), idle draw in the planner and N7 (WL-270), bill before FPA and QTA label (WL-271), cards for the pick only (WL-272), Next step on the home (WL-273), Roman Urdu table/words (WL-280), hybrid inverter buy size + plain wording (WL-281), remove-button names + steps details (WL-284), home answer (WL-296), provisional hybrid notice (WL-297 text), H1 inverter rounding; D5/D6 in engine/solarac.js; plugin v0.9.9 | done: tests green, local WordPress checked, live checked | PR #69 merged 2026-12-13 |
 | 2026-12-14 | Audit 2026-12-13 fix Phase 4 (owner yes, phases back to back): methodology source text without ticket ids + build guard `INTERNAL_TEXT` (WL-264), light Urdu link on the dark home hero (WL-265), "Updated" byline wording on contact/editorial policy (WL-275), TESCO filler FAQ dropped (WL-276 part), lang="en" on English pages (WL-277), helpline 118 cited to the PID release, SMS 8118 claim dropped on F2/F4/F5/F6/ur-F2 (WL-282), privacy policy consent wording with no CMP + nested if blocks in trust pages (WL-283), F3/F8 same FPA (WL-294), F13 H1 without "Latest" (WL-295); plugin v0.9.10 | done: tests green, local WordPress checked | PR #71 |
+| 2026-12-14 | Audit 2026-12-13 fix Phase 6 (owner yes, phases back to back): quick answers + exact Roman Urdu FAQs for live GSC queries on H7, H5, H3, W1, W2, W3, B5, C5 (WL-290), Bing winners E6/A9 quick + A5 55 kW 400 V (WL-291), per-file JS ?ver= (WL-288); WL-289 waits for the owner; plugin v0.9.11 | done: tests green, local WordPress checked | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.

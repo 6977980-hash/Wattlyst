@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { createHash } from 'node:crypto';
 import { root } from './load-data.js';
 import { build } from '../tools/build.js';
@@ -25,26 +25,34 @@ test('stampImports versions static relative imports only', () => {
   assert.deepEqual(staticImports(stampImports(src, 'abc')), [], 'already stamped paths are not stamped twice');
 });
 
-test('every relative import in dist/ carries the manifest asset version (WL-56)', () => {
-  const { ver } = manifest.assets;
+test('every relative import in dist/ carries the version of the file it imports (WL-56, per file since WL-288)', () => {
+  const { ver, files: vers } = manifest.assets;
   assert.match(ver, /^[0-9a-f]{10}$/);
   let seen = 0;
   for (const [p, code] of dist) {
     assert.deepEqual(staticImports(code), [], `${p} has an unversioned import`);
-    for (const m of code.matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    for (const m of code.matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"?]+\.js)\?ver=([0-9a-f]{10})['"]/g)) {
       seen += 1;
-      assert.ok(m[1].endsWith(`.js?ver=${ver}`), `${p}: ${m[1]}`);
+      const target = posix.normalize(posix.join(posix.dirname(p), m[1]));
+      assert.equal(m[2], vers[target], `${p}: ${m[1]} must carry ${target}'s own ver`);
     }
   }
   assert.ok(seen > 10, 'imports found');
-  // The dynamic calculator import reuses the ver of the tool script's own URL.
-  assert.match(files['dist/assets/js/wattlyst-tool.js'], /searchParams\.get\('ver'\)/);
+  // The dynamic imports take each module's own ver from the page config, the tool script's own ver as the fallback.
+  const tool = files['dist/assets/js/wattlyst-tool.js'];
+  assert.match(tool, /searchParams\.get\('ver'\)/);
+  assert.match(tool, /cfg\.v\?\.\[k\]/);
+  assert.match(tool, /data-wl-pv/);
 });
 
-test('asset version is the hash of the shipped JavaScript, so any JS change gives a new URL', () => {
+test('each file\'s version is the hash of its own stamped code; assets.ver hashes all shipped JS', () => {
+  const { files: vers } = manifest.assets;
+  assert.deepEqual(Object.keys(vers).sort(), dist.map(([p]) => p).sort(), 'one version per shipped file');
+  for (const [p, code] of dist) assert.equal(vers[p], createHash('sha256').update(`${p}\n${code}\n`).digest('hex').slice(0, 10), p);
   const hash = createHash('sha256');
-  for (const [p, code] of dist) hash.update(`${p}\n${code.replaceAll(`?ver=${manifest.assets.ver}`, '')}\n`);
+  for (const [p, code] of dist) hash.update(`${p}\n${code.replace(/\?ver=[0-9a-f]{10}/g, '')}\n`);
   assert.equal(hash.digest('hex').slice(0, 10), manifest.assets.ver);
+  assert.ok(new Set(Object.values(vers)).size > 20, 'files do not share one version');
 });
 
 test('assets.deps lists each engine module\'s whole import chain (for modulepreload)', () => {
@@ -71,7 +79,7 @@ test('PHP prints every script and modulepreload through script_url (one URL per 
   const head = php('class-wattlyst-head.php');
   assert.match(head, /modulepreload[\s\S]*script_url/);
   assert.match(head, /module_deps\(/, 'preload includes the nested engine imports');
-  assert.match(php('class-wattlyst-tools.php'), /\['assets'\]\['ver'\]/);
+  assert.match(php('class-wattlyst-tools.php'), /\['files'\]\[ ltrim\( \$rel, '\/' \) \][\s\S]*\['ver'\]/);
 });
 
 test('WordPress emoji script and styles are removed (WL-57)', () => {

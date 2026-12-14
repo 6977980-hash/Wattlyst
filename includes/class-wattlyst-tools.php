@@ -100,13 +100,19 @@ final class Wattlyst_Tools {
 	}
 
 	/**
-	 * URL of a shipped script with the build's asset version (manifest assets.ver, a hash of all dist/ JS).
-	 * The same ver is stamped on every relative import inside dist/, so the script tag, each modulepreload
-	 * and each import name one URL per module (fetched once) and a deploy never mixes old and new modules.
+	 * URL of a shipped script with its own version (manifest assets.files: hash of the file with its imports stamped,
+	 * audit 2026-12-13 WL-288). The same ver is stamped on every relative import of that file inside dist/, so the
+	 * script tag, each modulepreload and each import name one URL per module (fetched once), a deploy never mixes old
+	 * and new modules, and a module that did not change keeps its URL.
 	 */
 	public function script_url( string $rel ): string {
-		$ver = (string) ( $this->manifest()['assets']['ver'] ?? WATTLYST_TOOLS_VERSION );
-		return add_query_arg( 'ver', $ver, self::asset( $rel ) );
+		return add_query_arg( 'ver', $this->file_ver( $rel ), self::asset( $rel ) );
+	}
+
+	/** Version of one dist/ file (assets.files), else the hash of all shipped JS (assets.ver). */
+	public function file_ver( string $rel ): string {
+		$a = $this->manifest()['assets'] ?? array();
+		return (string) ( $a['files'][ ltrim( $rel, '/' ) ] ?? $a['ver'] ?? WATTLYST_TOOLS_VERSION );
 	}
 
 	/** Nested engine modules a dist/engine file imports (manifest assets.deps), for modulepreload. */

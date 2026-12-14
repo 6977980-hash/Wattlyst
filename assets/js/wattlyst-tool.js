@@ -9,13 +9,14 @@ async function init(form) {
   const cfgEl = form.querySelector('.wl-config');
   if (!cfgEl) return;
   const cfg = JSON.parse(cfgEl.textContent);
-  const q = ver ? `?ver=${ver}` : '';
+  // Each module has its own ?ver= (WL-288), from the page config; the tool script's own ver if the page has none.
+  const q = (k) => `?ver=${cfg.v?.[k] || ver}`;
   const hasList = cfg.fields.some((f) => f.type === 'loads');
   // The appliance list, the N6 live forecast, the N11 diagram and the result tables live in their own modules, loaded
   // only where used; the forecast/diagram/table module only when first needed, so it is off the start-up path (WL-136).
-  const [mod, list] = await Promise.all([import(`../../engine/${cfg.module}${q}`), hasList && import(`./wattlyst-loads.js${q}`)]);
+  const [mod, list] = await Promise.all([import(`../../engine/${cfg.module}${q('m')}`), hasList && import(`./wattlyst-loads.js${q('l')}`)]);
   let x;
-  const extra = () => (x ||= import(`./wattlyst-extra.js${q}`));
+  const extra = () => (x ||= import(`./wattlyst-extra.js${q('x')}`));
   const calc = mod[cfg.calc];
   if (typeof calc !== 'function') return;
   const errorEl = form.querySelector('.wl-error');
@@ -250,4 +251,4 @@ if (document.body.hasAttribute('data-wl-embed') && window.parent !== window && '
 }
 
 // Lookup filter and embed code boxes live in their own small module, so tool pages do not download them.
-if (document.querySelector('[data-wl-lookup], [data-wl-copy]')) import(`./wattlyst-page.js${ver ? `?ver=${ver}` : ''}`);
+if (document.querySelector('[data-wl-lookup], [data-wl-copy]')) import(`./wattlyst-page.js?ver=${document.querySelector('[data-wl-pv]').dataset.wlPv}`);

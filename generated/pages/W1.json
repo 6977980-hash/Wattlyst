@@ -36,7 +36,7 @@
    "url": "/wiring/wire-size-for-1-5-ton-ac/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
@@ -116,6 +116,10 @@
    {
     "q": "Do I need a separate breaker for each AC?",
     "a": "Yes. Each AC gets its own cable from the distribution board and its own type C MCB, so a fault on one AC does not cut the others and the cable is protected by a breaker sized for it."
+   },
+   {
+    "q": "1.5 ton AC ke liye kitna mm wire chahiye?",
+    "a": "1.5 ton AC, inverter ho ya non-inverter, ke liye 2.5 mm² (7/29) copper wire aur apna alag 16 A MCB, 15 m tak conduit mein. 2 ton non-inverter AC ko 4 mm² (7/36) chahiye. Run lamba ho to upar calculator mein length daal kar voltage drop check karein."
    }
   ],
   "key_facts": [
@@ -469,6 +473,7 @@
    ]
   },
   "answer": "A 1.5 ton inverter AC needs a 2.5 mm² copper cable (7/29 in Pakistani sizes) on its own 16 A MCB (type C for compressors) for a 15 m run in conduit. It is sized at the AC's maximum input of 1,900 W: 9.2 A design current with a 1.25 × margin, and the voltage drop is only 1.1%.",
+  "quick": "A 1.5 ton AC, inverter or non-inverter, needs 2.5 mm² (7/29) copper wire on its own 16 A MCB for a 15 m run in conduit. A 2 ton non-inverter AC needs 4 mm² (7/36) and a 20 A MCB.",
   "formula": {
    "text": "I_b = P ÷ (V × PF); I_n ≥ I_b × margin; I_z ≥ max(I_b × margin, I_n); ΔV% = 2 × L × I_b × ρ ÷ A ÷ V × 100",
    "lines": [
@@ -520,7 +525,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/wiring/wire-size-for-1-5-ton-ac/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -631,6 +636,14 @@
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "Yes. Each AC gets its own cable from the distribution board and its own type C MCB, so a fault on one AC does not cut the others and the cable is protected by a breaker sized for it."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "1.5 ton AC ke liye kitna mm wire chahiye?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "1.5 ton AC, inverter ho ya non-inverter, ke liye 2.5 mm² (7/29) copper wire aur apna alag 16 A MCB, 15 m tak conduit mein. 2 ton non-inverter AC ko 4 mm² (7/36) chahiye. Run lamba ho to upar calculator mein length daal kar voltage drop check karein."
       }
      }
     ]
