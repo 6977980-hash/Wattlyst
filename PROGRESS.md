@@ -1,5 +1,24 @@
 # Progress
 
+## Handoff for next phase (after audit 2026-12-13 fix Phase 4, trust and text, v0.9.10) — written by the "Fix Phase 4 trust and text" thread, 2026-12-14
+
+Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 4 fixed WL-264, 265, 275, 277, 282, 283, 294, 295 and the filler-FAQ part of WL-276. Next: Phase 6 (GSC + Bing search fixes WL-288 to 291) per `audit/fix-phases-2026-12-13.md` in the project folder; Phase 5 suggestions were done in Phase 1. The Phase 1 to 3 handoffs below still hold.
+
+**What is where**
+- Build guard (WL-264): `tools/build.js` `INTERNAL_TEXT` (exported) fails the build when a page's output holds a ticket id or an audit date label; ticket history goes in a data note that is not printed (e.g. data/appliances.json `_meta.source_note`). `dataSources()` strips a trailing full stop from a source line.
+- Trust page conditionals: `renderTrust` now resolves nested `<!--if:-->`/`<!--ifnot:-->` blocks innermost first and fails on an unmatched one. Privacy policy analytics sentence depends on `consent.cmp` (data/site.json).
+- `Wattlyst_Head::lang` (includes/class-wattlyst-head.php): English front-end pages lang="en", Urdu lang="ur" dir="rtl", admin untouched.
+- Home hero Urdu link colour: `assets/css/wattlyst-home.css` `.wl-page .wl-hero-home .wl-lang-link a` (+ print rule).
+- DISCO pages: helpline 118 source = Government of Pakistan PID press release (F2, F4, F5, F6 sources); `content/ur/pages/F2.json` FAQ matches.
+- Tests: `tests/trust-text-phase4.test.js`.
+
+**Do not touch / watch**
+- Page text must never contain `WL-<n>` or `Audit 20xx-xx`; the build fails on it (watch data notes that ship to the browser).
+
+**Open to-dos**
+- WL-276 [OWNER]: DISCO pages (F2 to F11) share much text; the owner decides between unique local content per DISCO and a 301 merge into F1 (K-Electric F12 stays). Only the TESCO "supermarket" FAQ was removed.
+- WL-297 data part (component prices) and installer suggestions S1-S6 stay open as in the Phase 3 handoff.
+
 ## Handoff for next phase (after audit 2026-12-13 fix Phase 3, homepage planner polish, v0.9.9) — written by the "Fix Phase 3 homepage planner" thread, 2026-12-13
 
 Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 3 fixed WL-266 to WL-273, WL-280, WL-281, WL-284, WL-296, the WL-297 text part and the H1 how rounding left by Phase 2. Next: Phase 4 (trust, text, small a11y) per `audit/fix-phases-2026-12-13.md` in the project folder. The Phase 1 and Phase 2 handoffs below still hold. Formulas live only in `specs/formulas.md` (section B "Battery-side draw", N7, "Home Power Planner", "Home Power Decision Engine" incl. the new "Result text and cards" bullet).
@@ -1066,6 +1085,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-12-13 | Audit 2026-12-13 fix Phase 1 (owner yes): bill data to December 2026 from NEPRA PDFs (Aug/Sep FCA, FFCA Rs 2.86 Dec-Feb on this month's units, QTA Dec-Feb Rs 1.1948, 1st quarter QTA verified), QTA default = current quarter on every bill page, F14 FFCA text + per-category FC/GST (F1 = F14), one sanctioned kW on bill pages and Bill Index, maintenance --strict in CI, F1 FAQ wording, newest month in F14/Bill Index H2s; suggestions 3 (slab line under the total), 4 (D10 net metering), 5 (protected above 200 units = unprotected bill + notice), 15 (dataset status lines), 20 (ToU note); OGRA fuel prices 12 Dec; solar panel and system prices refreshed (Toolsfluent and SheikhX dropped), tracker history; plugin v0.9.7 | done: tests green | PR #65 merged 2026-12-13 |
 | 2026-12-13 | Audit 2026-12-13 fix Phase 2 (owner yes, phases back to back): D5 panels refill the night battery (WL-255), W4 within-limit row + smallest cable within the limit + notice (WL-256), DC fuse ≥ 1.25 × current (WL-257), B4 accepts 48 V + 51.2 V / 25.6 V lithium (WL-258), D16 PWM panel check (WL-259), B4 parallel strings / high current notice (WL-260), W2/W3 method Auto (DC clipped, WL-261), heater/geyser MCB margin (WL-262), D7 usage bounds (WL-263), D5 inverter rounding (WL-278) and daylight hint (WL-279); D15 in its own module; plugin v0.9.8 | done: tests green, local WordPress checked, live checked | PR #67 merged 2026-12-13 |
 | 2026-12-13 | Audit 2026-12-13 fix Phase 3 (owner yes, phases back to back): list row errors under the row (WL-266), share link opens at the plan (WL-267), hybrid battery range (WL-268), UPS/combo replacements named (WL-269), idle draw in the planner and N7 (WL-270), bill before FPA and QTA label (WL-271), cards for the pick only (WL-272), Next step on the home (WL-273), Roman Urdu table/words (WL-280), hybrid inverter buy size + plain wording (WL-281), remove-button names + steps details (WL-284), home answer (WL-296), provisional hybrid notice (WL-297 text), H1 inverter rounding; D5/D6 in engine/solarac.js; plugin v0.9.9 | done: tests green, local WordPress checked, live checked | PR #69 merged 2026-12-13 |
+| 2026-12-14 | Audit 2026-12-13 fix Phase 4 (owner yes, phases back to back): methodology source text without ticket ids + build guard `INTERNAL_TEXT` (WL-264), light Urdu link on the dark home hero (WL-265), "Updated" byline wording on contact/editorial policy (WL-275), TESCO filler FAQ dropped (WL-276 part), lang="en" on English pages (WL-277), helpline 118 cited to the PID release, SMS 8118 claim dropped on F2/F4/F5/F6/ur-F2 (WL-282), privacy policy consent wording with no CMP + nested if blocks in trust pages (WL-283), F3/F8 same FPA (WL-294), F13 H1 without "Latest" (WL-295); plugin v0.9.10 | done: tests green, local WordPress checked | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.
