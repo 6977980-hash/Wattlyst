@@ -61,6 +61,14 @@ final class Wattlyst_Site {
 	/** Runs before redirect_canonical (priority 10), so ?author=N never turns into /author/<login>/. */
 	public function gate(): void {
 		global $wp_query;
+		// A merged page's old URL: one 301 to the page that took it over (specs/redirects.csv, audit 2026-12-13 WL-289).
+		$old = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$to  = Wattlyst_Tools::instance()->manifest()['redirects'][ trailingslashit( strtolower( $old ) ) ] ?? null;
+		if ( is_string( $to ) && '' !== $old ) {
+			$query = wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_QUERY ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			wp_safe_redirect( Wattlyst_Tools::link( $to ) . ( $query ? '?' . $query : '' ), 301 );
+			exit;
+		}
 		if ( is_feed() || is_author() || ( is_archive() && ! $wp_query->have_posts() ) ) {
 			self::not_found();
 			return;

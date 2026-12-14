@@ -115,6 +115,13 @@
    ]
   },
   {
+   "h2": "Generator wattage calculator: how many watts do I need?",
+   "p": [
+    "Add the running watts of every appliance you will switch on together, then check which one jumps the most when it starts. For the list above the generator must cover {{out.running_w|int}} W of running load plus that jump, {{out.peak_w|int}} W in all. The calculator also checks the running load × {{out.margin|2}} and keeps the larger: {{out.sized_w|int}} W.",
+    "Generators are sold by kVA, and {{out.sized_w|int}} W works out to {{out.recommended_kva|up2}} kVA at the usual power factor, so the smallest standard size that covers it is {{out.standard_kva|1}} kVA. If your generator's nameplate gives watts instead, compare it with the {{out.sized_w|int}} W directly."
+   ]
+  },
+  {
    "h2": "Generator size for refrigerator and AC",
    "p": [
     "A fridge and an AC are the two loads that decide most home generator sizes. An inverter fridge and an inverter AC start softly, so a home with both plus fans and lights needs {{ex.1.out.standard_kva|1}} kVA. Swap them for a non-inverter fridge and a 1.5 ton non-inverter AC and the AC compressor's start pushes the peak to {{ex.3.out.peak_w|int}} W, which needs {{ex.3.out.standard_kva|1}} kVA.",
@@ -140,6 +147,13 @@
    "p": [
     "Sizing a generator for the whole house at once, geyser, iron, microwave, every AC and the pump together, gives a set far bigger than most homes need for a few hours a day. Heaters and irons draw a lot while they are on but are easy to time, and only one motor needs to start at a time if you switch them on one after another.",
     "A practical home list is what must stay on (fridge, fans, lights, router, one AC) plus the one motor you cannot schedule. Enter that list, then use the [[C3|starting watts calculator]] if you are unsure which motor sets the peak."
+   ]
+  },
+  {
+   "h2": "Where to find the real watts of your appliances",
+   "p": [
+    "The rating plate on the back or bottom of each appliance gives watts, or volts and amps (watts = volts × amps). That figure is usually the maximum, so it is a safe number for generator sizing. Starting watts are rarely printed; for fridges, freezers, pumps and non-inverter ACs our list uses a multiple of the running watts from the appliance data.",
+    "If you change the running watts of a listed appliance, its starting watts scale with it. For anything not in the list, choose a custom load, type its watts and, if it has a motor or compressor, its starting watts too."
    ]
   }
  ],
@@ -478,10 +492,17 @@
   {
    "q": "Petrol or diesel generator for home?",
    "a": "Petrol sets are cheaper to buy and fine for a few hours a day at the smaller sizes. Diesel sets cost more but use less fuel per unit, which matters for long cuts and larger sizes. The fuel consumption calculator gives the cost per hour for each fuel at your load."
+  },
+  {
+   "q": "How many watts does a generator need to run a fridge?",
+   "a": "A non-inverter fridge runs at about {{a.refrigerator-non-inverter.running_w|int}} W but needs about {{a.refrigerator-non-inverter.starting_w|int}} W at start, so plan on that peak plus whatever else is running. An inverter fridge runs at about {{a.refrigerator-inverter.running_w|int}} W and starts at about {{a.refrigerator-inverter.starting_w|int}} W."
+  },
+  {
+   "q": "Do I add running watts or starting watts?",
+   "a": "Both, but in a particular way: add the running watts of everything, then add the start jump of only the single appliance with the biggest jump. Adding every starting figure overstates the need, because two motors almost never start in the same second."
   }
  ],
  "related": [
-  "C2",
   "C3",
   "C6",
   "C7",

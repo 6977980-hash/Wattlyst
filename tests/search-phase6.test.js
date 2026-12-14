@@ -67,3 +67,36 @@ test('WL-288: the page config and the lookup carry each dynamic module\'s own ve
   assert.match(r, /data-wl-pv="[^\n]*data-wl-copy=/);
   assert.match(php('class-wattlyst-tools.php'), /return add_query_arg\( 'ver', \$this->file_ver\( \$rel \)/);
 });
+
+test('WL-289: C2 is merged into C1 and C4 into C3, every keyword kept, old URLs 301 in one hop', () => {
+  const m = JSON.parse(files['generated/manifest.json']);
+  assert.deepEqual(m.redirects, {
+    '/generator/generator-wattage-calculator/': '/generator/generator-size-calculator/',
+    '/generator/running-vs-starting-watts/': '/generator/generator-starting-watts-calculator/',
+  });
+  const urls = new Set(m.pages.map((p) => p.url));
+  for (const [from, to] of Object.entries(m.redirects)) {
+    assert.ok(!urls.has(from), `${from} is no page (so it is in the sitemap at most once, as its target)`);
+    assert.ok(m.pages.find((p) => p.url === to)?.live, `${to} live`);
+    assert.ok(!m.redirects[to], `${to} does not redirect again`);
+  }
+  assert.ok(!m.pages.some((p) => ['C2', 'C4'].includes(p.id)));
+  const kw = readFileSync(join(root, 'specs/keyword-map.csv'), 'utf8');
+  const row = (id) => kw.split('\n').find((l) => l.startsWith(`${id},`));
+  for (const k of ['generator watts calculator for appliances', 'appliance wattage chart for generator', 'what can a 2000 watt generator run']) assert.ok(row('C1').includes(k), `C1 keeps "${k}"`);
+  for (const k of ['running watts vs starting watts calculator', 'rated watts vs surge watts', 'continuous vs peak watts']) assert.ok(row('C3').includes(k), `C3 keeps "${k}"`);
+  // No page links the old ids; the hub routes to C1 and C3.
+  for (const [p, body] of Object.entries(files)) if (p.startsWith('generated/pages/')) assert.doesNotMatch(body, /"(C2|C4)"/, p);
+  assert.ok(page('C1').sections.some((s) => /how many watts do I need/.test(s.h2)));
+  assert.ok(page('C3').sections[0].h2.startsWith('Running watts vs starting watts'));
+});
+
+test('WL-289: the gate sends the 301 first, the sync drafts managed pages that are no longer live', () => {
+  const site = php('class-wattlyst-site.php');
+  const gate = site.slice(site.indexOf('public function gate()'));
+  assert.ok(gate.indexOf("manifest()['redirects']") < gate.indexOf('is_feed()'), 'redirect before the 404 checks');
+  assert.match(gate, /wp_safe_redirect\( Wattlyst_Tools::link\( \$to \)[^;]*, 301 \)/);
+  const pages = php('class-wattlyst-pages.php');
+  assert.match(pages, /\$this->unpublish_gone\(\);/);
+  assert.match(pages, /'' !== \$id && empty\( \$live\[ \$id \] \)[\s\S]{0,80}'post_status' => 'draft'/);
+});
