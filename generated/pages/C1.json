@@ -13,7 +13,6 @@
  "published": "2026-10-14",
  "author": "ali-ahmad",
  "related": [
-  "C2",
   "C3",
   "C6",
   "C7",
@@ -38,7 +37,7 @@
    "url": "/generator/generator-size-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
@@ -47,6 +46,13 @@
     "p": [
      "List what you actually want running during a power cut, not everything you own. For the example home, fans, lights, an inverter fridge, a TV, one inverter AC and the water motor, the answer is 6.5 kVA. The running load is only 3,017 W; the size is set by the 4,881 W moment when the water motor starts while everything else is on.",
      "That is why the cheapest way to a smaller generator is often a habit, not a purchase: fill the tank with the pump before switching the AC on, or run the pump when the AC is off. With the pump left out the same home needs 3.5 kVA."
+    ]
+   },
+   {
+    "h2": "Generator wattage calculator: how many watts do I need?",
+    "p": [
+     "Add the running watts of every appliance you will switch on together, then check which one jumps the most when it starts. For the list above the generator must cover 3,017 W of running load plus that jump, 4,881 W in all. The calculator also checks the running load × 1.25 and keeps the larger: 4,881 W.",
+     "Generators are sold by kVA, and 4,881 W works out to 6.11 kVA at the usual power factor, so the smallest standard size that covers it is 6.5 kVA. If your generator's nameplate gives watts instead, compare it with the 4,881 W directly."
     ]
    },
    {
@@ -116,6 +122,13 @@
       }
      ]
     ]
+   },
+   {
+    "h2": "Where to find the real watts of your appliances",
+    "p": [
+     "The rating plate on the back or bottom of each appliance gives watts, or volts and amps (watts = volts × amps). That figure is usually the maximum, so it is a safe number for generator sizing. Starting watts are rarely printed; for fridges, freezers, pumps and non-inverter ACs our list uses a multiple of the running watts from the appliance data.",
+     "If you change the running watts of a listed appliance, its starting watts scale with it. For anything not in the list, choose a custom load, type its watts and, if it has a motor or compressor, its starting watts too."
+    ]
    }
   ],
   "faq": [
@@ -142,6 +155,14 @@
    {
     "q": "Petrol or diesel generator for home?",
     "a": "Petrol sets are cheaper to buy and fine for a few hours a day at the smaller sizes. Diesel sets cost more but use less fuel per unit, which matters for long cuts and larger sizes. The fuel consumption calculator gives the cost per hour for each fuel at your load."
+   },
+   {
+    "q": "How many watts does a generator need to run a fridge?",
+    "a": "A non-inverter fridge runs at about 200 W but needs about 1,200 W at start, so plan on that peak plus whatever else is running. An inverter fridge runs at about 120 W and starts at about 200 W."
+   },
+   {
+    "q": "Do I add running watts or starting watts?",
+    "a": "Both, but in a particular way: add the running watts of everything, then add the start jump of only the single appliance with the biggest jump. Adding every starting figure overstates the need, because two motors almost never start in the same second."
    }
   ],
   "key_facts": [
@@ -1473,7 +1494,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/generator/generator-size-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -1576,6 +1597,22 @@
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "Petrol sets are cheaper to buy and fine for a few hours a day at the smaller sizes. Diesel sets cost more but use less fuel per unit, which matters for long cuts and larger sizes. The fuel consumption calculator gives the cost per hour for each fuel at your load."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How many watts does a generator need to run a fridge?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "A non-inverter fridge runs at about 200 W but needs about 1,200 W at start, so plan on that peak plus whatever else is running. An inverter fridge runs at about 120 W and starts at about 200 W."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I add running watts or starting watts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Both, but in a particular way: add the running watts of everything, then add the start jump of only the single appliance with the biggest jump. Adding every starting figure overstates the need, because two motors almost never start in the same second."
       }
      }
     ]

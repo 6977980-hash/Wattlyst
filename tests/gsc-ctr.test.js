@@ -81,7 +81,8 @@ test('#10: the converters, load and wiring hubs are task directories with broad 
 });
 
 test('#11: the weakly linked pages get in-text links from stronger pages', () => {
-  const targets = ['A2', 'A5', 'A7', 'C2', 'C3', 'C4', 'C8', 'D3', 'D9', 'H6', 'N2', 'N6', 'N8', 'N10', 'N11', 'N12', 'N14', 'N17', 'P-T', 'P-X'];
+  // C2 and C4 were merged into C1 and C3 (audit 2026-12-13 WL-289, owner choice) and now 301 there.
+  const targets = ['A2', 'A5', 'A7', 'C3', 'C8', 'D3', 'D9', 'H6', 'N2', 'N6', 'N8', 'N10', 'N11', 'N12', 'N14', 'N17', 'P-T', 'P-X'];
   const inText = new Map();
   for (const p of pages.filter((x) => x.live && !x.lang)) {
     const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.t && o.u) (inText.get(o.u) || inText.set(o.u, new Set()).get(o.u)).add(p.id); Object.values(o).forEach(walk); } };

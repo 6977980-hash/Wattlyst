@@ -3,9 +3,9 @@
  "type": "tool",
  "silo": "C",
  "url": "/generator/generator-starting-watts-calculator/",
- "h1": "Generator Starting Watts Calculator",
- "title": "Generator Starting Watts Calculator (Motor Surge) | Wattlyst",
- "meta": "Work out the peak starting watts your generator must handle for ACs, fridges and pumps, and why only the biggest motor's surge counts.",
+ "h1": "Generator Starting Watts Calculator: Running vs Starting Watts",
+ "title": "Generator Starting vs Running Watts Calculator | Wattlyst",
+ "meta": "Find the starting watts your generator must handle for ACs, fridges and pumps, how they differ from running watts, and why only the biggest surge counts.",
  "primary_keyword": "generator starting watts calculator",
  "wave": 3,
  "status": "publish",
@@ -13,11 +13,10 @@
  "published": "2026-10-14",
  "author": "ali-ahmad",
  "related": [
-  "C4",
   "C5",
   "C6",
   "H5",
-  "C2"
+  "C1"
  ],
  "next": "C1",
  "parent": "P-C",
@@ -32,14 +31,21 @@
    "url": "/generator/"
   },
   {
-   "name": "Generator Starting Watts Calculator",
+   "name": "Generator Starting Watts Calculator: Running vs Starting Watts",
    "url": "/generator/generator-starting-watts-calculator/"
   }
  ],
- "modified": "2026-10-21",
+ "modified": "2026-12-14",
  "content": {
   "intro": "",
   "sections": [
+   {
+    "h2": "Running watts vs starting watts: what is the difference?",
+    "p": [
+     "Running watts are the power an appliance uses once it is working, the number that sets your electricity units and how long a battery lasts. Starting watts are a brief spike above that, only for appliances with a motor or compressor, and they matter for one thing: whether your generator, UPS or inverter can get the appliance going.",
+     "A non-inverter fridge runs at about 200 W but starts at about 1,200 W; an iron has no motor, so its running and starting watts are the same, 1,000 W. The generator has to be built around the starting number even though the appliance spends almost all its time on the running one."
+    ]
+   },
    {
     "h2": "Why only the largest starting surge counts",
     "p": [
@@ -74,6 +80,13 @@
      "Many generators print two numbers: a rated (running) output and a higher peak or maximum output that lasts only seconds. This calculator sizes so that the rated kVA covers the starting peak, which leaves the generator's own peak reserve as extra head-room for a motor that starts harder than our planning figure.",
      "If you size on the generator's peak figure instead, a pump or AC that starts while the set is already loaded can push it past its limit, and the voltage dip can trip the AC's protection or burn a motor that keeps trying to start."
     ]
+   },
+   {
+    "h2": "Rated watts vs surge watts on a label",
+    "p": [
+     "On an appliance nameplate, the rated watts are its running watts at full output, often a little above its average draw. Surge watts are almost never printed; a motor or compressor nameplate may give locked-rotor amps (LRA) instead, and LRA × the supply voltage gives the starting volt-amperes (VA), not watts, because a motor starts at a low power factor. A generator must supply that apparent power: to enter it in the Starting watts column of a custom row, multiply it by the generator power factor, 0.8, so the kVA the calculator prints covers it.",
+     "On a generator or inverter the same words describe the supply: rated or continuous watts can be given for hours, surge or peak watts for seconds. For a generator, check your appliance's running watts × 1.25 and its starting watts against the continuous figure, as this calculator does; the starting watts calculator explains why the surge figure is best kept as reserve. For an inverter, the continuous rating must cover the running watts × 1.25 and its surge rating the starting watts."
+    ]
    }
   ],
   "faq": [
@@ -100,6 +113,14 @@
    {
     "q": "Is there a starting watts chart?",
     "a": "Yes, the table above lists eight motors and compressors with their running watts, starting watts and the generator each needs alone, from a deep freezer (1,200 W at start) to a 2 ton non-inverter AC (7,200 W)."
+   },
+   {
+    "q": "Are rated watts the same as running watts?",
+    "a": "Yes. Rated, running and continuous watts all mean the steady power. Surge, peak and starting watts all mean the short burst at start."
+   },
+   {
+    "q": "What is the difference between continuous and peak watts?",
+    "a": "Continuous (running or rated) watts can be drawn for hours; peak (starting or surge) watts only for seconds. A non-inverter fridge is continuous at about 200 W and peaks at about 1,200 W each time its compressor starts. Starting watts barely change your bill: they only change the size of generator you buy."
    }
   ],
   "key_facts": [
@@ -1312,6 +1333,10 @@
    {
     "title": "The same house with a 1.5 ton inverter AC",
     "text": "Running 3,022 W. The inverter AC has almost no jump, so the pump's start is now the largest: peak 4,886 W, 6.11 kVA, so 6.5 kVA instead of 10 kVA."
+   },
+   {
+    "title": "Electric iron: running and starting watts are equal",
+    "text": "Running 1,000 W, starting 1,000 W. With no start surge the running watts × 1.25 = 1,250 W decide the generator: 1.57 kVA, so the smallest common size, 2.5 kVA."
    }
   ],
   "table": {
@@ -1418,7 +1443,7 @@
      {
       "@type": "ListItem",
       "position": 3,
-      "name": "Generator Starting Watts Calculator",
+      "name": "Generator Starting Watts Calculator: Running vs Starting Watts",
       "item": "https://wattlyst.com/generator/generator-starting-watts-calculator/"
      }
     ]
@@ -1427,8 +1452,8 @@
     "@type": "WebPage",
     "@id": "https://wattlyst.com/generator/generator-starting-watts-calculator/#webpage",
     "url": "https://wattlyst.com/generator/generator-starting-watts-calculator/",
-    "name": "Generator Starting Watts Calculator (Motor Surge) | Wattlyst",
-    "description": "Work out the peak starting watts your generator must handle for ACs, fridges and pumps, and why only the biggest motor's surge counts.",
+    "name": "Generator Starting vs Running Watts Calculator | Wattlyst",
+    "description": "Find the starting watts your generator must handle for ACs, fridges and pumps, how they differ from running watts, and why only the biggest surge counts.",
     "inLanguage": "en",
     "isPartOf": {
      "@id": "https://wattlyst.com/#website"
@@ -1436,7 +1461,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/generator/generator-starting-watts-calculator/#breadcrumb"
     },
-    "dateModified": "2026-10-21",
+    "dateModified": "2026-12-14",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -1444,9 +1469,9 @@
    {
     "@type": "WebApplication",
     "@id": "https://wattlyst.com/generator/generator-starting-watts-calculator/#app",
-    "name": "Generator Starting Watts Calculator",
+    "name": "Generator Starting Watts Calculator: Running vs Starting Watts",
     "url": "https://wattlyst.com/generator/generator-starting-watts-calculator/",
-    "description": "Work out the peak starting watts your generator must handle for ACs, fridges and pumps, and why only the biggest motor's surge counts.",
+    "description": "Find the starting watts your generator must handle for ACs, fridges and pumps, how they differ from running watts, and why only the biggest surge counts.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript for live results",
@@ -1539,6 +1564,22 @@
       "acceptedAnswer": {
        "@type": "Answer",
        "text": "Yes, the table above lists eight motors and compressors with their running watts, starting watts and the generator each needs alone, from a deep freezer (1,200 W at start) to a 2 ton non-inverter AC (7,200 W)."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Are rated watts the same as running watts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Rated, running and continuous watts all mean the steady power. Surge, peak and starting watts all mean the short burst at start."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What is the difference between continuous and peak watts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Continuous (running or rated) watts can be drawn for hours; peak (starting or surge) watts only for seconds. A non-inverter fridge is continuous at about 200 W and peaks at about 1,200 W each time its compressor starts. Starting watts barely change your bill: they only change the size of generator you buy."
       }
      }
     ]

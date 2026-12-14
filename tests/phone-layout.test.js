@@ -90,7 +90,7 @@ test('WL-200: hub pages group their calculators under the task sections, each li
 
 test('WL-239: reference tables of appliances or sets name each row in a row-header column', () => {
   assert.match(fn('ref_table'), /<th scope="row">/);
-  for (const id of ['C1', 'C2', 'C3', 'C4', 'D4', 'E2']) {
+  for (const id of ['C1', 'C3', 'D4', 'E2']) { // C2, C4 merged into C1, C3 (WL-289)
     const t = byId.get(id).content.table;
     assert.equal(t.row_head, true, id);
     assert.equal(t.head.length, t.rows[0].length, `${id}: one head per column`);

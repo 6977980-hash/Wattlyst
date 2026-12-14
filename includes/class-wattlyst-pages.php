@@ -208,12 +208,34 @@ final class Wattlyst_Pages {
 				$this->ensure_home( $row );
 			}
 		}
+		$this->unpublish_gone();
 		$privacy = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
 		if ( $privacy instanceof WP_Post && 'privacy-policy' === get_post_meta( $privacy->ID, self::META_ID, true ) ) {
 			update_option( 'wp_page_for_privacy_policy', $privacy->ID );
 		}
 		Wattlyst_Site::remove_version_files();
 		Wattlyst_Site::root_favicon();
+	}
+
+	/**
+	 * A managed page whose id is no longer live (set to draft, or merged into another page and listed in
+	 * specs/redirects.csv, audit 2026-12-13 WL-289) goes back to draft, so it leaves the sitemap and its old URL
+	 * answers with the 301 (Wattlyst_Site::gate) instead of a stale copy. Pages the owner made have no id and stay.
+	 */
+	private function unpublish_gone(): void {
+		$live = array();
+		foreach ( $this->plugin->manifest()['pages'] as $row ) {
+			if ( ! empty( $row['live'] ) ) {
+				$live[ $row['id'] ] = true;
+			}
+		}
+		$posts = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'meta_key' => self::META_ID, 'numberposts' => -1, 'fields' => 'ids' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		foreach ( $posts as $post_id ) {
+			$id = (string) get_post_meta( $post_id, self::META_ID, true );
+			if ( '' !== $id && empty( $live[ $id ] ) ) {
+				wp_update_post( array( 'ID' => $post_id, 'post_status' => 'draft' ) );
+			}
+		}
 	}
 
 	/**
@@ -236,7 +258,7 @@ final class Wattlyst_Pages {
 	 * Make sure a live row has a published page at its URL. Returns the post id, or 0 if skipped.
 	 * A managed page that was trashed or drafted in WordPress is published again on the next sync
 	 * (get_page_by_path also finds trashed pages; WL-69): the build decides what is live. To take a page
-	 * down, set "status": "draft" in content/pages/<ID>.json (or the row in specs/site-pages.csv).
+	 * down, set "status": "draft" in content/pages/<ID>.json (or the row in specs/site-pages.csv); unpublish_gone() drafts it.
 	 */
 	private function ensure( array $row ): int {
 		$path     = trim( $row['url'], '/' );

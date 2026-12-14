@@ -1069,6 +1069,7 @@ export async function build(opts = {}) {
     ui_ur: inp.ur.ui,
     nav: rows.filter((r) => r.nav_label).sort((a, b) => a.nav_order - b.nav_order).map((r) => ({ id: r.id, label: r.nav_label, url: r.url })),
     website_schema: websiteSchema(site, pluginUrl),
+    redirects: redirectsOf(parseCsv(read('specs/redirects.csv')), rows),
   };
   // A preview build keeps the stored page dates, so it cannot move the live pages' dates.
   if (!opts.urLive) files[PAGE_DATES] = JSON.stringify(pageDates, null, 1) + '\n';
@@ -1084,6 +1085,26 @@ export async function build(opts = {}) {
   manifest.assets.content = shown.digest('hex').slice(0, 16);
   files['generated/manifest.json'] = JSON.stringify(manifest, null, 1) + '\n';
   return files;
+}
+
+/**
+ * Merged pages (audit 2026-12-13 WL-289): specs/redirects.csv maps an old URL to the id of the live page that took it
+ * over. Wattlyst_Site::gate answers the old URL with one 301 to the target; the sync drafts the old WordPress page so it
+ * leaves the sitemap. The build fails on an old URL that is still a page, a target that is not live, or a chain.
+ */
+function redirectsOf(list, rows) {
+  const out = {};
+  const urls = new Set(rows.map((r) => r.url));
+  for (const { from, to } of list) {
+    if (!/^\/([a-z0-9]+(-[a-z0-9]+)*\/)+$/.test(from)) fail(`specs/redirects.csv: ${from} is not a lowercase path with a trailing slash`);
+    if (urls.has(from)) fail(`specs/redirects.csv: ${from} is still a page URL`);
+    if (out[from]) fail(`specs/redirects.csv: ${from} is listed twice`);
+    const target = rows.find((r) => r.id === to);
+    if (!target || !target.live || target.lang) fail(`specs/redirects.csv: ${from} points to ${to}, which is not a live English page`);
+    out[from] = target.url;
+  }
+  for (const to of Object.values(out)) if (out[to]) fail(`specs/redirects.csv: ${to} redirects again (one hop only)`);
+  return out;
 }
 
 // Every dist/ file is requested with ?ver=<hash>, so a new build means a new URL: browsers may keep each one a
