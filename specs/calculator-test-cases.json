@@ -4159,12 +4159,12 @@
       "amps_now": 0,
       "amps_after": 4.891,
       "within_sanctioned": true,
-      "load_pct": 54,
-      "headroom_kw": 0.46,
+      "load_pct": 90,
+      "headroom_kw": 0.1,
       "needed_kw": 1
     },
     "tolerance": 0.01,
-    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): zero current load; peak = the AC's starting 1,390 W. Starting watts updated in audit 2026-10-21 Phase 8 WL-218: the inverter AC's starting figure is the maker's maximum cooling input (Haier Pakistan product page)."
+    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): zero current load; peak = the AC's starting 1,390 W. Starting watts updated in audit 2026-10-21 Phase 8 WL-218: the inverter AC's starting figure is the maker's maximum cooling input (Haier Pakistan product page). Cross-check 2026-12-24 WL-324: demand is the AC's own 0.9 kW, not 0.54 kW."
   },
   {
     "calc": "add_ac_check",
@@ -4206,16 +4206,16 @@
     "expected": {
       "new_total_w": 5500,
       "within_sanctioned": true,
-      "load_pct": 66,
+      "load_pct": 90,
       "ac_ib_a": 24.457,
       "ac_breaker_a": 32,
       "ac_cable_a": 32,
       "ac_cable_mm2": 4,
       "ac_pk_size": "7/36",
-      "needed_kw": 4
+      "needed_kw": 5
     },
     "tolerance": 0.01,
-    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): very large; 24.46 x 1.25 = 30.6 -> 32 A; 4 mm2 B1 = 32 A >= 32 A"
+    "note": "Engineer Reviewer edge case 13 Oct 2026 (Phase 3): very large; 24.46 x 1.25 = 30.6 -> 32 A; 4 mm2 B1 = 32 A >= 32 A Cross-check 2026-12-24 WL-324: the AC alone draws 4.5 kW, above 5.5 x 0.6 = 3.3 kW -> 5 kW."
   },
   {
     "calc": "add_ac_check",
@@ -5416,11 +5416,11 @@
       "load_w": 2000
     },
     "expected": {
-      "price": 313,
+      "price": 303,
       "hours": 1
     },
     "tolerance": 0.001,
-    "note": "Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-24 for the OGRA publication of 24 December (WL-319)."
   },
   {
     "calc": "panel_price",
@@ -7173,7 +7173,7 @@
       "ups_total": 610059.429,
       "gen_kva": 2.5,
       "l_per_h": 0.488,
-      "gen_total": 1376786.667,
+      "gen_total": 1341158.763,
       "inverter_kw": 6,
       "lithium_packs": 1,
       "panels": 4,
@@ -7183,7 +7183,7 @@
       "string_min": 4
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: a 48 V hybrid inverter needs hot Voc ≥ 150 V and hot Vmp ≥ 120 V: max(ceil(150 ÷ 46.941), ceil(120 ÷ 37.247)) = 4 panels, 2 more than the refill needs: + 2 × 585 W × Rs 42.75 = Rs 50,017.5. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery. Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "backup_compare",
@@ -7197,12 +7197,12 @@
     "expected": {
       "batteries": 1,
       "ups_total": 213330.693,
-      "gen_total": 591837.505,
+      "gen_total": 579280.129,
       "solar_total": 608322.5,
       "cheapest": "UPS"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels (string minimum) instead of 1: + 3 × 585 W × Rs 42.75. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery. Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "backup_compare",
@@ -7219,12 +7219,12 @@
       "lithium_packs": 3,
       "panels": 5,
       "ups_total": 2095160.033,
-      "gen_total": 3933869.965,
+      "gen_total": 3820561.549,
       "solar_total": 1157965.625,
       "cheapest": "hybrid solar"
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery. Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "backup_compare",
@@ -7239,11 +7239,11 @@
       "ups_repl": 3,
       "solar_repl": 1,
       "ups_total": 1179869.358,
-      "gen_total": 2617623.334,
+      "gen_total": 2546367.526,
       "solar_total": 870822.5
     },
     "tolerance": 0.001,
-    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery."
+    "note": "Full audit 2026-10-15 Phase 2b: UPS rows labelled by their real VA (WL-97), the hybrid inverter must take the 51.2 V pack, so the 6 kW 48 V row (WL-98), 30.42-day months (WL-106); recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). 21 Oct 2026 audit Phase 4 WL-230: 4 panels instead of 2. Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-13 (audit 2026-12-13 WL-270): the battery also carries the inverter's own idle draw, data/appliances.json ups-idle 30 W, so battery-side W = load ÷ η + 30 for the UPS bank, its recharge and charger check, the lithium need and the planner battery. Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "backup_compare",
@@ -7870,11 +7870,11 @@
       "hybrid_inverter_kw": 6.231,
       "hybrid_premium_rs": 18580.469,
       "combo_option": "On-grid solar 3.51 kW + Petrol generator 5 kVA",
-      "combo_running_rs": 72172.6668,
+      "combo_running_rs": 69933.7548,
       "combo_low_rs": 679000
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 Phase 2b: the backup load must fit in the list (WL-103), so a three-AC home. 3,000 x 1.25 = 3,750 W > 2.5 kVA x 0.8; 12 kWh / (0.9 x 0.9) = 14.8 kWh -> 3 packs; recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 Phase 2b: the backup load must fit in the list (WL-103), so a three-AC home. 3,000 x 1.25 = 3,750 W > 2.5 kVA x 0.8; 12 kWh / (0.9 x 0.9) = 14.8 kWh -> 3 packs; recomputed from data/. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "home_decision",
@@ -8427,11 +8427,11 @@
       "standby_option": "Petrol generator 2.5 kVA",
       "standby_saving_rs": 14011,
       "combo_saving_rs": 14011,
-      "combo_running_rs": 91177.501,
+      "combo_running_rs": 88666.0258,
       "hybrid_saving_rs": 12095
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-93: g = 1 - 24/24 = 0, so on-grid solar makes nothing; the hybrid uses its solar in the home but exports nothing; the UPS cannot refill with no grid, so the generator, credited with the 300 W x 24 h x 30.42 days of grid units it supplies (WL-95). Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 WL-93: g = 1 - 24/24 = 0, so on-grid solar makes nothing; the hybrid uses its solar in the home but exports nothing; the UPS cannot refill with no grid, so the generator, credited with the 300 W x 24 h x 30.42 days of grid units it supplies (WL-95). Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "home_decision",
@@ -8509,13 +8509,13 @@
     },
     "expected": {
       "standby_option": "Petrol generator 2.5 kVA",
-      "standby_running_rs": 56557.4724,
+      "standby_running_rs": 54951.2964,
       "standby_saving_rs": 11307,
-      "standby_net": "Rs 5,566,007 cost",
+      "standby_net": "Rs 5,373,266 cost",
       "backup_surge_w": 580
     },
     "tolerance": 0.01,
-    "note": "Full audit 2026-10-15 WL-95: credit = full_before - bill_total(units - 0.5 kW x 12 h x 30.42 days); running = petrol and oil a month. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price)."
+    "note": "Full audit 2026-10-15 WL-95: credit = full_before - bill_total(units - 0.5 kW x 12 h x 30.42 days); running = petrol and oil a month. Re-derived 2026-10-21 for the data refresh (WL-159 fuel price, WL-160 1.2 kVA UPS high price). Re-derived 2026-12-13 for the December data refresh (audit 2026-12-13 WL-274 prices, OGRA fuel price). Re-derived 2026-12-24 for the OGRA fuel price of 24 December only (WL-319)."
   },
   {
     "calc": "home_decision",
@@ -12034,5 +12034,58 @@
     },
     "tolerance": 0.001,
     "note": "WL-303, by hand: battery side 4700 ÷ 0.9 + 30 = 5252.2 W; ÷ 5120 Wh a pack = 1.03C > 1C on one pack; energy 5252.2 × 0.5 ÷ 0.9 = 2.918 kWh would fit one"
+  },
+  {
+    "calc": "add_ac_check",
+    "name": "1.5 ton AC in a nearly empty home does not fit on 1 kW",
+    "inputs": {
+      "current_w": 200,
+      "ac": "ac-split-1-5ton-inverter",
+      "sanctioned_kw": 1
+    },
+    "expected": {
+      "new_total_w": 1650,
+      "demand_kw": 1.45,
+      "needed_kw": 2,
+      "within_sanctioned": false,
+      "load_pct": 145,
+      "headroom_kw": 0
+    },
+    "tolerance": 0.01,
+    "note": "Cross-check 2026-12-24 WL-324: 1.65 x 0.6 = 0.99 kW, but the AC alone draws 1.45 kW -> 2 kW"
+  },
+  {
+    "calc": "add_ac_check",
+    "name": "the share takes over once it passes the AC's own watts",
+    "inputs": {
+      "current_w": 1000,
+      "ac": "ac-split-1-5ton-inverter",
+      "sanctioned_kw": 2
+    },
+    "expected": {
+      "demand_kw": 1.47,
+      "needed_kw": 2,
+      "within_sanctioned": true
+    },
+    "tolerance": 0.01,
+    "note": "WL-324: 2.45 x 0.6 = 1.47 kW is above 1.45 kW"
+  },
+  {
+    "calc": "sanctioned_load",
+    "name": "one big appliance in a short list sets the demand",
+    "inputs": {
+      "appliances_w": [
+        1450,
+        200
+      ],
+      "diversity": 0.6
+    },
+    "expected": {
+      "connected_kw": 1.65,
+      "demand_kw": 1.45,
+      "recommended_kw": 2
+    },
+    "tolerance": 0.001,
+    "note": "WL-324: same rule as E4"
   }
 ]

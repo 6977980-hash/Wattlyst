@@ -446,7 +446,7 @@
   "answer": "A 2,000 W socket circuit on 230 V draws 10.9 A, so the MCB is the next standard size up: 16 A, type C, on at least 2.5 mm² (7/29) copper cable. MCB rating = next standard size above watts ÷ (volts × power factor); motor-type, heater and geyser loads add a 1.25 × margin, and the curve follows the load type.",
   "quick": "A 6 A MCB carries up to 1,380 W of lights and about 1,104 W of mixed sockets at 230 V. Your 2,000 W socket load draws 10.9 A and needs a 16 A type C MCB on 2.5 mm² (7/29) cable.",
   "formula": {
-   "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor loads); I_z ≥ max(I_b × margin, I_n)",
+   "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor, AC, welder and heater loads); I_z ≥ max(I_b × margin, I_n)",
    "lines": [
     "I_b = design current; k = 1 single phase, √3 three phase",
     "I_n = MCB rating from the standard series; curve B, C or D by load type",

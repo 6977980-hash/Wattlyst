@@ -61,3 +61,25 @@ test('WL-316: a lifeline bill is never below the A-1 minimum charge; other categ
   assert.equal(C.bill_total({ units: 0, sanctioned_kw: 1 }, data).energy_rs, 0);
   assert.equal(C.bill_total({ units: 0, sanctioned_kw: 1, protected: true }, data).energy_rs, 0);
 });
+
+test('WL-324: the expected demand is never below what the AC alone draws, and the page prints a sum that gives it', () => {
+  for (const ac of ['ac-split-1ton-inverter', 'ac-split-1-5ton-inverter', 'ac-split-2ton-inverter', 'ac-split-1-5ton-non-inverter']) for (let w = 0; w <= 8000; w += 100) {
+    const r = C.add_ac_check({ current_w: w, ac, sanctioned_kw: 2 }, data);
+    const share = r.new_total_kw * r.diversity;
+    assert.ok(Math.abs(r.demand_kw - Math.max(share, r.ac_run_w / 1000)) < 1e-9, `${ac} at ${w} W`);
+    assert.ok(r.needed_kw * 1000 >= r.ac_run_w, `${ac} at ${w} W fits the AC alone`);
+    assert.equal(/own .* running alone/.test(r.demand_text), r.demand_kw > share, r.demand_text);
+  }
+});
+
+test('WL-322: the C1 example names the figure that really sets the generator size', () => {
+  const ex = page('C1').examples[4].text;
+  const n = (re) => Number(ex.match(re)[1].replace(/,/g, ''));
+  const margin = n(/× 1\.25 is ([\d,]+) W/);
+  const peak = n(/starting is ([\d,]+) W/);
+  assert.equal(n(/of the two, ([\d,]+) W/), Math.max(margin, peak));
+});
+
+test('WL-327: the W2 and W3 formulas say which breakers take the margin', () => {
+  for (const id of ['W2', 'W3']) assert.match(page(id).formula.text, /I_b × margin for motor, AC.*heater loads/, id);
+});

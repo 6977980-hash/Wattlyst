@@ -171,7 +171,7 @@
   "The cable must always be rated above the MCB, so the MCB protects the cable: minimum {{d.standard_breaker_a.0|int}} A MCB on 1 mm² (3/29) for lighting and {{out.area_mm2|1}} mm² (7/29) for sockets and ACs."
  ],
  "formula": {
-  "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor loads); I_z ≥ max(I_b × margin, I_n)",
+  "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor, AC, welder and heater loads); I_z ≥ max(I_b × margin, I_n)",
   "lines": [
    "I_b = design current; k = 1 single phase, √3 three phase",
    "I_n = MCB rating from the standard series; curve B, C or D by load type",
