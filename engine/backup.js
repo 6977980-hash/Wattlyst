@@ -16,7 +16,8 @@ const sizeKw = (s) => parseFloat(String(s));
  *   (or no listed UPS large enough) is shown but left out of the cheapest (ups_ok false, ups_status says why).
  * Generator: smallest listed set with kVA × PF ≥ load × margin; fuel L/h = C8 curve; oil change every N hours.
  * Hybrid solar: smallest listed hybrid inverter with kW ≥ load × margin; LiFePO4 kWh = B(η_hybrid) ÷ DoD;
- *   bought in whole packs (data/backup-prices.json lithium_pack, priced in data/component-prices.json);
+ *   bought in whole packs (data/backup-prices.json lithium_pack, priced in data/component-prices.json), at least
+ *   battery-side kW ÷ max C-rate kWh of them, so a short heavy backup is not put on too few packs (WL-303);
  *   panels to refill it on an average day = ceil(B(η_hybrid) ÷ η_chg ÷ yield ÷ panel W), at least the string that starts the
  *   hybrid inverter (hybridString, WL-230); no running cost; replacements every LiFePO4 life.
  * Total = purchase + years × running a year + replacements; per backup hour = total ÷ backup hours.
@@ -95,7 +96,8 @@ export const backup_compare = calculator((i, d) => {
   const liItem = cp.find((x) => x.category === 'lithium_battery' && x.size === pack.size);
   const eta_h = dflt(d, 'inverter_eff_hybrid');
   const li_need_kwh = draw(eta_h) / dflt(d, 'dod_lifepo4');
-  const li_packs = ceilSafe(li_need_kwh / pack.kwh);
+  // Whole packs for the energy, and enough of them that no pack gives more than its C-rate limit (WL-303).
+  const li_packs = ceilSafe(Math.max(li_need_kwh, draw(eta_h) / hours / dflt(d, 'max_c_rate_lifepo4')) / pack.kwh);
   const li_kwh = li_packs * pack.kwh;
   const panel_w = pos(i, 'panel_w', dflt(d, 'panel_w'));
   const refill_kwh = draw(eta_h) / dflt(d, 'charge_eff_lifepo4');
@@ -160,16 +162,18 @@ export function standbyFor(bin, d, upsMonth, credit) {
 
 /**
  * Home decision engine hybrid bank: the planner's backup energy as a bank of the hybrid inverter's voltage bought whole
- * (LiFePO4 51.2 V packs, or 12 V tubular units in strings of that voltage). Returns [units, priced item, name].
+ * (LiFePO4 51.2 V packs, at least enough that the backup load stays within their C-rate limit (WL-303), or 12 V tubular
+ * units in strings of that voltage). Returns [units, priced item, name, pack count set by the load].
  */
 export function hybridBank(p, d) {
   const bp = d.backup_prices;
   const li = p.chemistry === 'lifepo4';
   const t = bp.tubular_unit;
   const v = dflt(d, 'hybrid_bank_v');
-  const n = li ? ceilSafe(p.battery_kwh / bp.lithium_pack.kwh) : ceilSafe((p.battery_kwh * 1000) / (v * t.ah)) * ceilSafe(v / t.v);
+  const e = ceilSafe(p.battery_kwh / bp.lithium_pack.kwh);
+  const n = li ? Math.max(e, ceilSafe(p.battery_draw_kwh / p.backup_hours / dflt(d, 'max_c_rate_lifepo4') / bp.lithium_pack.kwh)) : ceilSafe((p.battery_kwh * 1000) / (v * t.ah)) * ceilSafe(v / t.v);
   const item = d.component_prices.items.find((x) => (li ? x.category === 'lithium_battery' && x.size === bp.lithium_pack.size : x.category === 'tubular_battery'));
   if (!item) throw new CalcError('price_data_missing', 'chemistry');
   const s = n > 1;
-  return [n, item, li ? `${n} lithium pack${s ? 's' : ''} of ${fmt(bp.lithium_pack.kwh, '2')} kWh (51.2 V)` : `${n} tubular batter${s ? 'ies' : 'y'} of ${t.v} V ${t.ah} Ah (${v} V bank)`];
+  return [n, item, li ? `${n} lithium pack${s ? 's' : ''} of ${fmt(bp.lithium_pack.kwh, '2')} kWh (51.2 V)` : `${n} tubular batter${s ? 'ies' : 'y'} of ${t.v} V ${t.ah} Ah (${v} V bank)`, li && n > e];
 }

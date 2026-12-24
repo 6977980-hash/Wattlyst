@@ -11956,5 +11956,83 @@
     },
     "tolerance": 0.01,
     "note": "Audit 2026-12-13 Phase 3. UPS picked: pick_inverter_buy, pick_panels, pick_battery_ah are left out (tests/home-planner-phase3.test.js checks their absence); the UPS line names its replacements, 3 × 3 units × Rs 56,560."
+  },
+  {
+    "calc": "bill_total",
+    "name": "Lifeline 10 units: the A-1 minimum monthly charge",
+    "inputs": {
+      "units": 10,
+      "lifeline": true
+    },
+    "expected": {
+      "energy_rs": 75,
+      "fixed_rs": 0,
+      "total_rs": 75
+    },
+    "tolerance": 0.01,
+    "note": "WL-316, by hand: 10 × 3.95 = 39.5 < Rs 75 single phase minimum (NEPRA decision 11 Feb 2026, A-1 notes)"
+  },
+  {
+    "calc": "bill_total",
+    "name": "Lifeline 19 units: just above the minimum",
+    "inputs": {
+      "units": 19,
+      "lifeline": true
+    },
+    "expected": {
+      "energy_rs": 75,
+      "total_rs": 75
+    },
+    "tolerance": 0.01,
+    "note": "WL-316, by hand: 19 × 3.95 = 75.05, rounds to 75"
+  },
+  {
+    "calc": "bill_total",
+    "name": "Lifeline 20 units: energy above the minimum",
+    "inputs": {
+      "units": 20,
+      "lifeline": true
+    },
+    "expected": {
+      "energy_rs": 79,
+      "total_rs": 79
+    },
+    "tolerance": 0.01,
+    "note": "WL-316, by hand: 20 × 3.95 = 79"
+  },
+  {
+    "calc": "net_billing",
+    "name": "High buyback: net billing cheaper than old net metering",
+    "inputs": {
+      "import_units": 300,
+      "export_units": 100,
+      "buyback_rs": 60,
+      "sanctioned_kw": 3
+    },
+    "expected": {
+      "net_energy_rs": 3930,
+      "net_metering_rs": 5782,
+      "extra_vs_net_metering_rs": 0,
+      "cheaper_vs_net_metering_rs": 1852
+    },
+    "tolerance": 0.01,
+    "note": "WL-309, by hand: 300 × 33.10 − 100 × 60 = 3930; 200 × 28.91 = 5782; 5782 − 3930 = 1852"
+  },
+  {
+    "calc": "backup_compare",
+    "name": "4700 W for half an hour: two lithium packs for the current, not one for the energy",
+    "inputs": {
+      "load_w": 4700,
+      "hours": 0.5,
+      "years": 5,
+      "tariff": 36.46
+    },
+    "expected": {
+      "lithium_need_kwh": 2.9179,
+      "lithium_packs": 2,
+      "inverter_kw": 6
+    },
+    "tolerance": 0.001,
+    "note": "WL-303, by hand: battery side 4700 ÷ 0.9 + 30 = 5252.2 W; ÷ 5120 Wh a pack = 1.03C > 1C on one pack; energy 5252.2 × 0.5 ÷ 0.9 = 2.918 kWh would fit one"
   }
 ]

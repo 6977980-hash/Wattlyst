@@ -89,6 +89,8 @@ function addOns(base, i, d) {
   const exempt = Array.isArray(i.fpa_exempt) ? i.fpa_exempt : a.fpa_per_unit?.exempt || [];
   // The FPA is billed on the units of the month it adjusts, not this month's (WL-244); blank = this month's units.
   const fpa_units = nonneg(i, 'fpa_units', base.units);
+  // The pre-filled FPA is the newest month's: left as it is on an older quarter it is the wrong month's rate (WL-313).
+  const pre = a.fpa_per_unit?.prefill;
   // A bill prints whole rupees: each line is rounded, the subtotal is the sum of the printed lines and GST is
   // rounded on that subtotal, so the printed lines always add up to the printed total (WL-109).
   const R = Math.round;
@@ -99,7 +101,7 @@ function addOns(base, i, d) {
   const fpa_rs = fpa_exempt ? 0 : R(fpa * fpa_units);
   const subtotal_rs = Math.max(0, energy_rs + fixed_rs + fc_rs + qta_rs + fpa_rs);
   const gst_rs = R((subtotal_rs * gst_pct) / 100);
-  return { energy_rs, fixed_rs, fc_surcharge_per_unit: fc, qta_per_unit: qta, fpa_per_unit: fpa, fpa_units, fpa_exempt, fc_rs, qta_rs, fpa_rs, subtotal_rs, gst_pct, gst_rs, total_rs: subtotal_rs + gst_rs };
+  return { ...(!fpa_exempt && period && period < pre?.period && fpa === pre.rate ? { fpa_other_quarter: true } : {}), energy_rs, fixed_rs, fc_surcharge_per_unit: fc, qta_per_unit: qta, fpa_per_unit: fpa, fpa_units, fpa_exempt, fc_rs, qta_rs, fpa_rs, subtotal_rs, gst_pct, gst_rs, total_rs: subtotal_rs + gst_rs };
 }
 
 const SIGNED = ['qta_rs', 'fpa_rs', 'qta_per_unit', 'fpa_per_unit'];
@@ -124,6 +126,10 @@ export const bill_tou = calculator((i, d) => {
 /** Full flat (non-ToU) estimate: energy + fixed (bill_energy) + add-on lines (addOns). */
 function billLines(i, d) {
   const base = bill_energy.raw(i, d);
+  // A-1 minimum monthly charge (WL-316): it stands in for the energy charge where no fixed charge applies (lifeline).
+  const min = base.category === 'lifeline' ? tariffOf(d).lifeline_min_rs || 0 : 0;
+  const raised = base.energy_rs < min;
+  base.energy_rs = Math.max(min, base.energy_rs);
   // Average energy rate per unit: a protected bill is charged slab by slab, so its average is below the top slab's rate (WL-114).
   const avg_rate = base.units > 0 ? base.energy_rs / base.units : base.rate;
   // The energy sum as the bill works it out (WL-164): one "units × rate" part per protected slab used, else one part.
@@ -137,7 +143,7 @@ function billLines(i, d) {
       prev = top;
     }
   } else parts.push(`${fmt(base.units)} × ${fmt(base.rate, 'rs2')}`);
-  return { ...base, ...addOns(base, i, d), avg_rate, energy_calc: parts.join(' + ') };
+  return { ...base, ...addOns(base, i, d), avg_rate, energy_calc: parts.join(' + ') + (raised ? ', raised to the monthly minimum' : '') };
 }
 
 /**
@@ -242,10 +248,14 @@ export function netLines(i, d, R = (v) => v) {
   r.net_metering_rs = R(r.net_metering_rs);
   const diff = r.import_energy_rs - export_credit_rs;
   const net_energy_rs = Math.max(0, diff);
+  const gain = r.net_metering_rs - net_energy_rs;
   return {
     import_units, export_units, buyback_rs, sanctioned_kw: kw, ...r, export_credit_rs,
     net_energy_rs, carry_forward_rs: Math.max(0, -diff),
-    extra_vs_net_metering_rs: Math.max(0, net_energy_rs - r.net_metering_rs),
+    extra_vs_net_metering_rs: Math.max(0, -gain),
+    // Net billing the cheaper one (a high buyback rate): how much, never shown as "Rs 0 extra" alone (WL-309).
+    ...(gain > 0 ? { cheaper_vs_net_metering_rs: gain } : {}),
+    compare_text: `net billing costs ${fmt(Math.abs(gain), 'rs')} ${gain > 0 ? 'less' : 'more'}`,
   };
 }
 
