@@ -19,6 +19,8 @@ async function init(form) {
   const extra = () => (x ||= import(`./wattlyst-extra.js${q('x')}`));
   const calc = mod[cfg.calc];
   if (typeof calc !== 'function') return;
+  // Google Analytics reads a form's address (the page address when it has none): keep ?load= out of it (WL-312).
+  form.action = location.pathname;
   const errorEl = form.querySelector('.wl-error');
   const results = form.querySelector('.wl-results');
   const howEl = form.parentElement.querySelector('[data-wl-how]');
@@ -129,7 +131,9 @@ async function init(form) {
       if (text !== null) howEl.textContent = text;
     }
     if (cfg.rtable) extra().then((e) => e.drawTable(diagram, out, cfg.rtable, fmt, render, loc, form.dataset.lang == 'ur'));
-    if (pushState) history.replaceState(null, '', shareUrl(window.location.href));
+    // The browser's own replaceState, not the one Google Analytics wraps: its history listener would send the inputs
+    // in ?load= to Google and count a second page view (WL-312).
+    if (pushState) History.prototype.replaceState.call(history, null, '', shareUrl(window.location.href));
     // The WhatsApp link's address follows every printed result, not only a tap, so a long-press copy or a new tab sends it too (WL-245).
     setWa?.();
   };
@@ -160,6 +164,8 @@ async function init(form) {
     const wa = share.querySelector('[data-wl-share="whatsapp"]');
     setWa = () => { wa.href = `https://wa.me/?text=${encodeURIComponent(`${cfg.h1} (Wattlyst)\n${summary()}\n${shareUrl()}`)}`; };
     setWa();
+    // The link holds the inputs and results: the click never reaches Google Analytics' outbound-link listener (WL-312).
+    wa.addEventListener('click', (e) => e.stopPropagation());
     share.querySelector('[data-wl-share="copy"]').addEventListener('click', async () => {
       show(true);
       try { await navigator.clipboard.writeText(shareUrl()); note.textContent = note.dataset.ok || 'Link copied.'; } catch { note.textContent = shareUrl(); }

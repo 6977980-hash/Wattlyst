@@ -65,6 +65,25 @@ test('GA4 tag: deferred gtag.js, consent default before config, not on embeds or
   assert.doesNotMatch(read('includes/class-wattlyst-endpoints.php'), /googletagmanager|wp_head\(/);
 });
 
+test('WL-312: calculator inputs in ?load= never reach Google Analytics', () => {
+  const php = read('includes/class-wattlyst-head.php');
+  // The page address and referrer sent to Google are cleaned by this inline function; run it as the browser would.
+  const wlU = new Function(`${/function wlU\(u\)\{.*?\}\}(?=')/.exec(php)[0]};return wlU`)();
+  assert.equal(wlU('https://wattlyst.com/bill/?utm_source=x&load=units:287,sanctioned_kw:1'), 'https://wattlyst.com/bill/?utm_source=x');
+  assert.equal(wlU('https://wattlyst.com/?load=loads:ceiling-fan-ac~80~4~12%3Bled-bulb~12'), 'https://wattlyst.com/');
+  assert.equal(wlU('https://www.google.com/'), 'https://www.google.com/');
+  assert.equal(wlU(''), '');
+  assert.match(php, /page_location:wlU\(location\.href\),page_referrer:wlU\(document\.referrer\)/);
+  for (const f of ['assets/js/wattlyst-tool.js', 'dist/assets/js/wattlyst-tool.js']) {
+    const js = read(f).replace(/\s+/g, ''); // the dist/ copy has its spaces stripped
+    // Google wraps history.replaceState / pushState: a plain call would send the inputs as a second page view.
+    assert.doesNotMatch(js, /(?<![.\w])(window\.)?history\.(replace|push)State\(/, f);
+    assert.match(js, /History\.prototype\.replaceState\.call\(history,null,'',shareUrl/, f);
+    assert.match(js, /form\.action=location\.pathname/, f);
+    assert.match(js, /wa\.addEventListener\('click',\(e\)=>e\.stopPropagation\(\)\)/, f);
+  }
+});
+
 test('WL-155 every calculator has at least three spec cases', () => {
   const n = {};
   for (const c of cases) n[c.calc] = (n[c.calc] || 0) + 1;
