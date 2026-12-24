@@ -460,7 +460,7 @@
   "answer": "A 2,000 W single-phase load over a 20 m run in conduit needs a 2.5 mm² copper cable (7/29 in Pakistani sizes), rated 19 A, on a 16 A MCB, with a 1.7% voltage drop. The cable must carry the design current of 10.9 A times a 1.25 safety margin and keep the drop under 5%.",
   "quick": "Pick the wire by current: 2,000 W of sockets at 230 V draws 10.9 A and needs 2.5 mm² (7/29) on a 16 A MCB. A 1 mm² (3/29) lighting wire on a 6 A MCB carries up to 1,380 W.",
   "formula": {
-   "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b; I_z = I_z,table × f_temp × f_group ≥ max(I_b × margin, I_n); ΔV% = k_v × L × I_b × ρ ÷ A ÷ V × 100",
+   "text": "I_b = P ÷ (k × V × PF); I_n = next standard ≥ I_b (≥ I_b × margin for motor, AC and heater loads and DC feeds); I_z = I_z,table × f_temp × f_group ≥ max(I_b × margin, I_n); ΔV% = k_v × L × I_b × ρ ÷ A ÷ V × 100",
    "lines": [
     "I_b = design current; k = 1 for single phase and DC, √3 for three phase",
     "I_n = MCB rating; I_z = cable current rating for the installation method",

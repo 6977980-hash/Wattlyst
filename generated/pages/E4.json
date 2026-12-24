@@ -36,14 +36,14 @@
    "url": "/load/load-before-adding-ac/"
   }
  ],
- "modified": "2026-11-22",
+ "modified": "2026-12-24",
  "content": {
   "intro": "",
   "sections": [
    {
     "h2": "Can my meter handle another AC?",
     "p": [
-     "The meter itself only records units; what limits you is the sanctioned load in kW on your bill, the main breaker at the meter and the service cable into the house. Add the AC's running watts to the connected load, take the share expected to run at once (0.6 for a home) and round up to a whole kW. In the default case 1,500 W plus a Split AC 1.5 ton inverter makes 2,950 W, an expected demand of 1.77 kW, so it needs 2 kW: on 2 kW it is within the sanctioned load.",
+     "The meter itself only records units; what limits you is the sanctioned load in kW on your bill, the main breaker at the meter and the service cable into the house. Add the AC's running watts to the connected load, take the share expected to run at once (0.6 is a planning estimate for a home, and never less than the AC's own watts) and round up to a whole kW. In the default case 1,500 W plus a Split AC 1.5 ton inverter makes 2,950 W, an expected demand of 1.77 kW, so it needs 2 kW: on 2 kW it is within the sanctioned load.",
      "On a 1 kW connection the same home needs a higher sanctioned load first, at least 2 kW, and on 5 kW it uses 35% with 3.23 kW of headroom, so the answer depends on the sanctioned load far more than on the meter. Also check that the main breaker rating is above the new current of 16 A."
     ]
    },
@@ -94,7 +94,7 @@
   "faq": [
    {
     "q": "Can my meter handle a 1.5 ton AC?",
-    "a": "If the expected demand, (the connected load + the AC's 1,450 W) × 0.6 rounded up to a whole kW, stays within the sanctioned kW on your bill and the main breaker rating, yes. With 1,500 W already connected it needs 2 kW: on 1 kW it needs a higher sanctioned load first, at least 2 kW, and on 5 kW it fits at 35%."
+    "a": "If the expected demand, (the connected load + the AC's 1,450 W) × 0.6 (or the AC's own watts if that is more) rounded up to a whole kW, stays within the sanctioned kW on your bill and the main breaker rating, yes. With 1,500 W already connected it needs 2 kW: on 1 kW it needs a higher sanctioned load first, at least 2 kW, and on 5 kW it fits at 35%."
    },
    {
     "q": "What sanctioned load is needed for two ACs?",
@@ -134,7 +134,7 @@
   "key_facts": [
    "A Split AC 1.5 ton inverter adds about 1,450 W of running load and up to 1,900 W at full speed; a non-inverter AC of the same size adds a starting surge of about three times its running watts for a second or two.",
    "Current with everything on after adding an AC = (connected load + the AC's running watts) ÷ (volts × power factor): the default home goes from 8.2 A to 16 A at 230 V.",
-   "The sanctioned load a home needs is its connected load × 0.6 diversity, rounded up to a whole kW, the same rule as the sanctioned load calculator; if that is above the kW on the bill, apply to the DISCO for a higher sanctioned load before the AC is installed. At 5 kW or more a domestic connection moves to time-of-use billing.",
+   "The sanctioned load a home needs is its connected load × 0.6 diversity, rounded up to a whole kW and never less than the AC alone needs; the 0.6 is a planning estimate, not a NEPRA figure. If the result is above the kW on the bill, apply to the DISCO for a higher sanctioned load before the AC is installed. At 5 kW or more a domestic connection moves to time-of-use billing.",
    "Every AC needs its own circuit from the distribution board, with a copper cable of at least 2.5 mm² (7/29) and its own MCB; a Split AC 1.5 ton inverter needs a 16 A type C MCB on 2.5 mm² (7/29) cable, sized at the AC's maximum input with a safety margin; the AC wire size page also checks your cable length."
   ],
   "mistakes": [
@@ -356,8 +356,8 @@
     }
    ],
    "how": {
-    "tpl": "{{in.current_w}} W connected now + {{out.ac_run_w|int}} W for the {{out.ac_name|raw}} = {{out.new_total_w|int}} W. {{out.new_total_w|int}} W ÷ ({{out.volts}} V × {{out.pf|2}} power factor) = {{out.amps_after|1}} A, up from {{out.amps_now|1}} A today. Expected demand = {{out.new_total_kw|2}} kW × {{out.diversity|1}} diversity (not everything runs at once) = {{out.demand_kw|2}} kW, rounded up to a whole kW = {{out.needed_kw|int}} kW of sanctioned load, the same rule as the sanctioned load calculator; on {{out.sanctioned_kw}} kW the home {{out.verdict|raw}} ({{out.load_pct|int}}% of it). For a moment at compressor start or full speed the load is {{in.current_w}} W + {{out.ac_start_w|int}} W = {{out.peak_w|int}} W ({{out.peak_amps|1}} A). The AC's own circuit is designed at the AC's maximum input: {{out.ac_design_w|int}} W ÷ ({{out.volts}} V × {{out.ac_pf|2}}, the AC's own power factor) = {{out.ac_ib_a|1}} A; with the margin a compressor load gets, the next standard MCB is {{out.ac_breaker_a|int}} A type {{out.ac_curve|raw}} on a cable rated at least {{out.ac_cable_a|1}} A: {{out.ac_cable_mm2|1}} mm², rated {{out.ac_cable_rating_a|int}} A in {{out.ambient_c}} °C air, the same as on the AC wire size page.",
-    "text": "1,500 W connected now + 1,450 W for the Split AC 1.5 ton inverter = 2,950 W. 2,950 W ÷ (230 V × 0.8 power factor) = 16 A, up from 8.2 A today. Expected demand = 2.95 kW × 0.6 diversity (not everything runs at once) = 1.77 kW, rounded up to a whole kW = 2 kW of sanctioned load, the same rule as the sanctioned load calculator; on 2 kW the home is within the sanctioned load (89% of it). For a moment at compressor start or full speed the load is 1,500 W + 1,900 W = 3,400 W (18.5 A). The AC's own circuit is designed at the AC's maximum input: 1,900 W ÷ (230 V × 0.9, the AC's own power factor) = 9.2 A; with the margin a compressor load gets, the next standard MCB is 16 A type C on a cable rated at least 16 A: 2.5 mm², rated 19 A in 45 °C air, the same as on the AC wire size page."
+    "tpl": "{{in.current_w}} W connected now + {{out.ac_run_w|int}} W for the {{out.ac_name|raw}} = {{out.new_total_w|int}} W. {{out.new_total_w|int}} W ÷ ({{out.volts}} V × {{out.pf|2}} power factor) = {{out.amps_after|1}} A, up from {{out.amps_now|1}} A today. Expected demand = {{out.demand_text|raw}}. Rounded up to a whole kW = {{out.needed_kw|int}} kW of sanctioned load, the same rule as the sanctioned load calculator; on {{out.sanctioned_kw}} kW the home {{out.verdict|raw}} ({{out.load_pct|int}}% of it). For a moment at compressor start or full speed the load is {{in.current_w}} W + {{out.ac_start_w|int}} W = {{out.peak_w|int}} W ({{out.peak_amps|1}} A). The AC's own circuit is designed at the AC's maximum input: {{out.ac_design_w|int}} W ÷ ({{out.volts}} V × {{out.ac_pf|2}}, the AC's own power factor) = {{out.ac_ib_a|1}} A; with the margin a compressor load gets, the next standard MCB is {{out.ac_breaker_a|int}} A type {{out.ac_curve|raw}} on a cable rated at least {{out.ac_cable_a|1}} A: {{out.ac_cable_mm2|1}} mm², rated {{out.ac_cable_rating_a|int}} A in {{out.ambient_c}} °C air, the same as on the AC wire size page.",
+    "text": "1,500 W connected now + 1,450 W for the Split AC 1.5 ton inverter = 2,950 W. 2,950 W ÷ (230 V × 0.8 power factor) = 16 A, up from 8.2 A today. Expected demand = 2.95 kW × 0.6 diversity (a planning estimate: not everything runs at once) = 1.77 kW. Rounded up to a whole kW = 2 kW of sanctioned load, the same rule as the sanctioned load calculator; on 2 kW the home is within the sanctioned load (89% of it). For a moment at compressor start or full speed the load is 1,500 W + 1,900 W = 3,400 W (18.5 A). The AC's own circuit is designed at the AC's maximum input: 1,900 W ÷ (230 V × 0.9, the AC's own power factor) = 9.2 A; with the margin a compressor load gets, the next standard MCB is 16 A type C on a cable rated at least 16 A: 2.5 mm², rated 19 A in 45 °C air, the same as on the AC wire size page."
    },
    "submit": "Calculate",
    "legal": {
@@ -440,7 +440,7 @@
      "1,950 W",
      "10.6 A",
      "2 kW",
-     "59%"
+     "73%"
     ],
     [
      "1,000 W",
@@ -475,12 +475,12 @@
   "answer": "Adding a Split AC 1.5 ton inverter (1,450 W running) to a home with 1,500 W gives a new total of 2,950 W, or 16 A at 230 V. Not everything runs at once, so the expected demand is 2.95 kW × 0.6 = 1.77 kW, which needs a 2 kW sanctioned load: this home on 2 kW is within the sanctioned load. New total = current watts + the AC's running watts.",
   "quick": "Adding a Split AC 1.5 ton inverter to a home already using 1,500 W takes it to 16 A and needs a 2 kW sanctioned load. The AC's own circuit needs a 16 A MCB.",
   "formula": {
-   "text": "P_new = P_now + P_ac; I = P_new ÷ (V × PF); sanctioned kW needed = ceil(P_new ÷ 1000 × diversity)",
+   "text": "P_new = P_now + P_ac; I = P_new ÷ (V × PF); sanctioned kW needed = ceil(max(P_new × diversity, P_ac) ÷ 1000)",
    "lines": [
     "P_now = connected load today (every appliance installed, running watts)",
     "P_ac = the AC's running watts (its starting watts give the momentary peak)",
     "I = current in amps, V = supply voltage, PF = power factor",
-    "diversity = the share of the connected load expected to run at once (home default, as on the sanctioned load calculator); load % = expected demand ÷ sanctioned kW",
+    "diversity = the share of the connected load expected to run at once (home planning estimate, as on the sanctioned load calculator); the demand is never below P_ac, because the AC running alone draws its full watts; load % = expected demand ÷ sanctioned kW",
     "AC circuit: I_ac = P_ac,max ÷ (V × PF_ac) with P_ac,max = the AC's maximum input; MCB = next standard size ≥ I_ac × margin (compressor load); cable rated (after the air-temperature correction) ≥ the MCB and ≥ I_ac × margin"
    ]
   },
@@ -552,7 +552,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/load/load-before-adding-ac/#breadcrumb"
     },
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-24",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -614,7 +614,7 @@
       "name": "Can my meter handle a 1.5 ton AC?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "If the expected demand, (the connected load + the AC's 1,450 W) × 0.6 rounded up to a whole kW, stays within the sanctioned kW on your bill and the main breaker rating, yes. With 1,500 W already connected it needs 2 kW: on 1 kW it needs a higher sanctioned load first, at least 2 kW, and on 5 kW it fits at 35%."
+       "text": "If the expected demand, (the connected load + the AC's 1,450 W) × 0.6 (or the AC's own watts if that is more) rounded up to a whole kW, stays within the sanctioned kW on your bill and the main breaker rating, yes. With 1,500 W already connected it needs 2 kW: on 1 kW it needs a higher sanctioned load first, at least 2 kW, and on 5 kW it fits at 35%."
       }
      },
      {

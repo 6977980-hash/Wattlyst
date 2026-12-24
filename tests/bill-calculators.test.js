@@ -47,7 +47,8 @@ test('MF-01b (WL-109): engine bill lines are whole rupees and add up to the tota
 test('MF-02 (WL-110): E4 and N4 give the same minimum sanctioned load for the same two-AC home', () => {
   for (const current_w of [0, 800, 1500, 2950, 4000, 6000]) {
     const e4 = C.add_ac_check({ current_w, ac: 'ac-split-1-5ton-inverter', sanctioned_kw: 3 }, data);
-    const n4 = C.sanctioned_load({ connected_kw: e4.new_total_kw }, data);
+    // Same appliances in N4 as a list: the AC sets the floor of the demand on both pages (WL-324).
+    const n4 = C.sanctioned_load({ appliances_w: [...Array(20).fill(current_w / 20), e4.ac_run_w] }, data);
     assert.equal(e4.needed_kw, n4.recommended_kw, `${current_w} W`);
     assert.equal(e4.within_sanctioned, n4.recommended_kw <= 3);
   }

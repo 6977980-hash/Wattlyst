@@ -39,7 +39,7 @@
    "url": "/bill/sanctioned-load-calculator/"
   }
  ],
- "modified": "2026-11-22",
+ "modified": "2026-12-24",
  "content": {
   "intro": "",
   "sections": [
@@ -207,8 +207,8 @@
     }
    ],
    "how": {
-    "tpl": "{{out.connected_kw|1}} kW connected × {{out.diversity|2}} diversity = {{out.demand_kw|2}} kW expected at the same time. Rounded up to a whole kW, and never below {{d.min_sanctioned_kw|int}} kW: {{out.recommended_kw|int}} kW. A connection of {{d.tou_threshold_kw|int}} kW or more must have a time-of-use meter and loses protected-slab eligibility. Under net billing the largest solar system you may connect equals the sanctioned load, {{out.net_billing_cap_kw|int}} kW here. A motor's starting surge lasts seconds and does not raise the sanctioned load; it matters for inverter and generator sizing.",
-    "text": "6 kW connected × 0.6 diversity = 3.6 kW expected at the same time. Rounded up to a whole kW, and never below 1 kW: 4 kW. A connection of 5 kW or more must have a time-of-use meter and loses protected-slab eligibility. Under net billing the largest solar system you may connect equals the sanctioned load, 4 kW here. A motor's starting surge lasts seconds and does not raise the sanctioned load; it matters for inverter and generator sizing."
+    "tpl": "{{out.connected_kw|1}} kW connected × {{out.diversity|2}} diversity = {{out.demand_kw|2}} kW expected at the same time. Rounded up to a whole kW, and never below {{d.min_sanctioned_kw|int}} kW: {{out.recommended_kw|int}} kW. A connection of {{d.tou_threshold_kw|int}} kW or more must have a time-of-use meter and loses protected-slab eligibility. Under net billing the largest solar system you may connect equals the sanctioned load, {{out.net_billing_cap_kw|int}} kW here. A motor's starting surge lasts seconds and does not raise the sanctioned load; it matters for inverter and generator sizing. The diversity factor is a planning estimate: if one appliance alone draws more than this result, such as an AC in a small home, take that appliance's own kW, rounded up.",
+    "text": "6 kW connected × 0.6 diversity = 3.6 kW expected at the same time. Rounded up to a whole kW, and never below 1 kW: 4 kW. A connection of 5 kW or more must have a time-of-use meter and loses protected-slab eligibility. Under net billing the largest solar system you may connect equals the sanctioned load, 4 kW here. A motor's starting surge lasts seconds and does not raise the sanctioned load; it matters for inverter and generator sizing. The diversity factor is a planning estimate: if one appliance alone draws more than this result, such as an AC in a small home, take that appliance's own kW, rounded up."
    },
    "submit": "Calculate",
    "legal": {
@@ -407,7 +407,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/sanctioned-load-calculator/#breadcrumb"
     },
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-24",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
