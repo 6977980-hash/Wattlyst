@@ -280,9 +280,12 @@ final class Wattlyst_Head {
 			'region'             => array_values( $a['consent_regions'] ?? array() ),
 		);
 		$src     = 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( $id );
+		// ?load= holds the visitor's calculator inputs: Google gets the page address and the referrer without it (WL-312).
+		// The tool script does the rest (address change after Calculate, form address, WhatsApp link).
 		$js      = 'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+			. 'function wlU(u){try{u=new URL(u);u.searchParams.delete("load");return u.href}catch(e){return""}}'
 			. 'gtag("consent","default",' . wp_json_encode( $denied ) . ');'
-			. 'gtag("js",new Date());gtag("config",' . wp_json_encode( $id ) . ',{allow_google_signals:false});'
+			. 'gtag("js",new Date());gtag("config",' . wp_json_encode( $id ) . ',{allow_google_signals:false,page_location:wlU(location.href),page_referrer:wlU(document.referrer)});'
 			. '(function(){var e=["pointerdown","keydown","scroll","touchstart"],d=0;function l(){if(d)return;d=1;'
 			. 'e.forEach(function(n){removeEventListener(n,l)});var s=document.createElement("script");s.async=true;'
 			. 's.src=' . wp_json_encode( $src ) . ';document.head.appendChild(s)}'

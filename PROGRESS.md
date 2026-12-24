@@ -1,6 +1,22 @@
 # Progress
 
-## Handoff for next phase (after audit 2026-12-13 fix Phase 6, GSC + Bing search fixes, v0.9.11) — written by the "Fix Phase 6 Google and Bing search" thread, 2026-12-14
+## Handoff for next phase (after ChatGPT audit cross-check Batch 1, v0.9.14) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-24
+
+Owner approved Batch 1 only. Report, verdicts and the other batches: project folder `electricity-tool-hub/audit/2026-12-24/chatgpt-cross-check-2026-12-24.md` (WL-300 to WL-316). Every batch needs the owner's yes, and a second yes before it goes live. The Phase 6 handoff below still holds.
+
+**What is where (WL-312, calculator inputs stay out of Google Analytics)**
+- `includes/class-wattlyst-head.php` `analytics()`: inline `wlU()` removes `load` from the page address and the referrer given to gtag's config.
+- `assets/js/wattlyst-tool.js`: `History.prototype.replaceState.call(...)` after Calculate (Google wraps `history.replaceState`), `form.action` = the page path, WhatsApp click stops before Google's outbound-link listener.
+- Test: `tests/speed-hygiene.test.js` "WL-312".
+
+**Do not touch / watch**
+- Never call `history.replaceState` / `pushState` directly in the browser scripts, and give any new link that carries inputs the same click guard.
+- GA page views drop after this release: the second page view on Calculate is gone.
+
+**Open to-dos**
+- Batches 2 and 3 (after 31 Jan 2027 in the plan) and Batch 4 (official source or PEC engineer) wait for the owner.
+
+## Earlier handoff (after audit 2026-12-13 fix Phase 6, GSC + Bing search fixes, v0.9.11) — written by the "Fix Phase 6 Google and Bing search" thread, 2026-12-14
 
 Owner approved all Dec 2026 audit phases back to back (13 Dec). Phase 6 did WL-290, WL-291 and WL-288 (PR #72, v0.9.11) and then WL-289 (v0.9.12): the owner chose two pages, so C2 (generator wattage) is merged into C1 and C4 (running vs starting watts) into C3. WL-293 (no sitewide template changes, fewest deploys) applied: only content on the named pages and the JS versioning changed. The Phase 1 to 4 handoffs below still hold.
 
@@ -1110,6 +1126,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-12-14 | WL-276 DISCO pages unique local content (owner chose option A): NEPRA FY 2024-25 service record section (losses, recovery, interruptions, outage hours, load shedding) on F2 to F11 + ur-F2 from new data/disco-performance.json; plugin v0.9.13 | done: tests green, local WordPress checked, live checked | PR #74 merged 2026-12-14 |
 | 2026-12-14 | Audit 2026-12-13 fix Phase 6 (owner yes, phases back to back): quick answers + exact Roman Urdu FAQs for live GSC queries on H7, H5, H3, W1, W2, W3, B5, C5 (WL-290), Bing winners E6/A9 quick + A5 55 kW 400 V (WL-291), per-file JS ?ver= (WL-288); WL-289 waits for the owner; plugin v0.9.11 | done: tests green, local WordPress checked | PR #72 |
 | 2026-12-14 | Audit 2026-12-13 fix Phase 6 part 2, WL-289 (owner chose two pages): C2 merged into C1, C4 into C3, one-hop 301s from specs/redirects.csv, sync drafts pages that are no longer live, keywords kept; plugin v0.9.12 | done: tests green, local WordPress checked (old page drafted, 301 one hop, sitemap once) | PR #73 |
+| 2026-12-24 | ChatGPT audit cross-check Batch 1 (owner yes for this batch only): calculator inputs in ?load= no longer reach Google Analytics (page address, referrer, form address, page view after Calculate, WhatsApp click) (WL-312); plugin v0.9.14 | tests green, local WordPress checked; live only after the owner's second yes | PR pending |
 
 ## Owner to do
 - Audit Phase 4: one Hostinger redirect so http and www go straight to https://wattlyst.com (WL-40); HTML browser cache time of a few hours in LiteSpeed/Hostinger (WL-36); after deploy, open wp-admin once so the new build syncs and the cache is purged; before switching on the quote form, ask Hostinger which header carries the visitor IP and put it in data/site.json leads.client_ip_header (WL-64); 2FA for wp-admin.
