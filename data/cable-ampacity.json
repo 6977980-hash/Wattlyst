@@ -2,7 +2,7 @@
  "_meta": {
   "source": "IEC 60364-5-52:2009 Table B.52.4 (PVC insulated copper, two loaded conductors: single-phase and DC) and Table B.52.5 (three loaded conductors: three-phase), 30 C ambient, 1 to 120 mm2 (the 50 to 120 mm2 rows added 2026-10-21 for battery and inverter DC cables, audit WL-170): columns B1 (insulated conductors in conduit on or in a masonry wall; NOT A1, conduit in a thermally insulated wall, which is rated lower) and C (clipped direct). The 1 mm2 row is not in Tables B.52.4/B.52.5 (they start at 1.5 mm2); its values are the same-basis BS 7671 Table 4D1A figures (methods B and C, two and three loaded conductors). Correction factors: Table B.52.14 (ambient air other than 30 C, PVC) and Table B.52.17 row 1 (circuits bunched in air, on a surface, embedded or enclosed). Pakistani n/d sizes converted with formulas.md section W (A = n x pi x (d x 25.4 / 2)^2) and rated as the largest IEC size not above their real area (one rule for every wiring page, conservative).",
   "checked": "2026-10-21",
-  "status": "Engineer to confirm against the IEC tables and Pakistan Cables / Fast Cables datasheets. Every rating is multiplied by the ambient factor (design air temperature, default derating.default_ambient_c, a conservative hot-climate value pending PEC review, editable on the page) and the grouping factor (circuits in one conduit, default 1).",
+  "status": "Engineer to confirm against the IEC tables and Pakistan Cables / Fast Cables datasheets. Every rating is multiplied by the ambient factor (design air temperature, default derating.default_ambient_c, a conservative hot-climate value, editable on the page) and the grouping factor (circuits in one conduit, default 1).",
   "engineer_confirm": [
    "ampacity",
    "ampacity_3ph_a",
@@ -310,7 +310,7 @@
  },
  "derating": {
   "_source": "IEC 60364-5-52:2009 Table B.52.14 (PVC, ambient air) and Table B.52.17 row 1 (bunched in air, on a surface, embedded or enclosed)",
-  "_status": "default_ambient_c is a conservative Pakistani summer design value pending PEC engineer review; ratings at 30 C are kept in the table above",
+  "_status": "default_ambient_c is a conservative Pakistani summer design value, editable on the page; ratings at 30 C are kept in the table above",
   "default_ambient_c": 45,
   "default_circuits": 1,
   "ambient_factors": [

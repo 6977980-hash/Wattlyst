@@ -225,7 +225,7 @@
    "h2": "What is copper wire ampacity and why does the installation method matter?",
    "p": [
     "Ampacity is the current a cable can carry continuously without its insulation getting too hot. The ratings here are for PVC-insulated copper from IEC 60364-5-52: method B1 is a cable in conduit inside a wall, which is most Pakistani house wiring and traps heat, so it is rated lower than method C, a cable clipped to a surface in free air. Pick the method that matches your installation.",
-    "Heat and grouping reduce the rating further. The IEC table is for {{data.cables.derating.ambient_factors.4.0|int}} °C air; the calculator multiplies every rating by the IEC correction factors for the air temperature you enter (in {{out.ambient_c|int}} °C air a PVC cable keeps {{out.ambient_factor|2}} of its rating) and for the circuits sharing the conduit. The default air temperature is a cautious Pakistani summer value awaiting review by a PEC-registered engineer. Aluminium is not rated here."
+    "Heat and grouping reduce the rating further. The IEC table is for {{data.cables.derating.ambient_factors.4.0|int}} °C air; the calculator multiplies every rating by the IEC correction factors for the air temperature you enter (in {{out.ambient_c|int}} °C air a PVC cable keeps {{out.ambient_factor|2}} of its rating) and for the circuits sharing the conduit. The default air temperature is a cautious Pakistani summer value. Aluminium is not rated here."
    ]
   },
   {
@@ -348,7 +348,7 @@
   "Treating copper-clad or aluminium wire as copper. Both need a larger size and different terminals; the ratings here are for copper only.",
   "Trusting the name on the roll. A cheap 7/29 with thin strands is not 2.5 mm²; buy from a known maker with the size printed on the sheath."
  ],
- "safety": "These sizes are planning values for copper cable in {{out.ambient_c|int}} °C air with {{out.circuits|int}} circuit in the conduit; the air temperature default awaits review by a PEC-registered engineer. A licensed electrician must confirm the cable, MCB and earth on site.",
+ "safety": "These sizes are planning values for copper cable in {{out.ambient_c|int}} °C air with {{out.circuits|int}} circuit in the conduit. A licensed electrician must confirm the cable, MCB and earth on site.",
  "faq": [
   {
    "q": "What is the maximum load on 7/29 wire?",
@@ -410,7 +410,6 @@
   "7/64",
   "B1",
   "IEC 60364-5-52",
-  "PEC",
   "twenty-nine"
  ],
  "sources": [

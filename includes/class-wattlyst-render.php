@@ -1088,14 +1088,15 @@ final class Wattlyst_Render {
 			if ( ! empty( $rev['same_as'][0] ) ) {
 				$rname = '<a href="' . esc_url( $rev['same_as'][0] ) . '" rel="noopener">' . $rname . '</a>';
 			}
-			$review = esc_html( $this->t( 'Technically reviewed by' ) ) . ' ' . $rname . ', ' . esc_html( $rev['credential'] ?? '' ) . '.';
+			$review = esc_html( $this->t( 'Technically reviewed by' ) ) . ' ' . $rname . ', ' . esc_html( $rev['credential'] ?? '' ) . '. ';
 		} else {
-			$review = esc_html( $this->t( 'Every formula is written out on the methodology page and checked against the official sources listed on this page. An independent review by a PEC-registered electrical engineer is not complete yet.' ) );
+			// Owner (24 Dec 2026): no "review pending" line before a real sign-off.
+			$review = '';
 		}
 		// Urdu page: the Urdu role names and bio line of content/ur/ui.json (author_roles, author_bio), the person's own facts.
 		$roles = $this->ur ? $this->t( 'author_roles' ) : implode( ' and ', $author['roles'] ) . ' of ' . ( $site['brand'] ?? '' );
 		$bio   = $this->ur ? $this->t( 'author_bio' ) : (string) ( $author['short_bio'] ?? '' );
-		return '<aside class="wl-author" aria-label="' . esc_attr( $this->t( 'About this page' ) ) . '"><p><strong>' . esc_html( $this->t( 'Written by' ) ) . '</strong> ' . $name . ', ' . esc_html( $roles ) . '.' . ( '' === $bio ? '' : ' ' . esc_html( $bio ) ) . '</p><p>' . $review . ' <a href="' . esc_url( Wattlyst_Tools::link( '/methodology/' ) ) . '">' . esc_html( $this->t( 'How we calculate' ) ) . '</a>.</p></aside>';
+		return '<aside class="wl-author" aria-label="' . esc_attr( $this->t( 'About this page' ) ) . '"><p><strong>' . esc_html( $this->t( 'Written by' ) ) . '</strong> ' . $name . ', ' . esc_html( $roles ) . '.' . ( '' === $bio ? '' : ' ' . esc_html( $bio ) ) . '</p><p>' . $review . '<a href="' . esc_url( Wattlyst_Tools::link( '/methodology/' ) ) . '">' . esc_html( $this->t( 'How we calculate' ) ) . '</a>.</p></aside>';
 	}
 
 	private function sources( string $h2 = '' ): string {
