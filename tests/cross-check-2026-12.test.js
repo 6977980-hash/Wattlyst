@@ -18,7 +18,7 @@ test('WL-303: no lithium pack count is drawn above the C-rate limit, on N7 and i
     if (!r.ok) continue;
     const kw = (load_w / data.defaults.inverter_eff_hybrid + r.idle_w) / 1000;
     assert.ok(kw / (r.lithium_packs * pack) <= limit + 1e-9, `${load_w} W ${hours} h: ${r.lithium_packs} packs`);
-    if (/load current/.test(r.lithium_basis)) byLoad++;
+    if (r.lithium_packs > Math.ceil(r.lithium_need_kwh / pack)) byLoad++;
   }
   assert.ok(byLoad > 0);
   const p = { loads: [{ name: 'x', watts: 6000, qty: 1, hours: 2 }], backup_w: 6000, backup_hours: 0.5, sanctioned_kw: 4, city: 'lahore' };

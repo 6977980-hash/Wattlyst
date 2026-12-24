@@ -97,9 +97,7 @@ export const backup_compare = calculator((i, d) => {
   const eta_h = dflt(d, 'inverter_eff_hybrid');
   const li_need_kwh = draw(eta_h) / dflt(d, 'dod_lifepo4');
   // Whole packs for the energy, and enough of them that no pack gives more than its C-rate limit (WL-303).
-  const by_energy = ceilSafe(li_need_kwh / pack.kwh);
-  const li_packs = Math.max(by_energy, ceilSafe(draw(eta_h) / hours / dflt(d, 'max_c_rate_lifepo4') / pack.kwh));
-  const lithium_basis = `set by the ${li_packs > by_energy ? 'load current' : 'backup energy'}`;
+  const li_packs = ceilSafe(Math.max(li_need_kwh, draw(eta_h) / hours / dflt(d, 'max_c_rate_lifepo4')) / pack.kwh);
   const li_kwh = li_packs * pack.kwh;
   const panel_w = pos(i, 'panel_w', dflt(d, 'panel_w'));
   const refill_kwh = draw(eta_h) / dflt(d, 'charge_eff_lifepo4');
@@ -126,7 +124,7 @@ export const backup_compare = calculator((i, d) => {
     load_w, surge_w, hours, days, years, tariff, fuel, fuel_price, city, margin, day_kwh, idle_w, backup_hours,
     ups_kva: ups.kva, ups_rated_w: ups.rated_w, bank_v: ups.battery_v, battery_ah: tub.ah, battery_v: tub.v, bank_wh, batteries, recharge_kwh_year, tubular_life_years: life_t,
     gen_kva: gen.kva, gen_rated_kw: gen.kva * pf, l_per_h, run_h_year, fuel_year, oil_year, oil_change_hours: up.oil_change_hours,
-    inverter_kw: inv.kw, lithium_need_kwh: li_need_kwh, lithium_packs: li_packs, lithium_basis, lithium_kwh: li_kwh, panels, panels_energy, string_min, panel_w, solar_kw: (panels * panel_w) / 1000, lifepo4_life_years: life_l,
+    inverter_kw: inv.kw, lithium_need_kwh: li_need_kwh, lithium_packs: li_packs, lithium_kwh: li_kwh, panels, panels_energy, string_min, panel_w, solar_kw: (panels * panel_w) / 1000, lifepo4_life_years: life_l,
     ...(ups_fits ? { ups_buy, ups_run_year, ups_repl, ups_repl_rs, ups_total, ups_per_hour: ups_total / backup_hours } : {}),
     gen_buy, gen_run_year, gen_total, gen_per_hour: gen_total / backup_hours,
     solar_buy, solar_repl, solar_repl_rs, solar_total, solar_per_hour: solar_total / backup_hours,

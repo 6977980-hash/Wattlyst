@@ -5,7 +5,7 @@
 Owner (24 Dec 2026): confirmed calculator bugs do not wait for 31 January; the rest of Batches 2 and 3 does. Going live needs the owner's separate yes.
 
 **What is where**
-- WL-303: lithium packs also counted by the load current: `backup_compare` (`lithium_basis`) and `hybridBank` in `engine/backup.js`; the decision text in `engine/decision.js`.
+- WL-303: lithium packs also counted by the load current: `backup_compare` and `hybridBank` in `engine/backup.js`; the decision text in `engine/decision.js`.
 - WL-309: `cheaper_vs_net_metering_rs` (optional card on D10, D11) and `compare_text` from `netLines` in `engine/bill.js`.
 - WL-313: notice `fpa_other_quarter` (`addOns` in `engine/bill.js`); the build sets the tariff's `fpa_per_unit.prefill`.
 - WL-316: lifeline minimum charge: data/tariff-pk-2026.json `lifeline_min_rs` with its source, applied in `billLines`.
@@ -17,6 +17,23 @@ Owner (24 Dec 2026): confirmed calculator bugs do not wait for 31 January; the r
 
 **Open to-dos**
 - After 31 Jan 2027, owner's yes needed: WL-300, 301, 304, 306, 307, 308, 310, 311, 314, 315 and the message for both bill boxes ticked (WL-313 second half). WL-302, WL-305 and the H6 points wait for a source or an engineer.
+
+## Earlier handoff (after removing the engineer review line, v0.9.15) — written by the "Remove PEC engineer review line" thread, 2026-12-24
+
+Owner (24 Dec 2026): no page may say an engineer review is pending, planned or in progress. Nothing about a technical review is printed until a real sign-off; the owner will then write it directly.
+
+**What is where**
+- `tools/build.js` trust block `reviewer`: prints `<h2>Technical review</h2>` + the reviewer only when `data/site.json` reviewer.status is `signed_off`, else nothing. The H2 now lives in the block (about, methodology); editorial policy no longer uses the block.
+- `includes/class-wattlyst-render.php` author box: the review sentence only when signed off, else just the "How we calculate" link. `content/ur/ui.json` lost the pending sentence; `content/ur/trust/about.html` shows its H2 only inside the signed-off branch.
+- Removed pending-review wording from H1 (how text + FAQ), W1, W2, W3, N18, editorial policy, the founder bio in `data/site.json`, and the `_status` note in `data/cable-ampacity.json`.
+- Test: `tests/review-claim.test.js` (skips itself once signed off).
+
+**Do not touch / watch**
+- Disclaimers that results are "not an engineer sign-off" and "ask a licensed electrician" stay; they make no review claim.
+- When a review is real: set reviewer fields + status `signed_off` in `data/site.json`; the block, byline "Reviewed" and schema `reviewedBy` switch on by themselves.
+
+**Open to-dos**
+- Unchanged from the previous handoff: ChatGPT cross-check Batches 2, 3 and 4 wait for the owner.
 
 ## Earlier handoff (after ChatGPT audit cross-check Batch 1, v0.9.14) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-24
 
