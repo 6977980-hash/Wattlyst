@@ -59,7 +59,7 @@ export const home_decision = calculator((i, d) => {
 
   if (need) {
     // Hybrid: the bank, and the grid-tie hybrid inverter's premium over an on-grid one; it also carries the backup load.
-    const [units, item, battery] = hybridBank(p, d);
+    const [units, item, battery, byLoad] = hybridBank(p, d);
     const [premium, known, hw, above, hkw] = hybridPremium(cp, p.net_billing_inverter_kw, Math.max(p.backup_w * p.margin, p.backup_surge_w) / 1000, dflt(d, 'hybrid_bank_v'));
     const repl = Math.max(0, Math.floor((years - 1e-9) / bp.battery_life_years[p.chemistry]));
     const bat = units * mid(item);
@@ -69,7 +69,7 @@ export const home_decision = calculator((i, d) => {
     const y = add('hybrid', `Hybrid solar${K} + ${battery}`, og[0] + premium + units * item.low, og[1] + premium + units * item.high, repl * bat, Math.max(0, netSaving(p, d, 1, g, 0)), 0, !kw ? NOSUN : hy ? `${hours} from the battery` : `Fewer than ${sm} panels: too few to start a hybrid inverter`, hy);
     // The hybrid inverter named at the size to buy (WL-281); the battery as the range it is priced at (WL-268).
     const hbuy = buyKw(stdSize(dflt(d, 'standard_inverter_kw'), hkw), hkw);
-    if (hy) lines.push(`${y.option}: ${y.price} (the on-grid price plus ${rs(units * item.low)} to ${rs(units * item.high)} of battery and ${known ? `${rs(premium)} extra for a ${hbuy} hybrid inverter` : `a ${hbuy} hybrid inverter: our price lists show no extra cost over an on-grid one, so none is added`}${above ? ' (above our list: rough)' : ''}), saves ${rs(y.saving)} a month (exports only while the grid is on), battery replacements ${rs(repl * bat)}, net ${y.net}.`);
+    if (hy) lines.push(`${y.option}: ${y.price} (the on-grid price plus ${rs(units * item.low)} to ${rs(units * item.high)} of battery${byLoad ? ' (packs set by the load current)' : ''} and ${known ? `${rs(premium)} extra for a ${hbuy} hybrid inverter` : `a ${hbuy} hybrid inverter: our price lists show no extra cost over an on-grid one, so none is added`}${above ? ' (above our list: rough)' : ''}), saves ${rs(y.saving)} a month (exports only while the grid is on), battery replacements ${rs(repl * bat)}, net ${y.net}.`);
     Object.assign(out, { hybrid_battery: battery, hybrid_battery_units: units, hybrid_inverter_kw: hkw, hybrid_inverter_buy: hbuy, hybrid_premium_rs: premium, hybrid_premium_known: known, hybrid_replacements: repl, low_confidence: out.low_confidence || hw || (item.n_sources ?? 0) < 2 });
 
     // UPS or generator (N7) on one bill baseline: a UPS recharge adds units to the whole bill, a generator takes the

@@ -130,6 +130,8 @@ export async function loadInputs() {
     };
     data.bill_status.line = `Effective: ${data.bill_status.effective}. Verified: ${data.bill_status.verified}. Next review: ${data.bill_status.next}. Previous value: ${data.bill_status.previous}.`;
   }
+  // The FPA the bill pages pre-fill and its quarter, so the engine can warn when an older quarter keeps it (WL-313).
+  if (data.fpa_latest) data.tariff.addons_secondary.fpa_per_unit.prefill = { rate: data.fpa_latest.fpa_per_unit, period: data.fpa_latest.qta_period };
   // The QTA quarter the pages pre-fill: the quarter of the newest Bill Index month (audit 2026-12-13 WL-252).
   data.qta_current = newest.qta_period;
   // Fuel price day as page text ("21 October 2026"), from the ISO date in data (WL-159).

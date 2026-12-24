@@ -38,7 +38,7 @@
    "url": "/guides/net-billing-pakistan/"
   }
  ],
- "modified": "2026-12-13",
+ "modified": "2026-12-24",
  "content": {
   "intro": "",
   "sections": [
@@ -270,6 +270,14 @@
      "value": "Rs 9,901"
     },
     {
+     "key": "cheaper_vs_net_metering_rs",
+     "label": "Net billing is cheaper by",
+     "spec": "rs",
+     "optional": true,
+     "label_ur": "Net billing itni sasti hai",
+     "value": ""
+    },
+    {
      "key": "export_credit_rs",
      "label": "Credit for exported units",
      "spec": "rs",
@@ -278,8 +286,8 @@
     }
    ],
    "how": {
-    "tpl": "Import: {{out.import_calc}} = {{out.import_energy_rs|rs}}. Export credit: {{out.export_units}} units × {{out.buyback_rs|rs2}} = {{out.export_credit_rs|rs}}. Net billing energy charge = {{out.import_energy_rs|rs}} − {{out.export_credit_rs|rs}} = {{out.net_energy_rs|rs}} (credit carried forward: {{out.carry_forward_rs|rs}}). Old net metering: {{out.nm_calc}} = {{out.net_metering_rs|rs}}. Net billing costs {{out.extra_vs_net_metering_rs|rs}} more. Fixed charges, surcharges, adjustments and GST come on top of both (the ToU bill calculator gives the full bill at {{d.tou_threshold_kw|int}} kW or more).",
-    "text": "Import: 400 units at the slab rate of Rs 36.46 = Rs 14,584. Export credit: 300 units × Rs 8.13 = Rs 2,439. Net billing energy charge = Rs 14,584 − Rs 2,439 = Rs 12,145 (credit carried forward: Rs 0). Old net metering: 400 − 300 = 100 net units at Rs 22.44 = Rs 2,244. Net billing costs Rs 9,901 more. Fixed charges, surcharges, adjustments and GST come on top of both (the ToU bill calculator gives the full bill at 5 kW or more)."
+    "tpl": "Import: {{out.import_calc}} = {{out.import_energy_rs|rs}}. Export credit: {{out.export_units}} units × {{out.buyback_rs|rs2}} = {{out.export_credit_rs|rs}}. Net billing energy charge = {{out.import_energy_rs|rs}} − {{out.export_credit_rs|rs}} = {{out.net_energy_rs|rs}} (credit carried forward: {{out.carry_forward_rs|rs}}). Old net metering: {{out.nm_calc}} = {{out.net_metering_rs|rs}}. Compared: {{out.compare_text}}. Fixed charges, surcharges, adjustments and GST come on top of both (the ToU bill calculator gives the full bill at {{d.tou_threshold_kw|int}} kW or more).",
+    "text": "Import: 400 units at the slab rate of Rs 36.46 = Rs 14,584. Export credit: 300 units × Rs 8.13 = Rs 2,439. Net billing energy charge = Rs 14,584 − Rs 2,439 = Rs 12,145 (credit carried forward: Rs 0). Old net metering: 400 − 300 = 100 net units at Rs 22.44 = Rs 2,244. Compared: net billing costs Rs 9,901 more. Fixed charges, surcharges, adjustments and GST come on top of both (the ToU bill calculator gives the full bill at 5 kW or more)."
    },
    "submit": "Compare net billing and net metering",
    "legal": {
@@ -305,6 +313,7 @@
     "appliance_unknown": "Pick an appliance from the list, or choose Custom and enter its watts.",
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
     "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
+    "fpa_other_quarter": "You chose an older quarter, but the FPA box still has the newest rate, so this estimate can be too high or too low. Type the FPA rate printed on that bill; the Bill Index page lists the rates of past months.",
     "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
@@ -442,7 +451,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/guides/net-billing-pakistan/#breadcrumb"
     },
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-24",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }
@@ -462,7 +471,7 @@
      "@id": "https://wattlyst.com/#organization"
     },
     "datePublished": "2026-10-14",
-    "dateModified": "2026-12-13"
+    "dateModified": "2026-12-24"
    },
    {
     "@type": "Person",

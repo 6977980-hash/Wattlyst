@@ -1,0 +1,63 @@
+// Cross-check of 24 Dec 2026: calculator results that were wrong at the edges (WL-303, WL-309, WL-313, WL-316).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { calculators as C } from '../engine/index.js';
+import { noticeCode } from '../engine/messages.js';
+import { loadInputs } from '../tools/build.js';
+
+const { data } = await loadInputs();
+const page = (id) => JSON.parse(fs.readFileSync(new URL(`../generated/pages/${id}.json`, import.meta.url), 'utf8')).content;
+const limit = data.defaults.max_c_rate_lifepo4;
+const pack = data.backup_prices.lithium_pack.kwh;
+
+test('WL-303: no lithium pack count is drawn above the C-rate limit, on N7 and in the home decision', () => {
+  let byLoad = 0;
+  for (const load_w of [300, 600, 1500, 3000, 4600, 4700, 6000]) for (const hours of [0.25, 0.5, 1, 4]) {
+    const r = C.backup_compare({ load_w, hours, years: 5, tariff: 36 }, data);
+    if (!r.ok) continue;
+    const kw = (load_w / data.defaults.inverter_eff_hybrid + r.idle_w) / 1000;
+    assert.ok(kw / (r.lithium_packs * pack) <= limit + 1e-9, `${load_w} W ${hours} h: ${r.lithium_packs} packs`);
+    if (/load current/.test(r.lithium_basis)) byLoad++;
+  }
+  assert.ok(byLoad > 0);
+  const p = { loads: [{ name: 'x', watts: 6000, qty: 1, hours: 2 }], backup_w: 6000, backup_hours: 0.5, sanctioned_kw: 4, city: 'lahore' };
+  const h = C.home_decision(p, data);
+  assert.equal(h.ok, true, h.error);
+  assert.equal(h.hybrid_battery_units, 2);
+  assert.ok((h.battery_draw_kwh / p.backup_hours) / (h.hybrid_battery_units * pack) <= limit);
+  if (h.hybrid_available) assert.match(h.decision_text, /packs set by the load current/);
+});
+
+test('WL-309: a cheaper net billing month says how much cheaper on D10 and D11', () => {
+  const i = { import_units: 300, export_units: 100, sanctioned_kw: 3 };
+  const hi = C.net_billing({ ...i, buyback_rs: 60 }, data);
+  assert.match(hi.compare_text, /costs Rs 1,852 less/);
+  const def = C.net_billing(i, data);
+  assert.equal(def.cheaper_vs_net_metering_rs, undefined);
+  assert.match(def.compare_text, /more$/);
+  for (const id of ['D10', 'D11']) assert.ok(page(id).tool.outputs.some((o) => o.key === 'cheaper_vs_net_metering_rs' && o.optional && o.value === ''), id);
+});
+
+test('WL-313: an older quarter that keeps the newest FPA gets a notice, nothing else does', () => {
+  const { rate, period } = data.tariff.addons_secondary.fpa_per_unit.prefill;
+  const old = Object.keys(data.tariff.addons_secondary.qta_per_unit).filter((k) => /^\d{4}/.test(k) && k < period);
+  assert.ok(old.length);
+  for (const q of old) assert.equal(noticeCode(C.bill_total({ units: 300, period: q, fpa_per_unit: rate }, data)), 'fpa_other_quarter');
+  assert.equal(noticeCode(C.bill_total({ units: 300, period, fpa_per_unit: rate }, data)), '');
+  assert.equal(noticeCode(C.bill_total({ units: 300, period: old[0], fpa_per_unit: rate + 1 }, data)), '');
+  assert.equal(noticeCode(C.bill_total({ units: 80, lifeline: true, period: old[0], fpa_per_unit: rate }, data)), '');
+  for (const id of ['F1', 'F2', 'F12', 'F14', 'ur-F1']) assert.ok(page(id).tool.msg?.fpa_other_quarter, `${id} ships the notice text`);
+});
+
+test('WL-316: a lifeline bill is never below the A-1 minimum charge; other categories are unchanged', () => {
+  const min = data.tariff.lifeline_min_rs;
+  for (const units of [0, 1, 10, 18]) {
+    const r = C.bill_total({ units, lifeline: true }, data);
+    assert.equal(r.energy_rs, min);
+    assert.match(r.energy_calc, /raised to the monthly minimum/);
+  }
+  assert.doesNotMatch(C.bill_total({ units: 40, lifeline: true }, data).energy_calc, /minimum/);
+  assert.equal(C.bill_total({ units: 0, sanctioned_kw: 1 }, data).energy_rs, 0);
+  assert.equal(C.bill_total({ units: 0, sanctioned_kw: 1, protected: true }, data).energy_rs, 0);
+});
