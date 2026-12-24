@@ -169,7 +169,7 @@
    "h2": "Does summer heat change the AC wire size?",
    "p": [
     "Yes. Cable ratings in the IEC table are for {{data.cables.derating.ambient_factors.4.0|int}} °C air. In {{out.ambient_c|int}} °C air a PVC cable keeps only {{out.ambient_factor|2}} of that rating, so 7/29 drops from {{out.ampacity_30c_a|int}} A to {{out.ampacity_a|int}} A. That still covers a 1.5 ton AC on a {{out.breaker_a|int}} A MCB, but not a 2 ton non-inverter on a {{ex.4.out.breaker_a|int}} A MCB, which needs {{ex.4.out.area_mm2|1}} mm² ({{ex.4.out.pk_size|raw}}).",
-    "The default air temperature is a cautious summer value for cable in a roof or outside wall; it is waiting for review by a PEC-registered engineer. Set your own above, and if other circuits share the conduit, enter how many in Advanced settings."
+    "The default air temperature is a cautious summer value for cable in a roof or outside wall. Set your own above, and if other circuits share the conduit, enter how many in Advanced settings."
    ]
   },
   {
@@ -285,7 +285,7 @@
   "Measuring the run in a straight line. Cable follows the walls and ceiling, so the real run, and the voltage drop, is often half as long again.",
   "Ignoring heat and grouping. A cable in a hot roof conduit, or several circuits in one conduit, carries less current than the table value; enter the air temperature and the number of circuits above and the calculator derates the cable."
  ],
- "safety": "These sizes are planning values for copper cable in {{out.ambient_c|int}} °C air with {{out.circuits|int}} circuit in the conduit; the air temperature default is a cautious summer value still awaiting review by a PEC-registered engineer. A licensed electrician must confirm the cable, the earth and the MCB on site, check the real heat and grouping, and connect the AC to a dedicated circuit.",
+ "safety": "These sizes are planning values for copper cable in {{out.ambient_c|int}} °C air with {{out.circuits|int}} circuit in the conduit; the air temperature default is a cautious summer value. A licensed electrician must confirm the cable, the earth and the MCB on site, check the real heat and grouping, and connect the AC to a dedicated circuit.",
  "faq": [
   {
    "q": "Which wire is best for a 1.5 ton inverter AC?",
@@ -335,8 +335,7 @@
   "2.5 mm²",
   "3/29",
   "7/29",
-  "7/36",
-  "PEC"
+  "7/36"
  ],
  "sources": [
   {
