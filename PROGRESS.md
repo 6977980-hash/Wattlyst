@@ -1,6 +1,21 @@
 # Progress
 
-## Handoff for next phase (after second-round calculation fixes, v0.9.17) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-24
+## Handoff for next phase (after overbilling checker fixes, v0.9.18) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-25
+
+Owner approved part A of the third ChatGPT round only (report: project folder `electricity-tool-hub/audit/chatgpt-round3-cross-check-2026-12-25.md`). Going live needs the owner's separate yes.
+
+**What is where**
+- WL-337, WL-338: `bill_audit`, moved from `engine/bill.js` to its own `engine/audit.js` to keep the homepage inside its JavaScript limit: no slab amounts for a Time-of-Use connection (flag `tou_no_slabs`), `protected` box for a protected home. WL-333: the "zero" sentence on N1 and ur-N1.
+- Tests: `tests/cross-check-2026-12.test.js` and new spec cases.
+
+**Do not touch / watch**
+- With the box unticked every result below the Time-of-Use load is the same as before, including the protection-at-risk comparison.
+- A weekly scheduled task updates only the fuel prices (Saturdays, owner's yes of 25 Dec).
+
+**Open to-dos**
+- Part B of the third round (WL-331, 332, 334, 336) joins the text fixes below, after 31 Jan 2027 and the owner's yes; WL-339 and WL-340 are optional; part C waits for an engineer.
+
+## Earlier handoff (after second-round calculation fixes, v0.9.17) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-24
 
 Owner approved part A of the second ChatGPT round only (report: project folder `electricity-tool-hub/audit/2026-12-24/chatgpt-round2-cross-check-2026-12-24.md`). Going live needs the owner's separate yes.
 
@@ -1177,7 +1192,8 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-12-14 | WL-276 DISCO pages unique local content (owner chose option A): NEPRA FY 2024-25 service record section (losses, recovery, interruptions, outage hours, load shedding) on F2 to F11 + ur-F2 from new data/disco-performance.json; plugin v0.9.13 | done: tests green, local WordPress checked, live checked | PR #74 merged 2026-12-14 |
 | 2026-12-14 | Audit 2026-12-13 fix Phase 6 (owner yes, phases back to back): quick answers + exact Roman Urdu FAQs for live GSC queries on H7, H5, H3, W1, W2, W3, B5, C5 (WL-290), Bing winners E6/A9 quick + A5 55 kW 400 V (WL-291), per-file JS ?ver= (WL-288); WL-289 waits for the owner; plugin v0.9.11 | done: tests green, local WordPress checked | PR #72 |
 | 2026-12-14 | Audit 2026-12-13 fix Phase 6 part 2, WL-289 (owner chose two pages): C2 merged into C1, C4 into C3, one-hop 301s from specs/redirects.csv, sync drafts pages that are no longer live, keywords kept; plugin v0.9.12 | done: tests green, local WordPress checked (old page drafted, 301 one hop, sitemap once) | PR #73 |
-| 2026-12-24 | Second-round calculation fixes: OGRA fuel prices of 24 Dec (WL-319), AC sanctioned load never below the AC alone (WL-324), C1 example (WL-322), W2/W3 formula lines (WL-327), v0.9.17 | built, waits for the owner's go-live yes |
+| 2026-12-25 | Overbilling checker: no slab amounts on a Time-of-Use meter (WL-337), protected box (WL-338), what a zero means (WL-333), v0.9.18 | built, waits for the owner's go-live yes |
+| 2026-12-24 | Second-round calculation fixes: OGRA fuel prices of 24 Dec (WL-319), AC sanctioned load never below the AC alone (WL-324), C1 example (WL-322), W2/W3 formula lines (WL-327), v0.9.17 | built, live 24 Dec (PR #79) |
 | 2026-12-24 | Cross-check calculation fixes (owner: do not delay confirmed math bugs): lithium packs by current (WL-303), net billing cheaper case (WL-309), old-quarter FPA notice (WL-313), lifeline minimum charge (WL-316); plugin v0.9.16 | tests green, 1,956 independent bills 0 mismatch; live only after the owner's yes | PR #78 |
 | 2026-12-24 | ChatGPT audit cross-check Batch 1 (owner yes for this batch only): calculator inputs in ?load= no longer reach Google Analytics (page address, referrer, form address, page view after Calculate, WhatsApp click) (WL-312); plugin v0.9.14 | tests green, local WordPress checked; live only after the owner's second yes | PR #76 |
 

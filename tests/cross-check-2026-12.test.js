@@ -1,4 +1,4 @@
-// Cross-check of 24 Dec 2026: calculator results that were wrong at the edges (WL-303, WL-309, WL-313, WL-316).
+// Cross-check of 24 Dec 2026: calculator results that were wrong at the edges (WL-303, WL-309, WL-313, WL-316, WL-322, WL-324, WL-327, WL-333, WL-337, WL-338).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -82,4 +82,34 @@ test('WL-322: the C1 example names the figure that really sets the generator siz
 
 test('WL-327: the W2 and W3 formulas say which breakers take the margin', () => {
   for (const id of ['W2', 'W3']) assert.match(page(id).formula.text, /I_b × margin for motor, AC.*heater loads/, id);
+});
+
+test('WL-337: the overbilling check never prices a slab effect on a Time-of-Use connection', () => {
+  const amounts = page('N1').tool.outputs.filter((o) => ['billed_rs', 'fair_rs', 'extra_rs'].includes(o.key));
+  assert.equal(amounts.length, 3);
+  for (const o of amounts) assert.equal(o.optional, true, `${o.key} hides when the engine gives no amount`);
+  for (const sanctioned_kw of [5, 6, 10]) for (let units = 0; units <= 1200; units += 25) for (const days of [28, 30, 36, 45]) {
+    const r = C.bill_audit({ units, days, sanctioned_kw }, data);
+    assert.equal(noticeCode(r), 'tou_no_slabs');
+    assert.deepEqual([r.slab_jump, r.protection_at_risk, r.extra_rs, r.billed_rs], [false, false, undefined, undefined]);
+  }
+  for (const id of ['N1', 'ur-N1']) assert.ok(page(id).tool.msg?.tou_no_slabs, `${id} ships the notice text`);
+});
+
+test('WL-338: a protected home is priced as the bill calculator prices it, and a long cycle only stretches the slabs', () => {
+  for (let units = 1; units <= data.defaults.protected_max_units; units++) for (const sanctioned_kw of [1, 2, 4]) {
+    const bill = C.bill_energy({ units, protected: true, sanctioned_kw }, data);
+    for (const days of [20, 30, 31, 36, 60]) {
+      const r = C.bill_audit({ units, days, sanctioned_kw, protected: true }, data);
+      assert.ok(Math.abs(r.billed_rs - (bill.energy_rs + bill.fixed_rs)) < 1e-9, `${units} units, ${sanctioned_kw} kW`);
+      assert.ok(r.fair_rs <= r.billed_rs + 1e-9 && Math.abs(r.extra_rs - (r.billed_rs - r.fair_rs)) < 1e-9);
+      if (days <= data.defaults.bill_month_days) assert.equal(r.extra_rs, 0, `${units} units over ${days} days`);
+    }
+  }
+});
+
+test('WL-333: a zero result is not called a correct bill', () => {
+  const text = JSON.stringify(page('N1'));
+  assert.doesNotMatch(text, /slab-correct/);
+  assert.match(text, /does not mean the bill is right/);
 });

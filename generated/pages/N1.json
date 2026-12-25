@@ -40,15 +40,15 @@
   "en": "/bill/bill-audit-overbilling-checker/",
   "ur": "/ur/bill/bill-audit-overbilling-checker/"
  },
- "modified": "2026-12-13",
+ "modified": "2026-12-25",
  "content": {
   "intro": "",
   "sections": [
    {
     "h2": "How does the overbilling check work?",
     "p": [
-     "Under the unprotected domestic tariff every unit in the month is charged at the rate of the slab the month's total reaches. That makes the number of days between readings matter: a bill that covers 36 days instead of 30 collects more units, and if those extra units cross a slab boundary, the whole month is charged at the higher rate. The check scales your units to a thirty-day month, 267 units for the default bill, and works out what the same units would cost at the slab a normal month would reach.",
-     "The difference, Rs 1,125 on the default bill, is the amount a long cycle may have added in energy and fixed charge. GST and the per-unit surcharges would add to it. If the result is zero, the cycle did not change your slab and the bill is at least slab-correct."
+     "Tick the box if the home is protected; at 5 kW or more the meter is Time-of-Use and has no slabs, so no slab amount is shown. Under the unprotected domestic tariff every unit in the month is charged at the rate of the slab the month's total reaches. That makes the number of days between readings matter: a bill that covers 36 days instead of 30 collects more units, and if those extra units cross a slab boundary, the whole month is charged at the higher rate. The check scales your units to a thirty-day month, 267 units for the default bill, and works out what the same units would cost at the slab a normal month would reach.",
+     "The difference, Rs 1,125 on the default bill, is the amount a long cycle may have added in energy and fixed charge. GST and the per-unit surcharges would add to it. If the result is zero, the reading cycle did not add a slab charge. It does not mean the bill is right: this check never sees the rate, category or total printed on your bill, so compare those lines, the FPA and the taxes separately."
     ]
    },
    {
@@ -138,7 +138,7 @@
   ],
   "tool": {
    "calc": "bill_audit",
-   "module": "bill.js",
+   "module": "audit.js",
    "data_keys": [
     "tariff"
    ],
@@ -164,6 +164,13 @@
      "unit": "kW",
      "default": 1,
      "hint": "The kW printed on the bill; it sets the fixed charge, which also moves with the slab."
+    },
+    {
+     "name": "protected",
+     "label": "Protected consumer",
+     "type": "checkbox",
+     "default": false,
+     "hint": "Tick if the bill prints the protected category. Unticked, the amounts use the unprotected slabs."
     },
     {
      "name": "prev_year_units",
@@ -194,6 +201,7 @@
      "key": "extra_rs",
      "label": "Possible extra from the long cycle",
      "spec": "rs",
+     "optional": true,
      "label_ur": "Lambe cycle se mumkina izafi raqam",
      "value": "Rs 1,125"
     },
@@ -208,6 +216,7 @@
      "key": "billed_rs",
      "label": "Energy + fixed as billed",
      "spec": "rs",
+     "optional": true,
      "label_ur": "Energy + fixed jaisa bill mein hai",
      "value": "Rs 12,067"
     },
@@ -215,6 +224,7 @@
      "key": "fair_rs",
      "label": "Energy + fixed at the normal-month slab",
      "spec": "rs",
+     "optional": true,
      "label_ur": "Energy + fixed aam mahine ki slab par",
      "value": "Rs 10,942"
     },
@@ -228,8 +238,8 @@
     }
    ],
    "how": {
-    "tpl": "{{out.units}} units × {{d.bill_month_days|int}} ÷ {{out.days}} days = {{out.units_30|int}} units in a normal month. Energy and fixed charge as billed, at the slab for {{out.units}} units: {{out.billed_rs|rs}}. The same {{out.units}} units at {{out.fair_basis|raw}}: {{out.fair_rs|rs}}. Possible extra from the long reading cycle: {{out.extra_rs|rs}} before surcharges and GST.",
-    "text": "320 units × 30 ÷ 36 days = 267 units in a normal month. Energy and fixed charge as billed, at the slab for 320 units: Rs 12,067. The same 320 units at the slab 267 units would reach: Rs 10,942. Possible extra from the long reading cycle: Rs 1,125 before surcharges and GST."
+    "tpl": "{{out.units}} units × {{d.bill_month_days|int}} ÷ {{out.days}} days = {{out.units_30|int}} units in a normal month. Energy and fixed charge as billed, at the {{out.billed_basis|raw}} slab for {{out.units}} units: {{out.billed_rs|rs}}. The same {{out.units}} units at {{out.fair_basis|raw}}: {{out.fair_rs|rs}}. Possible extra from the long reading cycle: {{out.extra_rs|rs}} before surcharges and GST.",
+    "text": "320 units × 30 ÷ 36 days = 267 units in a normal month. Energy and fixed charge as billed, at the unprotected slab for 320 units: Rs 12,067. The same 320 units at the slab 267 units would reach: Rs 10,942. Possible extra from the long reading cycle: Rs 1,125 before surcharges and GST."
    },
    "submit": "Check the bill",
    "legal": {
@@ -256,6 +266,7 @@
     "tou_peak_estimate": "At 5 kW sanctioned load or more the import is billed on Time-of-Use rates, and the peak units are our estimate (a share of the import, see how it works). Enter the peak units from your ToU bill for your own figure.",
     "tou_bill_estimate": "At 5 kW sanctioned load or more the bill is on Time-of-Use rates, and the peak units are our estimate (a share of all units, see how it works). Enter the peak units from your ToU bill under Advanced for your own figure. ToU rates are below the top slab rates, so the same units can cost less at 5 kW than just below it.",
     "fpa_other_quarter": "You chose an older quarter, but the FPA box still has the newest rate, so this estimate can be too high or too low. Type the FPA rate printed on that bill; the Bill Index page lists the rates of past months.",
+    "tou_no_slabs": "At 5 kW sanctioned load or more the meter is Time-of-Use: units are charged by peak and off-peak hours, not by monthly slabs, so a long reading cycle cannot push them into a higher slab. No slab amount is shown; use the electricity bill calculator to check the Time-of-Use total.",
     "protected_over_limit": "Protected rates stop at 200 units a month. With more units than that this month is billed at unprotected rates, shown here, and the home loses protected status for the next six months.",
     "forecast_unavailable": "The live forecast is not available right now, so a typical day is shown. Try again later.",
     "typical_used": "Blank boxes in your list use the typical value for that appliance (its listed watts and hours a day, quantity 1). Type your own numbers for an exact result.",
@@ -363,6 +374,8 @@
     "long cycle = days between readings above the normal maximum",
     "slab jump = the thirty-day equivalent falls in a lower unprotected slab than the billed units",
     "protection at risk = billed units above the protected limit while the thirty-day equivalent is at or under it",
+    "protected home (box ticked, units within the protected limit) = the protected slab rates and fixed charge, compared with the same slabs stretched to the days read",
+    "Time-of-Use meter (a large sanctioned load) = no slabs, so no slab amount",
     "spike = units above last year's same month by more than the spike threshold"
    ]
   },
@@ -408,7 +421,7 @@
     "breadcrumb": {
      "@id": "https://wattlyst.com/bill/bill-audit-overbilling-checker/#breadcrumb"
     },
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-25",
     "author": {
      "@id": "https://wattlyst.com/#/person/ali-ahmad"
     }

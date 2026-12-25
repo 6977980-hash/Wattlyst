@@ -2,14 +2,14 @@
 import { calculator, CalcError, bool, has, num, pos, nonneg, dflt } from './core.js';
 import { fmt } from './format.js';
 
-function tariffOf(d) {
+export function tariffOf(d) {
   const t = d?.tariff;
   if (!t?.unprotected?.length || !t?.protected?.length) throw new CalcError('tariff_data_missing', 'tariff');
   return t;
 }
 
 /** Index of the band whose range contains units (bands sorted, last upto = null means "and above"). */
-function bandIndex(bands, units) {
+export function bandIndex(bands, units) {
   const idx = bands.findIndex((b) => b.upto === null || units <= b.upto);
   return idx === -1 ? bands.length - 1 : idx;
 }
@@ -263,54 +263,3 @@ export function netLines(i, d, R = (v) => v) {
 // 6 decimals, then to rupees, so a float error like 891.4999… cannot move a half), and the net, the carry-forward and
 // the comparison come from the rounded lines, so the printed lines add up (WL-246).
 export const net_billing = calculator((i, d) => netLines(i, d, (v) => Math.round(+v.toFixed(6))));
-
-/** Protected energy + fixed with every slab limit scaled by `scale` (a reading cycle longer or shorter than the billing month). */
-function proratedProtected(t, units, scale, kw) {
-  // The top limit never falls below the units: units_30 within the limit can scale back a hair under it in floating point.
-  const bands = t.protected.map((b, k, all) => ({ ...b, upto: k === all.length - 1 ? Math.max(b.upto * scale, units) : b.upto * scale }));
-  return energyCharge({ protected: bands }, units, 'protected', kw);
-}
-
-/**
- * N1 bill audit: units_30 = units × bill_month_days / days; slab_jump if the 30-day-equivalent falls in a lower band;
- * if 'protected' history was all ≤ 200 but this bill > 200 only because of a long cycle, flag it.
- * Fair bill: unprotected = every unit at the band the 30-day equivalent reaches; protection at risk = the protected
- * bill with each slab limit pro-rated by days ÷ bill_month_days (WL-111). Estimate only, never an official finding.
- */
-export const bill_audit = calculator((i, d) => {
-  const t = tariffOf(d);
-  const units = nonneg(i, 'units');
-  const days = pos(i, 'days');
-  const cycle = dflt(d, 'bill_month_days');
-  const units_30 = (units * cycle) / days;
-  const bands = t.unprotected;
-  const limit = dflt(d, 'protected_max_units');
-  // Only a cycle longer than 30 days can push units into a higher band; a short cycle never overcharges.
-  const slab_jump = bandIndex(bands, units_30) < bandIndex(bands, units);
-  const protection_at_risk = units > limit && units_30 <= limit;
-  const out = { units, days, units_30, long_cycle: days > dflt(d, 'max_normal_cycle_days'), slab_jump, protection_at_risk };
-  if (has(i, 'sanctioned_kw')) {
-    const kw = pos(i, 'sanctioned_kw');
-    const actual = energyCharge(t, units, 'unprotected', kw);
-    // A home that lost protected status only to the long cycle should have had its protected bill, slab limits
-    // pro-rated to the days read; otherwise all billed units at the rate (and fixed charge) of the band the 30-day equivalent reaches.
-    let fair_rs;
-    if (protection_at_risk) {
-      const p = proratedProtected(t, units, days / cycle, kw);
-      fair_rs = p.energy_rs + p.fixed_rs;
-    } else {
-      const fair = energyCharge(t, units_30, 'unprotected', kw);
-      fair_rs = units * fair.rate + fair.fixed_rs;
-    }
-    out.billed_rs = actual.energy_rs + actual.fixed_rs;
-    out.fair_rs = fair_rs;
-    out.fair_protected = protection_at_risk;
-    out.fair_basis = protection_at_risk ? 'the protected rates the home had, each protected slab stretched to the days read' : `the slab ${Math.round(units_30)} units would reach`;
-    out.extra_rs = Math.max(0, out.billed_rs - fair_rs);
-  }
-  if (has(i, 'prev_year_units')) {
-    const prev = nonneg(i, 'prev_year_units');
-    out.spike = prev > 0 && units > prev * (1 + dflt(d, 'spike_threshold'));
-  }
-  return out;
-});
