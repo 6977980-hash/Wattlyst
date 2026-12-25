@@ -12087,5 +12087,92 @@
     },
     "tolerance": 0.001,
     "note": "WL-324: same rule as E4"
+  },
+  {
+    "calc": "bill_audit",
+    "name": "Protected home, 150 units in a normal month",
+    "inputs": {
+      "units": 150,
+      "days": 30,
+      "sanctioned_kw": 1,
+      "protected": true
+    },
+    "expected": {
+      "billed_rs": 2004.5,
+      "fair_rs": 2004.5,
+      "extra_rs": 0,
+      "slab_jump": false,
+      "billed_basis": "protected"
+    },
+    "tolerance": 0.001,
+    "note": "Cross-check 2026-12-25 WL-338: 100 x 10.54 + 50 x 13.01 + 300 x 1 kW = 2,004.50 (F1 protected energy and fixed charge)"
+  },
+  {
+    "calc": "bill_audit",
+    "name": "Protected home, 150 units over 36 days",
+    "inputs": {
+      "units": 150,
+      "days": 36,
+      "sanctioned_kw": 1,
+      "protected": true
+    },
+    "expected": {
+      "units_30": 125,
+      "billed_rs": 2004.5,
+      "fair_rs": 1955.1,
+      "extra_rs": 49.4,
+      "slab_jump": false
+    },
+    "tolerance": 0.001,
+    "note": "WL-338: first slab 100 x 36/30 = 120 units: 120 x 10.54 + 30 x 13.01 + 300 = 1,955.10"
+  },
+  {
+    "calc": "bill_audit",
+    "name": "Protected ticked with 320 units: billed unprotected, with the notice",
+    "inputs": {
+      "units": 320,
+      "days": 30,
+      "sanctioned_kw": 1,
+      "protected": true
+    },
+    "expected": {
+      "protected_over_limit": true,
+      "extra_rs": 0
+    },
+    "tolerance": 0.001,
+    "note": "WL-338: above the protected limit the month is unprotected"
+  },
+  {
+    "calc": "bill_audit",
+    "name": "5 kW Time-of-Use connection: no slab effect",
+    "inputs": {
+      "units": 320,
+      "days": 36,
+      "sanctioned_kw": 5
+    },
+    "expected": {
+      "units_30": 266.6667,
+      "long_cycle": true,
+      "slab_jump": false,
+      "protection_at_risk": false,
+      "tou_no_slabs": true
+    },
+    "tolerance": 0.001,
+    "note": "Cross-check 2026-12-25 WL-337: ToU energy has peak and off-peak rates, no monthly slabs"
+  },
+  {
+    "calc": "bill_audit",
+    "name": "Protected ticked at 5 kW is an error",
+    "inputs": {
+      "units": 150,
+      "days": 30,
+      "sanctioned_kw": 5,
+      "protected": true
+    },
+    "expected": {
+      "error": "protected_at_tou"
+    },
+    "tolerance": 0.001,
+    "note": "WL-337"
   }
 ]
