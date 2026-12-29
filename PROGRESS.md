@@ -1,6 +1,16 @@
 # Progress
 
-## Handoff for next phase (after overbilling checker fixes, v0.9.18) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-25
+## Handoff for next phase (after year wording for 2027, v0.9.20) — written by the "Update year wording for 2027" thread, 2026-12-29
+
+**What is where**
+- Search-year words (titles in `specs/keyword-map.csv` / `specs/keyword-map-ur.csv`, H1/H2 and FAQ questions in `content/pages/F1-F13.json`, `D10.json`, `content/ur/pages/F1.json`, `F2.json`) say 2026 until 1 Jan 2027. A one-time scheduled task runs `electricity-tool-hub/year-2027/jan1-year-switch.py` (project folder, README beside it) on 1 Jan and merges the switch.
+- Facts of 2026 stay 2026 everywhere: the tariff notified in February 2026 (SRO 279(I)/2026), the 2026 net billing rules, the CY2026 buyback, FFCA dates, source labels.
+- The footer copyright year comes from WordPress (`Wattlyst_Pages::footer`, `wp_date('Y')`); "Updated" dates come from the build. Neither needs a hand edit.
+
+**Do not touch / watch**
+- D10/D11 titles ("Net Billing ... 2026") stay 2026 until NEPRA publishes the CY2027 buyback (NAEPP); change them with that data update. NEPRA's 2027 rebasing (expected early Jan 2027) replaces the tariff data; the bill FAQs then say which tariff applies.
+
+## Earlier handoff (after overbilling checker fixes, v0.9.18) — written by the "Cross-check ChatGPT audit of wattlyst" thread, 2026-12-25
 
 Owner approved part A of the third ChatGPT round only (report: project folder `electricity-tool-hub/audit/chatgpt-round3-cross-check-2026-12-25.md`). Going live needs the owner's separate yes.
 
@@ -1194,6 +1204,7 @@ All six build phases and audit fix Phases 1 to 6 are done (audit file `/mnt/proj
 | 2026-12-14 | Audit 2026-12-13 fix Phase 6 part 2, WL-289 (owner chose two pages): C2 merged into C1, C4 into C3, one-hop 301s from specs/redirects.csv, sync drafts pages that are no longer live, keywords kept; plugin v0.9.12 | done: tests green, local WordPress checked (old page drafted, 301 one hop, sitemap once) | PR #73 |
 | 2026-12-25 | Overbilling checker: no slab amounts on a Time-of-Use meter (WL-337), protected box (WL-338), what a zero means (WL-333), v0.9.18 | built, waits for the owner's go-live yes |
 | 2026-12-26 | Weekly fuel price update (owner yes of 25 Dec, fuel only): OGRA publication effective 25 Dec 2026, petrol and diesel in data/generator-fuel.json, fuel-dependent spec cases re-derived (C8 default price, backup_compare, home_decision), v0.9.19 | weekly routine |
+| 2026-12-29 | Year wording for 2027 (owner request): bill pages name the tariff "notified in February 2026" instead of "for 2026" (F1-F12), metas say "current NEPRA slabs", F13 text "not re-confirmed since 2023"; titles keep 2026 until 1 Jan (people still search 2026), the 1 Jan switch runs as a scheduled task, v0.9.20 | merged + live |
 | 2026-12-24 | Second-round calculation fixes: OGRA fuel prices of 24 Dec (WL-319), AC sanctioned load never below the AC alone (WL-324), C1 example (WL-322), W2/W3 formula lines (WL-327), v0.9.17 | built, live 24 Dec (PR #79) |
 | 2026-12-24 | Cross-check calculation fixes (owner: do not delay confirmed math bugs): lithium packs by current (WL-303), net billing cheaper case (WL-309), old-quarter FPA notice (WL-313), lifeline minimum charge (WL-316); plugin v0.9.16 | tests green, 1,956 independent bills 0 mismatch; live only after the owner's yes | PR #78 |
 | 2026-12-24 | ChatGPT audit cross-check Batch 1 (owner yes for this batch only): calculator inputs in ?load= no longer reach Google Analytics (page address, referrer, form address, page view after Calculate, WhatsApp click) (WL-312); plugin v0.9.14 | tests green, local WordPress checked; live only after the owner's second yes | PR #76 |
